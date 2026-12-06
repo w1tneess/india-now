@@ -1,0 +1,59 @@
+{
+  "_note": "Year and source for every value in the state CSVs. One entry per measure; the CSV column is named in `column`.",
+  "literacy": {
+    "file": "literacy.csv",
+    "column": "literacy",
+    "year": "2023–24",
+    "source_name": "PLFS Annual Report 2023–24, MoSPI",
+    "source_url": "https://www.mospi.gov.in/sites/default/files/publication_reports/AnnualReport_PLFS2023-24L2.pdf"
+  },
+  "poverty": {
+    "file": "poverty.csv",
+    "column": "mpi_poverty",
+    "year": "2022–23",
+    "source_name": "NITI Aayog, Multidimensional Poverty in India since 2005-06 (discussion paper, Jan 2024)",
+    "source_url": "https://www.niti.gov.in/sites/default/files/2024-01/MPI-22_NITI-Aayog20254.pdf"
+  },
+  "unemployment": {
+    "file": "labour.csv",
+    "column": "unemployment",
+    "year": "2025 (Jan–Dec)",
+    "source_name": "PLFS Annual Report 2025, MoSPI",
+    "source_url": "https://www.mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf"
+  },
+  "employment": {
+    "file": "labour.csv",
+    "column": "wpr",
+    "year": "2025 (Jan–Dec)",
+    "source_name": "PLFS Annual Report 2025, MoSPI",
+    "source_url": "https://www.mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf"
+  },
+  "income": {
+    "file": "income.csv",
+    "column": "income_pc",
+    "year": "2023–24",
+    "source_name": "RBI Handbook of Statistics on Indian Economy, Table 9",
+    "source_url": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23183"
+  },
+  "hdi": {
+    "file": "hdi.csv",
+    "column": "hdi",
+    "year": "2023",
+    "source_name": "Global Data Lab, Subnational HDI v10.2",
+    "source_url": "https://globaldatalab.org/shdi/table/shdi/IND/"
+  },
+  "sdg": {
+    "file": "sdg.csv",
+    "column": "sdg_score",
+    "year": "2023–24",
+    "source_name": "NITI Aayog, SDG India Index 2023–24",
+    "source_url": "https://www.niti.gov.in/sites/default/files/2024-07/SDG_India_Index_2023-24.pdf"
+  },
+  "government": {
+    "file": "government.csv",
+    "column": "government",
+    "year": "as of 6 Dec 2026",
+    "source_name": "Wikipedia, List of current Indian chief ministers",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_current_Indian_chief_ministers"
+  }
+}

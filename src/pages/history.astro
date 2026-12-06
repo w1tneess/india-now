@@ -1,0 +1,162 @@
+---
+import Base from "../layouts/Base.astro";
+import data from "../../data/history.json";
+
+const eras = data.eras;
+const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+---
+<Base title="How India got here" description="Twelve eras of Indian history, from the Indus Valley to 2026, each with key events and sources.">
+  <header class="intro">
+    <h1>How India got here</h1>
+    <p class="muted">Twelve eras, from the Indus Valley to 2026. Open an era for its key events and sources. Dates marked "c." are approximate. Checked on {checked}.</p>
+  </header>
+
+  <div class="jump">
+    <label for="jump">Jump to era</label>
+    <select id="jump">
+      <option value="">Choose an era…</option>
+      {eras.map((e) => <option value={e.id}>{e.title} ({e.range})</option>)}
+    </select>
+  </div>
+
+  <div class="layout">
+    <nav class="map" aria-label="Timeline of eras">
+      <ol>
+        {eras.map((e) => (
+          <li><a href={`#${e.id}`} data-id={e.id}><span class="t">{e.title}</span><span class="r">{e.range}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="eras">
+      <div class="toggles">
+        <button type="button" id="open-all">Expand all</button>
+        <button type="button" id="close-all">Collapse all</button>
+      </div>
+      {eras.map((e, i) => (
+        <details class="era" id={e.id} open={i === 0}>
+          <summary>
+            <h2>{e.title}</h2>
+            <span class="range">{e.range}</span>
+          </summary>
+          <div class="body">
+            <p class="summary">{e.summary}</p>
+            <h3>Key events</h3>
+            <ol class="events">
+              {e.events.map((ev) => <li><span class="yr">{ev.year}</span><span>{ev.text}</span></li>)}
+            </ol>
+            <h3>Sources</h3>
+            <ul class="sources">
+              {e.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <p class="foot muted">Summaries are written for this site. Each era lists the sources its dates were checked against; historians date several of these periods differently.</p>
+</Base>
+
+<script>
+  const eras = [...document.querySelectorAll<HTMLDetailsElement>("details.era")];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".map a")];
+  const jump = document.getElementById("jump") as HTMLSelectElement;
+
+  function go(id: string, focus = true) {
+    const el = document.getElementById(id) as HTMLDetailsElement | null;
+    if (!el) return;
+    el.open = true;
+    el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (focus) el.querySelector("summary")!.focus({ preventScroll: true });
+  }
+
+  links.forEach((a) => a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    history.replaceState(null, "", a.hash);
+    go(a.dataset.id!);
+  }));
+  // Keep focus on the menu: arrow keys fire change on each step in some browsers.
+  jump.addEventListener("change", () => { if (jump.value) { history.replaceState(null, "", "#" + jump.value); go(jump.value, false); } });
+  if (location.hash) go(location.hash.slice(1), false);
+
+  document.getElementById("open-all")!.addEventListener("click", () => eras.forEach((d) => (d.open = true)));
+  document.getElementById("close-all")!.addEventListener("click", () => eras.forEach((d) => (d.open = false)));
+
+  // Mark the era nearest the top of the screen in the mini-map and the jump menu.
+  const seen = new Map<string, boolean>();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => seen.set(en.target.id, en.isIntersecting));
+    const current = eras.find((d) => seen.get(d.id));
+    if (!current) return;
+    links.forEach((a) => (a.dataset.id === current.id ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+    if (document.activeElement !== jump) jump.value = current.id; // don't fight the user's own choice
+  }, { rootMargin: "-15% 0px -60% 0px" });
+  eras.forEach((d) => io.observe(d));
+</script>
+
+<style>
+  .intro { margin-bottom: var(--space-3); max-width: 70ch; }
+
+  .jump {
+    position: sticky; top: var(--header-h); z-index: 2; display: flex; align-items: center; gap: 0.5rem;
+    background: var(--paper); padding: var(--space-1) 0; border-bottom: 1px solid var(--rule); margin-bottom: var(--space-2);
+    font-size: 0.875rem; color: var(--muted);
+  }
+  .jump select { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.45rem 0.6rem; min-height: 44px; }
+
+  .layout { display: block; }
+  .map { display: none; }
+  @media (min-width: 900px) {
+    .jump { display: none; }
+    .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+    .map { display: block; position: sticky; top: calc(var(--header-h) + var(--space-3)); max-height: calc(100vh - var(--header-h) - 2 * var(--space-3)); overflow-y: auto; }
+  }
+  .map ol { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--rule); }
+  .map li { position: relative; }
+  .map a { display: grid; padding: 0.35rem 0; text-decoration: none; color: var(--muted); transition: color var(--fade); }
+  .map a::before {
+    content: ""; position: absolute; left: calc(-1rem - 6px); top: 0.75rem; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--rule); transition: background var(--fade), border-color var(--fade);
+  }
+  .map a:hover, .map a[aria-current] { color: var(--ink); }
+  .map a[aria-current]::before { background: var(--accent); border-color: var(--accent); }
+  .map .t { font-size: 0.875rem; font-weight: 500; }
+  .map .r { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+  .toggles { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: var(--space-2); }
+  .toggles button {
+    font: inherit; font-size: 0.875rem; color: var(--ink); cursor: pointer; background: var(--card);
+    border: 1px solid var(--rule); border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 44px; transition: border-color var(--fade);
+  }
+  .toggles button:hover { border-color: var(--muted); }
+
+  .eras { display: grid; gap: var(--space-2); }
+  .era { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); scroll-margin-top: 4rem; }
+  @media (min-width: 900px) { .era { scroll-margin-top: var(--space-1); } }
+  .era summary {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; padding: var(--space-2) var(--space-3);
+    cursor: pointer; list-style: none; border-radius: var(--radius);
+  }
+  .era summary::-webkit-details-marker { display: none; }
+  .era summary::after {
+    content: ""; margin-left: auto; align-self: center; width: 8px; height: 8px;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform var(--fade);
+  }
+  .era[open] summary::after { transform: rotate(-135deg); }
+  .era summary h2 { margin: 0; font-size: 1.25rem; }
+  .range { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .era[open] summary { box-shadow: inset 3px 0 0 var(--accent); border-bottom-left-radius: 0; }
+
+  .body { padding: 0 var(--space-3) var(--space-3); animation: fade-in var(--fade); }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .summary { max-width: 68ch; font-family: var(--serif); font-size: 1.0625rem; }
+  .body h3 { font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: var(--space-3) 0 var(--space-1); }
+  .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .events li { display: grid; grid-template-columns: 1fr; gap: 0.1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 560px) { .events li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-2); } }
+  .yr { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sources { margin: 0; padding-left: 1.1rem; font-size: 0.875rem; }
+  .sources li + li { margin-top: 0.3rem; }
+  .foot { margin-top: var(--space-4); font-size: 0.875rem; max-width: 70ch; }
+</style>

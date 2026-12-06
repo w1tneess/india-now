@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import { buildAtlas, MEASURES } from "../lib/atlas";
+import { band } from "../lib/atlas-view";
+import rankings from "../../data/rankings.json";
+import history from "../../data/history.json";
+
+// Every figure here is read from /data at build time, so it stays in step with the section pages.
+const lit = MEASURES.find((m) => m.id === "literacy")!;
+// Small map: whole-pixel paths keep it light; it is the same literacy map as /today.
+const atlas = buildAtlas(300, 340, 0);
+const litValue = atlas.india.literacy;
+const fill = (v: number | null) => (v === null ? "var(--nodata)" : lit.ramp![band(v, lit.breaks!)]);
+const gdp = rankings.indices.find((i) => i.id === "gdp")!;
+const eras = history.eras;
+const first = eras[0].range, last = eras.at(-1)!.range;
+const span = `${first.replace(/–.*/, "")}${first.endsWith("BCE") ? " BCE" : ""} to ${last.replace(/.*–/, "")}`;
+---
+<Base title="India Now">
+  <h1>India Now</h1>
+  <p class="lede">Where India stands today, how it ranks in the world, and how it got here, with a year and a source for every figure.</p>
+
+  <div class="cards">
+    <article class="card home today">
+      <div class="map" aria-hidden="true">
+        <svg viewBox={`0 0 ${atlas.width} ${atlas.height}`}>
+          {atlas.states.map((s) => <path d={s.path} fill={fill(s.values.literacy)} />)}
+        </svg>
+        <p class="key"><span>Lower</span>{lit.ramp!.map((c) => <i style={`background:${c}`}></i>)}<span>Higher literacy</span></p>
+      </div>
+      <div class="text">
+        <h2><a href="/today">India today</a></h2>
+        <p class="fig"><span class="n">{litValue}%</span> <span class="l">literacy, age 7 and above</span></p>
+        <p class="desc">Eight measures across every state and union territory, on one map.</p>
+        <p class="meta"><a href={lit.source_url} rel="noopener">{lit.year}. {lit.source_name}</a></p>
+      </div>
+    </article>
+
+    <article class="card home">
+      <h2><a href="/rankings">India in the world</a></h2>
+      <p class="fig"><span class="n">#{gdp.rank}</span> <span class="l">of {gdp.n} {gdp.n_label} by GDP ({gdp.score_display})</span></p>
+      <p class="desc">Where India stands in {rankings.indices.length} global indices, from the newest edition of each.</p>
+      <p class="meta"><a href={gdp.source_url} rel="noopener">{gdp.edition}, data year {gdp.year}. {gdp.source_name}</a></p>
+    </article>
+
+    <article class="card home">
+      <h2><a href="/history">How India got here</a></h2>
+      <p class="fig"><span class="n">{eras.length}</span> <span class="l">eras, {span}</span></p>
+      <p class="desc">From the first cities on the Indus to today, era by era, with sources.</p>
+      <p class="meta">Dates checked against the sources listed for each era, {history.checked}</p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .lede { font-family: var(--serif); font-size: 1.2rem; max-width: 52ch; color: var(--muted); margin-bottom: var(--space-4); }
+  .cards { display: grid; gap: var(--space-2); }
+  /* The atlas card leads; the other two stack beside it. */
+  @media (min-width: 860px) {
+    .cards { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto auto; }
+    .today { grid-row: span 2; }
+  }
+  .home { position: relative; display: flex; flex-direction: column; gap: var(--space-1); transition: border-color var(--fade); }
+  .home:hover { border-color: var(--muted); }
+  .home:active { transform: scale(0.99); }
+  .home h2 { font-size: 1.35rem; margin: 0; }
+  .home h2 a { text-decoration: none; }
+  /* Whole card is clickable; the source link sits above the stretched heading link. */
+  .home h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+  .home h2 a:focus-visible { outline: none; }
+  .home:has(h2 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .today { display: grid; gap: var(--space-3); }
+  @media (max-width: 519px) { .today .map { order: 2; } .map svg { max-width: 220px; } }
+  @media (min-width: 520px) and (max-width: 859px) { .today { grid-template-columns: 200px minmax(0, 1fr); align-items: center; } }
+  .today .text { display: flex; flex-direction: column; gap: var(--space-1); height: 100%; }
+  .map svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+  .map path { stroke: var(--card); stroke-width: 0.4; }
+  .key { display: flex; align-items: center; justify-content: center; gap: 2px; margin: var(--space-1) 0 0; font-size: 0.75rem; color: var(--muted); }
+  .key span:first-child { margin-right: 6px; }
+  .key span:last-child { margin-left: 6px; }
+  .key i { width: 16px; height: 8px; border-radius: 2px; }
+
+  .fig { margin: var(--space-1) 0 0; }
+  .n { font-family: var(--serif); font-size: 2.6rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .l { color: var(--muted); }
+  .desc { margin: 0; }
+  .meta { margin: auto 0 0; padding-top: var(--space-1); border-top: 1px solid var(--rule); font-size: 0.8125rem; color: var(--muted); }
+  .meta a { position: relative; z-index: 1; }
+</style>

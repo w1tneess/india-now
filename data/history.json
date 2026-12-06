@@ -1,0 +1,506 @@
+{
+  "_note": "Edit freely: the /history page is built from this file. Text is written for this site. Every event year was checked against the era's sources on `checked`; 'c.' marks an approximate date.",
+  "checked": "2026-12-06",
+  "eras": [
+    {
+      "id": "indus",
+      "title": "Indus Valley",
+      "range": "c. 3300–1300 BCE",
+      "summary": "One of the world's first urban civilisations grew along the Indus and its tributaries. Its cities had planned streets, brick houses, drainage and remarkably uniform weights and measures. Its script has never been deciphered. Over centuries the large cities emptied and people moved to smaller settlements.",
+      "events": [
+        {
+          "year": "c. 2600 BCE",
+          "text": "The mature Harappan phase begins, with planned cities such as Harappa and Mohenjo-daro."
+        },
+        {
+          "year": "c. 1900 BCE",
+          "text": "The large cities start to decline and people move to smaller settlements."
+        },
+        {
+          "year": "1920s",
+          "text": "Harappa, the first site to be excavated, gives the civilisation its other name, the Harappan."
+        },
+        {
+          "year": "2021",
+          "text": "Dholavira in Gujarat is inscribed as a UNESCO World Heritage Site."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Indus Valley Civilisation, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
+        },
+        {
+          "name": "Dholavira: a Harappan City, UNESCO World Heritage Centre",
+          "url": "https://whc.unesco.org/en/list/1645/"
+        }
+      ]
+    },
+    {
+      "id": "vedic",
+      "title": "Vedic period",
+      "range": "c. 1500–500 BCE",
+      "summary": "The period is named after the Vedas, the oldest texts in Sanskrit, composed and passed on orally for centuries. Early communities were pastoral and centred on the north-west. In the later period, settled kingdoms such as the Kuru formed across the Gangetic plain, and the philosophical texts called the Upanishads began to be composed.",
+      "events": [
+        {
+          "year": "c. 1500 BCE",
+          "text": "The early Vedic period begins in the north-west of the subcontinent."
+        },
+        {
+          "year": "c. 1500–1000 BCE",
+          "text": "The hymns of the Rigveda, the oldest Veda, are composed."
+        },
+        {
+          "year": "c. 1100 BCE",
+          "text": "The later Vedic period begins; the Kuru kingdom becomes a major power."
+        },
+        {
+          "year": "c. 800 BCE",
+          "text": "The earliest Upanishads begin to be composed."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Vedic period, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vedic_period"
+        },
+        {
+          "name": "Rigveda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rigveda"
+        },
+        {
+          "name": "Upanishads, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Upanishads"
+        }
+      ]
+    },
+    {
+      "id": "maurya",
+      "title": "Mahajanapadas & Mauryas",
+      "range": "c. 600–185 BCE",
+      "summary": "Sixteen kingdoms and republics, the mahajanapadas, competed across northern India, and Magadha gradually rose above the rest. From Magadha the Maurya dynasty built the first empire to cover most of the subcontinent. Its best-known ruler, Ashoka, turned towards Buddhism after the Kalinga War and had his edicts carved on rocks and pillars.",
+      "events": [
+        {
+          "year": "c. 600 BCE",
+          "text": "The sixteen mahajanapadas emerge across northern India."
+        },
+        {
+          "year": "c. 321 BCE",
+          "text": "Chandragupta Maurya founds the Maurya Empire."
+        },
+        {
+          "year": "c. 268 BCE",
+          "text": "Ashoka, Chandragupta's grandson, is crowned emperor."
+        },
+        {
+          "year": "c. 261 BCE",
+          "text": "The Kalinga War; Ashoka later describes his remorse at its violence."
+        },
+        {
+          "year": "c. 185 BCE",
+          "text": "Brihadratha, the last Maurya ruler, is killed by his general Pushyamitra, ending the empire."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mahajanapadas, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mahajanapadas"
+        },
+        {
+          "name": "Maurya Empire, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maurya_Empire"
+        },
+        {
+          "name": "Kalinga War, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kalinga_War"
+        }
+      ]
+    },
+    {
+      "id": "gupta",
+      "title": "Classical age (Guptas)",
+      "range": "c. 320–550 CE",
+      "summary": "The Gupta dynasty ruled much of northern India from the Ganges valley. The era is remembered for work in mathematics, astronomy, literature and temple building, and for Nalanda, a large Buddhist centre of learning. Invasions by the Hunas, together with internal strains, broke the empire apart in the sixth century.",
+      "events": [
+        {
+          "year": "320",
+          "text": "Chandragupta I is crowned, founding the imperial Gupta line."
+        },
+        {
+          "year": "c. 335",
+          "text": "Samudragupta begins a reign of wide military campaigns."
+        },
+        {
+          "year": "427",
+          "text": "The Buddhist monastery and university of Nalanda is built under Kumaragupta I."
+        },
+        {
+          "year": "c. 499",
+          "text": "Aryabhata completes the Aryabhatiya, a treatise on mathematics and astronomy."
+        },
+        {
+          "year": "c. 550",
+          "text": "After Huna invasions, Gupta power breaks into regional kingdoms."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Gupta Empire, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gupta_Empire"
+        },
+        {
+          "name": "Nalanda mahavihara, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nalanda_mahavihara"
+        },
+        {
+          "name": "Aryabhatiya, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aryabhatiya"
+        }
+      ]
+    },
+    {
+      "id": "early-medieval",
+      "title": "Early medieval kingdoms",
+      "range": "c. 550–1200",
+      "summary": "No single power held the subcontinent. Regional dynasties rose, fought and traded: Harsha briefly reunited much of the north, the Palas rose in Bengal, and in the south the Cholas expanded and built great temples.",
+      "events": [
+        {
+          "year": "606",
+          "text": "Harsha begins a reign over much of northern India from Kannauj."
+        },
+        {
+          "year": "c. 750",
+          "text": "Gopala becomes the first Pala ruler in Gaur, in Bengal."
+        },
+        {
+          "year": "1003–1010",
+          "text": "Rajaraja I builds the Brihadisvara Temple at Thanjavur."
+        },
+        {
+          "year": "1004",
+          "text": "The Cholas take Gangavadi in southern Karnataka and hold it until 1114."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Middle kingdoms of India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Middle_kingdoms_of_India"
+        },
+        {
+          "name": "Harsha, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harsha"
+        },
+        {
+          "name": "Brihadisvara Temple, Thanjavur, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur"
+        }
+      ]
+    },
+    {
+      "id": "sultanate",
+      "title": "Delhi Sultanate",
+      "range": "1206–1526",
+      "summary": "After Muhammad Ghuri's victory at Tarain, a series of dynasties ruled from Delhi for three centuries. The sultanate held off Mongol invasions and at its height reached far into the south. Its power faded after Timur sacked Delhi, while the Vijayanagara Empire rose in the south.",
+      "events": [
+        {
+          "year": "1192",
+          "text": "Muhammad Ghuri defeats Prithviraj Chauhan at the Second Battle of Tarain."
+        },
+        {
+          "year": "1206",
+          "text": "The Delhi Sultanate is established."
+        },
+        {
+          "year": "1290",
+          "text": "The Khalji dynasty takes power in Delhi."
+        },
+        {
+          "year": "1336",
+          "text": "Harihara I and Bukka Raya I found the Vijayanagara Empire in the south."
+        },
+        {
+          "year": "1398",
+          "text": "Timur invades and sacks Delhi."
+        },
+        {
+          "year": "1526",
+          "text": "Babur defeats Ibrahim Lodi at the First Battle of Panipat, ending the sultanate."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Delhi Sultanate, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Delhi_Sultanate"
+        },
+        {
+          "name": "Vijayanagara Empire, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire"
+        },
+        {
+          "name": "First Battle of Panipat, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/First_Battle_of_Panipat"
+        }
+      ]
+    },
+    {
+      "id": "mughal",
+      "title": "Mughal Empire",
+      "range": "1526–1857",
+      "summary": "Founded by Babur, the Mughal Empire came to rule most of the subcontinent, and the long peace it kept through much of the 17th century helped the economy grow. Its rulers left buildings such as the Taj Mahal and Red Fort. After Aurangzeb's death central authority weakened, and the Marathas and other regional powers grew.",
+      "events": [
+        {
+          "year": "1526",
+          "text": "Babur founds the Mughal Empire after Panipat."
+        },
+        {
+          "year": "1556",
+          "text": "Akbar becomes emperor; his army wins the Second Battle of Panipat."
+        },
+        {
+          "year": "1632–1653",
+          "text": "The Taj Mahal is built at Agra for Shah Jahan's wife Mumtaz Mahal: the tomb by 1648, the whole complex by 1653."
+        },
+        {
+          "year": "1674",
+          "text": "Shivaji is crowned Chhatrapati of the Maratha kingdom."
+        },
+        {
+          "year": "1707",
+          "text": "Aurangzeb dies; central Mughal authority starts to weaken."
+        },
+        {
+          "year": "1739",
+          "text": "Nader Shah of Persia sacks Delhi."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Mughal Empire, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mughal_Empire"
+        },
+        {
+          "name": "Taj Mahal, UNESCO World Heritage Centre",
+          "url": "https://whc.unesco.org/en/list/252/"
+        },
+        {
+          "name": "Shivaji, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shivaji"
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "title": "Company rule",
+      "range": "1757–1858",
+      "summary": "The English East India Company, chartered as a trading firm, became a ruling power after Plassey. Through wars and treaties it took control of much of the subcontinent and collected its revenue. A widespread rebellion in 1857 led the British Crown to end the Company's rule.",
+      "events": [
+        {
+          "year": "1600",
+          "text": "Queen Elizabeth I grants the East India Company its charter."
+        },
+        {
+          "year": "1757",
+          "text": "Company forces under Robert Clive win the Battle of Plassey in Bengal."
+        },
+        {
+          "year": "1764–65",
+          "text": "After the Battle of Buxar, the defeated rulers submit to the Company."
+        },
+        {
+          "year": "1799",
+          "text": "Tipu Sultan of Mysore is killed at the siege of Seringapatam."
+        },
+        {
+          "year": "1857",
+          "text": "A rebellion begins at Meerut and spreads across northern and central India."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Company rule in India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Company_rule_in_India"
+        },
+        {
+          "name": "East India Company, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/East_India_Company"
+        },
+        {
+          "name": "Indian Rebellion of 1857, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857"
+        }
+      ]
+    },
+    {
+      "id": "raj",
+      "title": "British Raj and the freedom movement",
+      "range": "1858–1947",
+      "summary": "The British Crown ruled India directly, alongside hundreds of princely states. An organised national movement grew from the Indian National Congress and many other groups. Under leaders such as Gandhi it turned to mass non-violent protest, and by the end of the Second World War British rule was coming to a close.",
+      "events": [
+        {
+          "year": "1858",
+          "text": "The British Crown takes over rule from the East India Company."
+        },
+        {
+          "year": "1885",
+          "text": "The Indian National Congress is founded."
+        },
+        {
+          "year": "1905",
+          "text": "Lord Curzon partitions Bengal, provoking widespread protest."
+        },
+        {
+          "year": "1919",
+          "text": "Troops fire on a crowd at Jallianwala Bagh in Amritsar."
+        },
+        {
+          "year": "1930",
+          "text": "Gandhi leads the Salt March to Dandi against the salt tax."
+        },
+        {
+          "year": "1942",
+          "text": "The Quit India Movement demands an end to British rule."
+        }
+      ],
+      "sources": [
+        {
+          "name": "British Raj, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/British_Raj"
+        },
+        {
+          "name": "Indian National Congress, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indian_National_Congress"
+        },
+        {
+          "name": "Salt March, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Salt_March"
+        }
+      ]
+    },
+    {
+      "id": "independence",
+      "title": "Independence & Partition",
+      "range": "1946–1949",
+      "summary": "In August 1947 British India was divided into two independent dominions, India and Pakistan. Between 12 and 20 million people were uprooted and crossed the new borders along religious lines, amid violence that killed many. India's Constituent Assembly, meanwhile, drafted the constitution that would make it a republic.",
+      "events": [
+        {
+          "year": "1946",
+          "text": "The Constituent Assembly of India meets for the first time on 9 December."
+        },
+        {
+          "year": "1947",
+          "text": "On 3 June, Lord Mountbatten proposes the plan to partition British India."
+        },
+        {
+          "year": "1947",
+          "text": "On 18 July, the Indian Independence Act receives Royal Assent."
+        },
+        {
+          "year": "1947",
+          "text": "India becomes independent at midnight on 14–15 August."
+        },
+        {
+          "year": "1947",
+          "text": "On 17 August, the Radcliffe Line boundaries are made public."
+        },
+        {
+          "year": "1948",
+          "text": "Mahatma Gandhi is assassinated on 30 January."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Partition of India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Partition_of_India"
+        },
+        {
+          "name": "Constituent Assembly of India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Constituent_Assembly_of_India"
+        },
+        {
+          "name": "Indian Independence Act 1947, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indian_Independence_Act_1947"
+        }
+      ]
+    },
+    {
+      "id": "republic",
+      "title": "Republic era",
+      "range": "1950–1991",
+      "summary": "India became a republic under its new constitution and held its first general election. States were redrawn largely along language lines, and the Green Revolution raised farm output. The period also saw India intervene in Bangladesh's war of independence in 1971 and a national Emergency from 1975 to 1977.",
+      "events": [
+        {
+          "year": "1950",
+          "text": "The Constitution comes into force on 26 January; India becomes a republic."
+        },
+        {
+          "year": "1951–52",
+          "text": "The first general election is held."
+        },
+        {
+          "year": "1956",
+          "text": "The States Reorganisation Act redraws state boundaries."
+        },
+        {
+          "year": "1971",
+          "text": "India intervenes in the Bangladesh war of independence; East Pakistan becomes Bangladesh."
+        },
+        {
+          "year": "1975–77",
+          "text": "Prime Minister Indira Gandhi's government rules under a national Emergency."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Constitution of India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Constitution_of_India"
+        },
+        {
+          "name": "History of the Republic of India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/History_of_the_Republic_of_India"
+        },
+        {
+          "name": "1951–52 Indian general election, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1951%E2%80%9352_Indian_general_election"
+        }
+      ]
+    },
+    {
+      "id": "liberalisation",
+      "title": "Liberalisation to today",
+      "range": "1991–2026",
+      "summary": "From 1991, reforms opened the economy to more foreign trade and investment. A single national goods and services tax followed in 2017. India also carried out nuclear tests in 1998 and, in 2023, landed a spacecraft near the Moon's south pole.",
+      "events": [
+        {
+          "year": "1991",
+          "text": "Economic reforms open the economy to foreign trade and investment."
+        },
+        {
+          "year": "1998",
+          "text": "India carries out five nuclear tests."
+        },
+        {
+          "year": "2017",
+          "text": "The Goods and Services Tax is introduced."
+        },
+        {
+          "year": "2023",
+          "text": "Chandrayaan-3 lands near the Moon's south pole on 23 August."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Economic liberalisation in India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Economic_liberalisation_in_India"
+        },
+        {
+          "name": "History of the Republic of India, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/History_of_the_Republic_of_India"
+        },
+        {
+          "name": "Chandrayaan-3, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chandrayaan-3"
+        }
+      ]
+    }
+  ]
+}

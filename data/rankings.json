@@ -1,0 +1,343 @@
+{
+  "_note": "India in global indices. Every figure was read from the publisher's own page on `checked`. `rank` is India's position, `n` how many were ranked. `score` is as published; `score_label` says what it is and which way is better. `trend` is India's rank in earlier editions (or years, for IMF), oldest first, only where the publisher shows them.",
+  "checked": "2026-12-06",
+  "categories": [
+    "Economy",
+    "People",
+    "Governance",
+    "Environment & safety",
+    "Power"
+  ],
+  "indices": [
+    {
+      "id": "gdp",
+      "name": "GDP, nominal",
+      "category": "Economy",
+      "publisher": "IMF World Economic Outlook",
+      "measures": "Size of the economy in current US dollars at market exchange rates.",
+      "rank": 6,
+      "n": 195,
+      "n_label": "economies",
+      "score": 3908.964,
+      "score_label": "GDP in current US dollars (US$ 3,908.964 billion)",
+      "edition": "WEO October 2026",
+      "year": "2025",
+      "source_name": "IMF DataMapper, GDP current prices (WEO October 2026)",
+      "source_url": "https://www.imf.org/external/datamapper/NGDPD@WEO/OEMDC/ADVEC/WEOWORLD",
+      "rank_note": "The IMF does not publish ranks; this rank is computed from its figures for all economies with 2025 data.",
+      "criticism": "Uses market exchange rates, so it ignores price differences between countries and says nothing about how income is shared.",
+      "trend": [
+        {
+          "edition": "2021",
+          "rank": 6
+        },
+        {
+          "edition": "2022",
+          "rank": 5
+        },
+        {
+          "edition": "2023",
+          "rank": 5
+        },
+        {
+          "edition": "2024",
+          "rank": 5
+        },
+        {
+          "edition": "2025",
+          "rank": 6
+        }
+      ],
+      "trend_note": "Ranks by year, all from the October 2026 WEO data.",
+      "score_display": "US$3.91 trillion"
+    },
+    {
+      "id": "gdp_pc",
+      "name": "GDP per person",
+      "category": "Economy",
+      "publisher": "IMF World Economic Outlook",
+      "measures": "Output per person in current US dollars at market exchange rates.",
+      "rank": 153,
+      "n": 195,
+      "n_label": "economies",
+      "score": 2670.302,
+      "score_label": "per person, current US dollars",
+      "edition": "WEO October 2026",
+      "year": "2025",
+      "source_name": "IMF DataMapper, GDP per capita current prices (WEO October 2026)",
+      "source_url": "https://www.imf.org/external/datamapper/NGDPDPC@WEO/OEMDC/ADVEC/WEOWORLD",
+      "rank_note": "The IMF does not publish ranks; this rank is computed from its figures for all economies with 2025 data.",
+      "criticism": "An average: it hides inequality, and market exchange rates understate living standards where prices are low.",
+      "trend": [
+        {
+          "edition": "2021",
+          "rank": 152
+        },
+        {
+          "edition": "2022",
+          "rank": 152
+        },
+        {
+          "edition": "2023",
+          "rank": 148
+        },
+        {
+          "edition": "2024",
+          "rank": 150
+        },
+        {
+          "edition": "2025",
+          "rank": 153
+        }
+      ],
+      "trend_note": "Ranks by year, all from the October 2026 WEO data.",
+      "score_display": "US$2,670"
+    },
+    {
+      "id": "gii",
+      "name": "Global Innovation Index",
+      "category": "Economy",
+      "publisher": "WIPO",
+      "measures": "Innovation inputs and outputs, from about 80 indicators.",
+      "rank": 38,
+      "n": 139,
+      "n_label": "economies",
+      "score": null,
+      "score_label": null,
+      "edition": "GII 2026",
+      "year": "2026",
+      "source_name": "WIPO, India ranking in the Global Innovation Index 2026",
+      "source_url": "https://www.wipo.int/gii-ranking/en/india",
+      "criticism": "WIPO notes that data gaps and changes to the model affect year-on-year comparisons; its confidence interval puts India between 34th and 39th.",
+      "trend": [
+        {
+          "edition": "2022",
+          "rank": 40
+        },
+        {
+          "edition": "2023",
+          "rank": 40
+        },
+        {
+          "edition": "2024",
+          "rank": 39
+        },
+        {
+          "edition": "2025",
+          "rank": 38
+        },
+        {
+          "edition": "2026",
+          "rank": 38
+        }
+      ]
+    },
+    {
+      "id": "hdi",
+      "name": "Human Development Index",
+      "category": "People",
+      "publisher": "UNDP",
+      "measures": "Health, education and income combined into one score from 0 to 1.",
+      "rank": 127,
+      "n": 193,
+      "n_label": "countries",
+      "score": 0.7,
+      "score_label": "HDI value (0–1, higher is better)",
+      "score_display": "0.700",
+      "edition": "Human Development Report 2026",
+      "year": "2025",
+      "source_name": "UNDP, HDR 2026 Statistical Annex, Table 1",
+      "source_url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf",
+      "criticism": "A national average that does not reflect inequality; UNDP advises against comparing ranks across report editions because data are revised.",
+      "trend": []
+    },
+    {
+      "id": "ghi",
+      "name": "Global Hunger Index",
+      "category": "People",
+      "publisher": "Welthungerhilfe and Concern Worldwide",
+      "measures": "Undernourishment, child stunting, child wasting and child mortality.",
+      "rank": 100,
+      "n": 122,
+      "n_label": "countries",
+      "score": 24.1,
+      "score_label": "GHI score (lower is better); 'serious' category",
+      "edition": "GHI 2026",
+      "year": "2026",
+      "source_name": "Global Hunger Index, India 2026",
+      "source_url": "https://www.globalhungerindex.org/india.html",
+      "rank_note": "Shared with Ethiopia.",
+      "criticism": "Three of its four indicators concern children; the Government of India has publicly disputed the method. The publishers say ranks are not comparable across editions.",
+      "trend": []
+    },
+    {
+      "id": "whr",
+      "name": "World Happiness Report",
+      "category": "People",
+      "publisher": "Wellbeing Research Centre, Oxford, with Gallup",
+      "measures": "How people rate their own lives on a 0–10 ladder, averaged over three years.",
+      "rank": 116,
+      "n": 147,
+      "n_label": "countries",
+      "score": 4.536,
+      "score_label": "Life evaluation (0–10, higher is better), 2023–2025 average",
+      "edition": "WHR 2026",
+      "year": "2026",
+      "source_name": "World Happiness Report data dashboard, India",
+      "source_url": "https://data.worldhappiness.report/country/IND",
+      "criticism": "Rests on a single survey question answered by a sample of people in each country; critics question how well answers compare across cultures.",
+      "trend": [
+        {
+          "edition": "2022",
+          "rank": 136
+        },
+        {
+          "edition": "2023",
+          "rank": 126
+        },
+        {
+          "edition": "2024",
+          "rank": 126
+        },
+        {
+          "edition": "2025",
+          "rank": 118
+        },
+        {
+          "edition": "2026",
+          "rank": 116
+        }
+      ],
+      "trend_note": "Earlier editions as shown on the current dashboard, which may include later revisions."
+    },
+    {
+      "id": "gggi",
+      "name": "Global Gender Gap Index",
+      "category": "People",
+      "publisher": "World Economic Forum",
+      "measures": "Gaps between women and men in economy, education, health and politics.",
+      "rank": 131,
+      "n": 145,
+      "n_label": "economies",
+      "score": 0.645,
+      "score_label": "Parity score (0–1, 1 is full parity)",
+      "edition": "Global Gender Gap Report 2026",
+      "year": "2026",
+      "source_name": "World Economic Forum, Global Gender Gap Report 2026",
+      "source_url": "https://reports.weforum.org/docs/WEF_GGGR_Report_2026.pdf",
+      "criticism": "Measures gaps between men and women, not absolute levels, so a country can score well even where both have low outcomes.",
+      "trend": []
+    },
+    {
+      "id": "cpi",
+      "name": "Corruption Perceptions Index",
+      "category": "Governance",
+      "publisher": "Transparency International",
+      "measures": "Perceived corruption in the public sector, from expert and business surveys.",
+      "rank": 91,
+      "n": 182,
+      "n_label": "countries",
+      "score": 39,
+      "score_label": "Score (0–100, higher is cleaner)",
+      "edition": "CPI 2025",
+      "year": "2025",
+      "source_name": "Transparency International, India",
+      "source_url": "https://www.transparency.org/en/countries/india",
+      "criticism": "Measures perceptions of experts and businesspeople, not corruption itself.",
+      "trend": []
+    },
+    {
+      "id": "rsf",
+      "name": "World Press Freedom Index",
+      "category": "Governance",
+      "publisher": "Reporters Without Borders (RSF)",
+      "measures": "Political, economic, legal, social and safety conditions for journalists.",
+      "rank": 157,
+      "n": 180,
+      "n_label": "countries",
+      "score": 31.96,
+      "score_label": "Score (0–100, higher is freer)",
+      "edition": "RSF Index 2026",
+      "year": "2026",
+      "source_name": "RSF, India",
+      "source_url": "https://rsf.org/en/country/india",
+      "criticism": "Built partly from questionnaires answered by journalists and experts; the Government of India has disputed its findings.",
+      "trend": []
+    },
+    {
+      "id": "epi",
+      "name": "Environmental Performance Index",
+      "category": "Environment & safety",
+      "publisher": "Yale Center for Environmental Law & Policy",
+      "measures": "47 indicators of environmental health, ecosystems and climate.",
+      "rank": 176,
+      "n": 177,
+      "n_label": "countries",
+      "score": 22.46,
+      "score_label": "Score (0–100, higher is better)",
+      "edition": "EPI 2026",
+      "year": "2026",
+      "source_name": "Yale EPI 2026, India",
+      "source_url": "https://epi.yale.edu/2026/results/country/IND",
+      "criticism": "Ranks are sensitive to how indicators are chosen and weighted; India's environment ministry has disputed the method of past editions.",
+      "trend": []
+    },
+    {
+      "id": "gpi",
+      "name": "Global Peace Index",
+      "category": "Environment & safety",
+      "publisher": "Institute for Economics & Peace",
+      "measures": "23 indicators of safety, conflict and militarisation.",
+      "rank": 127,
+      "n": 163,
+      "n_label": "countries",
+      "score": 2.409,
+      "score_label": "Score (lower is more peaceful)",
+      "edition": "GPI 2026",
+      "year": "2026",
+      "source_name": "Institute for Economics & Peace, Global Peace Index 2026",
+      "source_url": "https://gpi.economicsandpeace.org/",
+      "criticism": "Counts military spending, arms trade and external conflict alongside internal safety, so large military powers tend to rank lower.",
+      "trend": []
+    },
+    {
+      "id": "gfp",
+      "name": "Military strength",
+      "category": "Power",
+      "publisher": "Global Firepower (private ranking)",
+      "private": true,
+      "measures": "Conventional military capacity, from manpower, equipment, finance and logistics.",
+      "rank": 4,
+      "n": 145,
+      "n_label": "countries",
+      "score": 0.1346,
+      "score_label": "PowerIndex (0 is 'perfect'; lower is stronger)",
+      "edition": "GFP 2026",
+      "year": "2026",
+      "source_name": "Global Firepower, India 2026",
+      "source_url": "https://www.globalfirepower.com/country-military-strength-detail.php?country_id=india",
+      "criticism": "A private ranking whose full formula is not published; it counts quantities of equipment and resources rather than how forces perform.",
+      "trend": []
+    },
+    {
+      "id": "henley",
+      "name": "Passport strength",
+      "category": "Power",
+      "publisher": "Henley & Partners",
+      "private": true,
+      "measures": "Number of destinations a passport holder can enter without a visa obtained in advance.",
+      "rank": 81,
+      "n": 199,
+      "n_label": "passports",
+      "score": 55,
+      "score_label": "Visa-free destinations",
+      "edition": "Henley Passport Index (monthly), as of Dec 2026",
+      "year": "2026",
+      "source_name": "Henley Passport Index, global ranking",
+      "source_url": "https://www.henleyglobal.com/passport-index/ranking",
+      "rank_note": "Passports with the same score share a rank, so the last rank is well below 199.",
+      "criticism": "Counts visa-free entry only; it says nothing about processing times, cost or how often visas are refused.",
+      "trend": []
+    }
+  ]
+}

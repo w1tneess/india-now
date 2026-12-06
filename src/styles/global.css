@@ -1,0 +1,82 @@
+/* Theme tokens. Light by default; dark follows the system setting. */
+:root {
+  color-scheme: light dark;
+  --paper: #FAF8F4;
+  --ink: #1C1C1E;
+  --muted: #6B6B70;
+  --rule: #E4E0D8;
+  --card: #FFFFFF;
+  --accent: #D9822B;
+  --nodata: #D8D4CB;
+
+  --green-1: #e6f2ec; --green-2: #b5dcc7; --green-3: #78bd99; --green-4: #3a9470; --green-5: #17634a;
+  --orange-1: #fdf1e4; --orange-2: #f8d2a8; --orange-3: #efa368; --orange-4: #d36a32; --orange-5: #9c3b16;
+
+  --serif: var(--font-serif);
+  --sans: var(--font-inter);
+
+  --max: 1120px;
+  --radius: 10px;
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2.5rem; --space-5: 4rem;
+  --fade: 200ms ease;
+  --header-h: 0px; /* sticky header height; 0 on phones, where the header scrolls away */
+}
+@media (min-width: 640px) { :root { --header-h: 60px; } }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121214;
+    --ink: #EDEBE7;
+    --muted: #9A9AA0;
+    --rule: #2A2A2E;
+    --card: #18181B;
+    --nodata: #3A3A3F;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade: 0ms linear; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--space-2)); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0 0 var(--space-2); }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+p { margin: 0 0 var(--space-2); }
+
+/* Saffron alone is under 4.5:1 on paper, so link text stays ink and saffron marks the underline. */
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: text-decoration-color var(--fade); }
+a:hover { text-decoration-thickness: 2.5px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-2); }
+@media (min-width: 640px) { .wrap { padding: 0 var(--space-3); } }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-3); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--space-2); top: var(--space-2); background: var(--paper); padding: var(--space-1) var(--space-2); z-index: 10; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Press feedback starts on pointer-down, not on release. */
+button, select, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:active { transform: scale(0.97); }
+
+/* Phones: a filter row becomes one swipeable line instead of wrapping into three. */
+@media (max-width: 639px) {
+  div.chips.scroller {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--space-2)); padding: 2px 40px 4px var(--space-2); scroll-padding-inline: var(--space-2);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  div.chips.scroller::-webkit-scrollbar { display: none; }
+  div.chips.scroller > * { flex: none; }
+}

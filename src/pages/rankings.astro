@@ -1,0 +1,165 @@
+---
+import Base from "../layouts/Base.astro";
+import data from "../../data/rankings.json";
+
+type Index = (typeof data.indices)[number] & { score_display?: string; rank_note?: string; trend_note?: string; private?: boolean };
+const indices = data.indices as Index[];
+const cats = data.categories;
+const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
+const pct = (i: Index) => i.rank / i.n;
+const scoreText = (i: Index) => i.score_display ?? (i.score === null ? null : i.score.toLocaleString("en-IN"));
+const ord = (n: number) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+
+// Rank-over-editions sparkline; rank 1 sits at the top.
+function spark(t: { edition: string; rank: number }[]) {
+  const w = 120, h = 36, pad = 4;
+  const ranks = t.map((p) => p.rank);
+  const lo = Math.min(...ranks), hi = Math.max(...ranks), span = hi - lo || 1;
+  const pts = t.map((p, k) => [pad + (k * (w - 2 * pad)) / (t.length - 1), pad + ((p.rank - lo) * (h - 2 * pad)) / span]);
+  return { w, h, pts, line: pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ") };
+}
+const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+---
+<Base title="India in the world" description="Where India ranks in 13 global indices, with the edition year, score and a link to each publisher.">
+  <header class="intro">
+    <h1>India in the world</h1>
+    <p class="muted">Where India stands in {indices.length} global indices, from the newest edition of each. Every card links to the publisher. Figures checked on {checked}.</p>
+  </header>
+
+  <div class="controls">
+    <div class="chips scroller" role="group" aria-label="Filter by category">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">All</button>
+      {cats.map((c) => <button type="button" class="chip" data-cat={slug(c)} aria-pressed="false">{c}</button>)}
+    </div>
+    <label class="sort">
+      <span>Sort</span>
+      <select id="sort">
+        <option value="category">By category</option>
+        <option value="best">Best position first</option>
+        <option value="worst">Lowest position first</option>
+      </select>
+    </label>
+  </div>
+  <p class="sr" id="status" aria-live="polite"></p>
+
+  <div class="cards" id="cards">
+    {cats.map((c, ci) => [
+      <h2 class="group" data-cat={slug(c)} data-order={ci * 100}>{c}</h2>,
+      ...indices.filter((i) => i.category === c).map((i, k) => {
+        const s = i.trend.length >= 3 ? spark(i.trend) : null;
+        const score = scoreText(i);
+        return (
+          <article class="card idx" data-cat={slug(c)} data-order={ci * 100 + k + 1} data-pct={pct(i)} aria-labelledby={`t-${i.id}`}>
+            <header>
+              <h3 id={`t-${i.id}`}>{i.name}</h3>
+              <p class="pub">{i.publisher}{i.private && <span class="tag">Private ranking</span>}</p>
+              <p class="measures">{i.measures}</p>
+            </header>
+            <p class="rank"><span class="big">#{i.rank}</span> <span class="of">of {i.n} {i.n_label}</span></p>
+            <div class="pos" role="img" aria-label={`Position ${i.rank} of ${i.n}; rank 1 is on the left`}>
+              <span class="track"><span class="dot" style={`left:${((i.rank - 1) / (i.n - 1)) * 100}%`}></span></span>
+              <span class="ends" aria-hidden="true"><span>1st</span><span>{ord(i.n)}</span></span>
+            </div>
+            {score && <p class="score"><strong>{score}</strong> <span class="muted">{i.score_label}</span></p>}
+            {i.rank_note && <p class="note muted">{i.rank_note}</p>}
+            {s && (
+              <figure class="trend">
+                <svg viewBox={`0 0 ${s.w} ${s.h}`} width={s.w} height={s.h} role="img"
+                  aria-label={`India's rank by ${i.trend_note?.startsWith("Ranks by year") ? "year" : "edition"}: ${i.trend.map((p) => `${p.edition}, ${p.rank}`).join("; ")}`}>
+                  <polyline points={s.line} />
+                  {s.pts.map(([x, y], k) => <circle cx={x} cy={y} r="3"><title>{`${i.trend[k].edition}: #${i.trend[k].rank}`}</title></circle>)}
+                </svg>
+                <figcaption>
+                  <span class="vals">{i.trend.map((p) => p.rank).join(" · ")}</span>
+                  <span class="muted"> ({i.trend[0].edition}–{i.trend[i.trend.length - 1].edition}){i.trend_note && <>. {i.trend_note}</>}</span>
+                </figcaption>
+              </figure>
+            )}
+            <p class="crit"><span class="label">On the method:</span> {i.criticism}</p>
+            <p class="src">{i.edition}, data year {i.year}. <a href={i.source_url} rel="noopener">{i.source_name}</a></p>
+          </article>
+        );
+      }),
+    ])}
+  </div>
+
+  <p class="foot muted">Rank 1 is best in every index shown. Position is rank divided by the number ranked; it is a rough guide because each index ranks a different set of countries. The EIU Democracy Index is not shown because India's rank could not be checked against a public EIU page.</p>
+</Base>
+
+<script>
+  const cards = document.getElementById("cards")!;
+  const nodes = [...cards.children] as HTMLElement[];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
+  const sort = document.getElementById("sort") as HTMLSelectElement;
+  const status = document.getElementById("status")!;
+  let cat = "all";
+
+  function apply() {
+    const mode = sort.value;
+    const by = (a: HTMLElement, b: HTMLElement) =>
+      mode === "category" ? +a.dataset.order! - +b.dataset.order!
+        : (mode === "best" ? 1 : -1) * (+a.dataset.pct! - +b.dataset.pct!) || +a.dataset.order! - +b.dataset.order!;
+    const list = nodes.filter((n) => mode === "category" || n.tagName !== "H2").sort(by);
+    for (const n of nodes) n.hidden = true;
+    for (const n of list) {
+      n.hidden = cat !== "all" && n.dataset.cat !== cat;
+      cards.append(n); // reorder the DOM itself so reading order matches what is shown
+    }
+    const shown = list.filter((n) => !n.hidden && n.tagName !== "H2").length;
+    status.textContent = `${shown} ${shown === 1 ? "index" : "indices"} shown`;
+  }
+
+  chips.forEach((c) => c.addEventListener("click", () => {
+    cat = c.dataset.cat!;
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+    apply();
+  }));
+  sort.addEventListener("change", apply);
+</script>
+
+<style>
+  .intro { margin-bottom: var(--space-3); max-width: 70ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); cursor: pointer;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 44px;
+    transition: border-color var(--fade);
+  }
+  .chip:hover { border-color: var(--muted); }
+  .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sort { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+  .sort select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.45rem 0.6rem; min-height: 44px; }
+
+  .cards { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .group { grid-column: 1 / -1; font-size: 1.35rem; margin: var(--space-3) 0 0; }
+  .group:first-child { margin-top: 0; }
+  [hidden] { display: none !important; }
+
+  .idx { display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; }
+  .idx h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0; }
+  .pub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.8125rem; }
+  .tag { display: inline-block; margin-left: 0.5rem; padding: 0 0.45rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.75rem; }
+  .rank { margin: 0; }
+  .big { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .of { color: var(--muted); }
+  .pos { display: grid; gap: 0.2rem; }
+  .track { position: relative; height: 6px; border-radius: 3px; background: var(--rule); }
+  .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
+  .ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+  .score, .note, .measures, .crit, .src { margin: 0; }
+  .measures { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--muted); }
+  .score strong { font-variant-numeric: tabular-nums; }
+  .note { font-size: 0.8125rem; }
+  .trend { margin: 0; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .trend polyline { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .trend circle { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+  .trend figcaption { font-size: 0.8125rem; }
+  .vals { font-variant-numeric: tabular-nums; }
+  .crit { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: auto; }
+  .crit .label { color: var(--ink); font-weight: 500; }
+  .src { font-size: 0.8125rem; }
+  .foot { margin-top: var(--space-4); font-size: 0.875rem; max-width: 70ch; }
+</style>

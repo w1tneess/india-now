@@ -1,0 +1,16 @@
+{
+  "name": "india-now",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && npx wrangler pages deploy dist --project-name india-now --branch main"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "d3": "^7.9.2"
+  }
+}
