@@ -23,4 +23,4 @@
 ## History photographs
 - Ten eras carry one Wikimedia Commons photograph each; file, author, licence and source live in `data/history.json` (`photo`), and the credits line on /history is built from that.
 - No photograph yet for the independence era (1946–1948) or the liberalisation era: the only Commons frames found were a distant view of Parliament House and an LVM3 rocket picture that may be a model. Add one only with a clean, clearly sourced frame of a subject named in that era's events.
-- Alt text was written for this site; the Rigveda page is described from its Commons title (a 1665 CE copy) and has not been checked against the Schøyen Collection record.
+- Alt text was written for this site. The Rigveda page is checked against the Schøyen Collection record (MS 2162: Dasatayipratisakhya of Saunakacarya, a grammar of the Rigveda, paper, India, 1665).
