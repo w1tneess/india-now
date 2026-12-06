@@ -93,7 +93,9 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   @media (prefers-reduced-transparency: reduce) {
     nav, .site-header { background: var(--paper) !important; backdrop-filter: none !important; }
   }
-  main { padding-top: var(--space-4); padding-bottom: var(--space-5); min-height: 60vh; }
+  /* The footer sits at the bottom of the window even on short pages. */
+  body { display: flex; flex-direction: column; min-height: 100svh; }
+  main { flex: 1 0 auto; width: 100%; padding-top: var(--space-4); padding-bottom: var(--space-5); }
   .site-footer { border-top: 1px solid var(--rule); padding: var(--space-3) 0; font-size: 0.875rem; }
   .site-footer p { margin: 0 0 0.25rem; max-width: 75ch; }
 </style>
