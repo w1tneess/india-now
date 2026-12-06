@@ -44,10 +44,11 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
           <div class="body">
             <div class="lead">
               {e.photo && (
-                <img class="photo" alt={e.photo.alt} loading="lazy" decoding="async"
+                <img class="photo" alt={e.photo.alt} decoding="async"
+                  loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined}
                   src={e.photo.sizes.at(-1)!.src} width={e.photo.sizes.at(-1)!.w} height={e.photo.sizes.at(-1)!.h}
                   srcset={e.photo.sizes.map((s) => `${s.src} ${s.w}w`).join(", ")}
-                  sizes="(min-width: 760px) 320px, 100vw"
+                  sizes="(min-width: 760px) 320px, calc(100vw - 5rem)"
                   style={e.photo.position ? `object-position: ${e.photo.position}` : undefined} />
               )}
               <p class="summary">{e.summary}</p>
