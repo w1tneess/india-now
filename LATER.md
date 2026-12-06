@@ -19,3 +19,8 @@
 - **Sources disagree on two dates.** UNESCO's Taj Mahal page gives 1631–1648 in its short description but 1632–1648 (and 1653 for the complex) in its main text; the site uses the latter. UNESCO dates Nalanda's remains from the 3rd century BCE, while the 427 CE founding comes from Wikipedia's Nalanda article.
 - **Era boundaries are conventions**; others draw them differently (for example, Company rule is sometimes dated from 1765).
 - **Mostly Wikipedia sources**, plus UNESCO. Before launch, consider adding a scholarly or government reference to each era.
+
+## History photographs
+- Ten eras carry one Wikimedia Commons photograph each; file, author, licence and source live in `data/history.json` (`photo`), and the credits line on /history is built from that.
+- No photograph yet for the independence era (1946–1948) or the liberalisation era: the only Commons frames found were a distant view of Parliament House and an LVM3 rocket picture that may be a model. Add one only with a clean, clearly sourced frame of a subject named in that era's events.
+- Alt text was written for this site; the Rigveda page is described from its Commons title (a 1665 CE copy) and has not been checked against the Schøyen Collection record.

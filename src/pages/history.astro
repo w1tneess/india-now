@@ -2,7 +2,9 @@
 import Base from "../layouts/Base.astro";
 import data from "../../data/history.json";
 
-const eras = data.eras;
+type Photo = { alt: string; sizes: { src: string; w: number; h: number }[]; position?: string; by: string; licence: string; licence_url?: string; source_url: string };
+const eras = data.eras as ((typeof data.eras)[number] & { photo?: Photo })[];
+const photoEras = eras.filter((e) => e.photo);
 const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
 <Base title="How India got here" description="Twelve eras of Indian history, from the Indus Valley to 2026, each with key events and sources.">
@@ -40,7 +42,16 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
             <span class="range">{e.range}</span>
           </summary>
           <div class="body">
-            <p class="summary">{e.summary}</p>
+            <div class="lead">
+              {e.photo && (
+                <img class="photo" alt={e.photo.alt} loading="lazy" decoding="async"
+                  src={e.photo.sizes.at(-1)!.src} width={e.photo.sizes.at(-1)!.w} height={e.photo.sizes.at(-1)!.h}
+                  srcset={e.photo.sizes.map((s) => `${s.src} ${s.w}w`).join(", ")}
+                  sizes="(min-width: 760px) 320px, 100vw"
+                  style={e.photo.position ? `object-position: ${e.photo.position}` : undefined} />
+              )}
+              <p class="summary">{e.summary}</p>
+            </div>
             <h3>Key events</h3>
             <ol class="events">
               {e.events.map((ev) => <li><span class="yr">{ev.year}</span><span>{ev.text}</span></li>)}
@@ -56,6 +67,9 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
   </div>
 
   <p class="foot muted">Summaries are written for this site. Each era lists the sources its dates were checked against; historians date several of these periods differently.</p>
+  <p class="foot credits muted">Photographs from Wikimedia Commons: {photoEras.map((e, i) => (
+    <>{i > 0 && "; "}{e.title} by <a href={e.photo!.source_url} rel="noopener">{e.photo!.by}</a> ({e.photo!.licence_url ? <a href={e.photo!.licence_url} rel="noopener license">{e.photo!.licence}</a> : e.photo!.licence})</>
+  ))}.</p>
 </Base>
 
 <script>
@@ -150,7 +164,14 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
 
   .body { padding: 0 var(--space-3) var(--space-3); animation: fade-in var(--fade); }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-  .summary { max-width: 68ch; font-family: var(--serif); font-size: 1.0625rem; }
+  .summary { max-width: 68ch; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.65; margin: 0; }
+  .lead { display: grid; gap: var(--space-2); margin-bottom: var(--space-2); }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--rule); }
+  @media (min-width: 760px) {
+    .lead { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: var(--space-3); }
+    .photo { order: 2; aspect-ratio: 4 / 3; }
+  }
+  .credits { margin-top: var(--space-2); font-size: 0.8125rem; }
   .body h3 { font-family: var(--sans); font-size: 0.875rem; font-weight: 500; color: var(--muted); margin: var(--space-3) 0 var(--space-1); }
   .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
   .events li { display: grid; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }

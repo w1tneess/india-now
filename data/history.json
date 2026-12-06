@@ -34,7 +34,26 @@
           "name": "Dholavira: a Harappan City, UNESCO World Heritage Centre",
           "url": "https://whc.unesco.org/en/list/1645/"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "The excavated ruins of Dholavira in Gujarat, on a grassy mound",
+        "sizes": [
+          {
+            "src": "/history/photo-f21432139-500.webp",
+            "w": 500,
+            "h": 375
+          },
+          {
+            "src": "/history/photo-f21432139-960.webp",
+            "w": 960,
+            "h": 720
+          }
+        ],
+        "by": "Himalyan",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dholavira_gujarat.jpg"
+      }
     },
     {
       "id": "vedic",
@@ -72,7 +91,31 @@
           "name": "Upanishads, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Upanishads"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "A Sanskrit manuscript page on the Rigveda, copied in 1665 CE",
+        "sizes": [
+          {
+            "src": "/history/photo-f84934504-500.webp",
+            "w": 500,
+            "h": 290
+          },
+          {
+            "src": "/history/photo-f84934504-960.webp",
+            "w": 960,
+            "h": 557
+          },
+          {
+            "src": "/history/photo-f84934504.webp",
+            "w": 1280,
+            "h": 743
+          }
+        ],
+        "by": "Ms Sarah Welch",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:1665_CE_manuscript_copy,_Dasatayi_Pratisakhya_Saunakacharya_11th_century_BCE_Rigveda,_Schoyen_Collection_Norway.jpg"
+      }
     },
     {
       "id": "maurya",
@@ -114,7 +157,26 @@
           "name": "Kalinga War, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Kalinga_War"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "Ashoka's rock edict at Dhauli, Odisha, carved into the face of a boulder",
+        "sizes": [
+          {
+            "src": "/history/photo-f72269659-500.webp",
+            "w": 500,
+            "h": 332
+          },
+          {
+            "src": "/history/photo-f72269659-960.webp",
+            "w": 960,
+            "h": 638
+          }
+        ],
+        "by": "Bhajish Bharathan",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rock_edicts_of_Ashoka_at_Dhauli.jpg"
+      }
     },
     {
       "id": "gupta",
@@ -156,7 +218,31 @@
           "name": "Aryabhatiya, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Aryabhatiya"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "Brick ruins of the monastery at Nalanda, Bihar",
+        "sizes": [
+          {
+            "src": "/history/photo-f7829887-500.webp",
+            "w": 500,
+            "h": 335
+          },
+          {
+            "src": "/history/photo-f7829887-960.webp",
+            "w": 960,
+            "h": 643
+          },
+          {
+            "src": "/history/photo-f7829887.webp",
+            "w": 1280,
+            "h": 857
+          }
+        ],
+        "by": "Hideyuki KAMON",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nalanda_Buddhist_University_Ruins,_which_flourished_from_427_to_1197_CE,_Nalanda,_Bihar.jpg"
+      }
     },
     {
       "id": "early-medieval",
@@ -194,7 +280,31 @@
           "name": "Brihadisvara Temple, Thanjavur, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Thanjavur"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "Carved figures on the Brihadisvara Temple at Thanjavur",
+        "sizes": [
+          {
+            "src": "/history/photo-f51016169-500.webp",
+            "w": 500,
+            "h": 340
+          },
+          {
+            "src": "/history/photo-f51016169-960.webp",
+            "w": 960,
+            "h": 652
+          },
+          {
+            "src": "/history/photo-f51016169.webp",
+            "w": 1280,
+            "h": 870
+          }
+        ],
+        "by": "Vengolis",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_3407.jpg"
+      }
     },
     {
       "id": "sultanate",
@@ -240,7 +350,31 @@
           "name": "First Battle of Panipat, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/First_Battle_of_Panipat"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "The Vittala temple at Hampi, the Vijayanagara capital, seen through a stone doorway",
+        "sizes": [
+          {
+            "src": "/history/photo-f64282603-500.webp",
+            "w": 500,
+            "h": 333
+          },
+          {
+            "src": "/history/photo-f64282603-960.webp",
+            "w": 960,
+            "h": 640
+          },
+          {
+            "src": "/history/photo-f64282603.webp",
+            "w": 1280,
+            "h": 853
+          }
+        ],
+        "by": "Indrajit Das",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Vittala_temple_in_Hampi_01.jpg"
+      }
     },
     {
       "id": "mughal",
@@ -286,7 +420,31 @@
           "name": "Shivaji, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Shivaji"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "The Taj Mahal at Agra, seen across its garden",
+        "sizes": [
+          {
+            "src": "/history/photo-f17075129-500.webp",
+            "w": 500,
+            "h": 346
+          },
+          {
+            "src": "/history/photo-f17075129-960.webp",
+            "w": 960,
+            "h": 664
+          },
+          {
+            "src": "/history/photo-f17075129.webp",
+            "w": 1280,
+            "h": 885
+          }
+        ],
+        "by": "Yann, edited by King of Hearts and Jbarta",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit3.jpg"
+      }
     },
     {
       "id": "company",
@@ -328,7 +486,31 @@
           "name": "Indian Rebellion of 1857, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "Stone walls of the fort at Srirangapatna, Tipu Sultan's capital",
+        "sizes": [
+          {
+            "src": "/history/photo-f18306559-500.webp",
+            "w": 500,
+            "h": 333
+          },
+          {
+            "src": "/history/photo-f18306559-960.webp",
+            "w": 960,
+            "h": 640
+          },
+          {
+            "src": "/history/photo-f18306559.webp",
+            "w": 1280,
+            "h": 853
+          }
+        ],
+        "by": "Chitra sivakumar",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Srirangapatnam_Fort_5.JPG"
+      }
     },
     {
       "id": "raj",
@@ -374,7 +556,31 @@
           "name": "Salt March, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Salt_March"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "Statues of marchers at the National Salt Satyagraha Memorial in Dandi",
+        "sizes": [
+          {
+            "src": "/history/photo-f87951471-500.webp",
+            "w": 500,
+            "h": 333
+          },
+          {
+            "src": "/history/photo-f87951471-960.webp",
+            "w": 960,
+            "h": 640
+          },
+          {
+            "src": "/history/photo-f87951471.webp",
+            "w": 1280,
+            "h": 853
+          }
+        ],
+        "by": "Snehrashmi",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:National_Salt_Satyagraha_Memorial_30.jpg"
+      }
     },
     {
       "id": "independence",
@@ -462,7 +668,22 @@
           "name": "1951–52 Indian general election, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/1951%E2%80%9352_Indian_general_election"
         }
-      ]
+      ],
+      "photo": {
+        "alt": "An illuminated page of the original Constitution of India",
+        "sizes": [
+          {
+            "src": "/history/photo-f1098021-500.webp",
+            "w": 500,
+            "h": 670
+          }
+        ],
+        "position": "top",
+        "by": "Beohar Rammanohar Sinha (illumination) and Prem Behari Narain Raizada (calligraphy)",
+        "licence": "Public domain",
+        "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Constitution_of_India.jpg"
+      }
     },
     {
       "id": "liberalisation",
