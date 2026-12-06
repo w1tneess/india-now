@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import data from "../../data/rankings.json";
 
-type Index = (typeof data.indices)[number] & { score_display?: string; rank_note?: string; trend_note?: string; private?: boolean };
+type Index = (typeof data.indices)[number] & { score_display?: string; rank_note?: string; trend_note?: string; private?: boolean; criticism_sources?: { name: string; url: string }[] };
 const indices = data.indices as Index[];
 const cats = data.categories;
 const slug = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-");
@@ -75,7 +75,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
                 </figcaption>
               </figure>
             )}
-            <p class="crit"><span class="label">On the method:</span> {i.criticism}</p>
+            <p class="crit"><span class="label">On the method:</span> {i.criticism}{i.criticism_sources && <> Sources: {i.criticism_sources.map((s, k) => <>{k > 0 && "; "}<a href={s.url} rel="noopener">{s.name}</a></>)}.</>}</p>
             <p class="src">{i.edition}, data year {i.year}. <a href={i.source_url} rel="noopener">{i.source_name}</a></p>
           </article>
         );

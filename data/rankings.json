@@ -168,7 +168,17 @@
       "source_url": "https://www.globalhungerindex.org/india.html",
       "rank_note": "Shared with Ethiopia.",
       "criticism": "Three of its four indicators concern children; the Government of India has publicly disputed the method. The publishers say ranks are not comparable across editions.",
-      "trend": []
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "GHI methodology",
+          "url": "https://www.globalhungerindex.org/methodology.html"
+        },
+        {
+          "name": "PIB, Ministry of Women and Child Development, 2022",
+          "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1868103"
+        }
+      ]
     },
     {
       "id": "whr",
@@ -262,7 +272,17 @@
       "source_name": "RSF, India",
       "source_url": "https://rsf.org/en/country/india",
       "criticism": "Built partly from questionnaires answered by journalists and experts; the Government of India has disputed its findings.",
-      "trend": []
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "RSF methodology",
+          "url": "https://rsf.org/en/methodology-used-compiling-world-press-freedom-index-2026"
+        },
+        {
+          "name": "Lok Sabha reply, reported by PTI, 2022",
+          "url": "https://timesofindia.indiatimes.com/india/government-dont-agree-with-press-freedom-index-methodology-questionable/articleshow/92991595.cms"
+        }
+      ]
     },
     {
       "id": "epi",
@@ -280,7 +300,17 @@
       "source_name": "Yale EPI 2026, India",
       "source_url": "https://epi.yale.edu/2026/results/country/IND",
       "criticism": "Ranks are sensitive to how indicators are chosen and weighted; India's environment ministry has disputed the method of past editions.",
-      "trend": []
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "Pinar, Journal of Environmental Management, 2022",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0301479722003401"
+        },
+        {
+          "name": "PIB, Ministry of Environment, 2022",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1832058"
+        }
+      ]
     },
     {
       "id": "gpi",
