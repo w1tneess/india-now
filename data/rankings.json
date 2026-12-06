@@ -49,7 +49,13 @@
         }
       ],
       "trend_note": "Ranks by year, all from the October 2026 WEO data.",
-      "score_display": "US$3.91 trillion"
+      "score_display": "US$3.91 trillion",
+      "criticism_sources": [
+        {
+          "name": "IMF, Finance & Development: GDP",
+          "url": "https://www.imf.org/external/pubs/ft/fandd/basics/14_gdp.htm"
+        }
+      ]
     },
     {
       "id": "gdp_pc",
@@ -91,7 +97,13 @@
         }
       ],
       "trend_note": "Ranks by year, all from the October 2026 WEO data.",
-      "score_display": "US$2,670"
+      "score_display": "US$2,670",
+      "criticism_sources": [
+        {
+          "name": "IMF, Finance & Development: GDP",
+          "url": "https://www.imf.org/external/pubs/ft/fandd/basics/14_gdp.htm"
+        }
+      ]
     },
     {
       "id": "gii",
@@ -130,6 +142,12 @@
           "edition": "2026",
           "rank": 38
         }
+      ],
+      "criticism_sources": [
+        {
+          "name": "WIPO, India in the GII 2026",
+          "url": "https://www.wipo.int/gii-ranking/en/india"
+        }
       ]
     },
     {
@@ -149,7 +167,17 @@
       "source_name": "UNDP, HDR 2026 Statistical Annex, Table 1",
       "source_url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf",
       "criticism": "A national average that does not reflect inequality; UNDP advises against comparing ranks across report editions because data are revised.",
-      "trend": []
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "UNDP, Human Development Index",
+          "url": "https://hdr.undp.org/data-center/human-development-index"
+        },
+        {
+          "name": "UNDP, Data reader's guide",
+          "url": "https://hdr.undp.org/reports-and-publications/2020-human-development-report/data-readers-guide"
+        }
+      ]
     },
     {
       "id": "ghi",
@@ -218,7 +246,17 @@
           "rank": 116
         }
       ],
-      "trend_note": "Earlier editions as shown on the current dashboard, which may include later revisions."
+      "trend_note": "Earlier editions as shown on the current dashboard, which may include later revisions.",
+      "criticism_sources": [
+        {
+          "name": "World Happiness Report, About",
+          "url": "https://www.worldhappiness.report/about/"
+        },
+        {
+          "name": "Are international happiness rankings reliable? (arXiv, 2025)",
+          "url": "https://arxiv.org/abs/2509.06867"
+        }
+      ]
     },
     {
       "id": "gggi",
@@ -236,7 +274,13 @@
       "source_name": "World Economic Forum, Global Gender Gap Report 2026",
       "source_url": "https://reports.weforum.org/docs/WEF_GGGR_Report_2026.pdf",
       "criticism": "Measures gaps between men and women, not absolute levels, so a country can score well even where both have low outcomes.",
-      "trend": []
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "WEF, Global Gender Gap Report, methodology appendix",
+          "url": "https://www.weforum.org/publications/global-gender-gap-report-2025/"
+        }
+      ]
     },
     {
       "id": "cpi",
@@ -254,7 +298,13 @@
       "source_name": "Transparency International, India",
       "source_url": "https://www.transparency.org/en/countries/india",
       "criticism": "Measures perceptions of experts and businesspeople, not corruption itself.",
-      "trend": []
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "Transparency International, How CPI scores are calculated",
+          "url": "https://www.transparency.org/en/news/how-cpi-scores-are-calculated"
+        }
+      ]
     },
     {
       "id": "rsf",
@@ -327,8 +377,14 @@
       "year": "2026",
       "source_name": "Institute for Economics & Peace, Global Peace Index 2026",
       "source_url": "https://gpi.economicsandpeace.org/",
-      "criticism": "Counts military spending, arms trade and external conflict alongside internal safety, so large military powers tend to rank lower.",
-      "trend": []
+      "criticism": "Combines internal safety with militarisation (military spending, weapons imports, nuclear and heavy weapons) and involvement in external conflicts, so a large military counts against a country even where internal safety is good.",
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "IEP, GPI methodology",
+          "url": "https://www.visionofhumanity.org/understanding-the-global-peace-index-methodology/"
+        }
+      ]
     },
     {
       "id": "gfp",
@@ -346,8 +402,14 @@
       "year": "2026",
       "source_name": "Global Firepower, India 2026",
       "source_url": "https://www.globalfirepower.com/country-military-strength-detail.php?country_id=india",
-      "criticism": "A private ranking whose full formula is not published; it counts quantities of equipment and resources rather than how forces perform.",
-      "trend": []
+      "criticism": "A private ranking built from more than 60 factors whose weights are not published; it counts manpower, equipment, finances and geography rather than training or how forces perform.",
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "Global Firepower, 2026 ranking",
+          "url": "https://www.globalfirepower.com/countries-listing.php"
+        }
+      ]
     },
     {
       "id": "henley",
@@ -366,8 +428,14 @@
       "source_name": "Henley Passport Index, global ranking",
       "source_url": "https://www.henleyglobal.com/passport-index/ranking",
       "rank_note": "Passports with the same score share a rank, so the last rank is well below 199.",
-      "criticism": "Counts visa-free entry only; it says nothing about processing times, cost or how often visas are refused.",
-      "trend": []
+      "criticism": "Counts destinations a passport holder can enter without applying for a visa in advance, including visa on arrival and electronic travel authorisations; it says nothing about processing times, cost or how often visas are refused.",
+      "trend": [],
+      "criticism_sources": [
+        {
+          "name": "Henley & Partners, Methodology",
+          "url": "https://www.henleyglobal.com/passport-index/methodology"
+        }
+      ]
     }
   ]
 }

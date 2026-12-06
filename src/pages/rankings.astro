@@ -75,7 +75,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
                 </figcaption>
               </figure>
             )}
-            <p class="crit"><span class="label">On the method:</span> {i.criticism}{i.criticism_sources && <> Sources: {i.criticism_sources.map((s, k) => <>{k > 0 && "; "}<a href={s.url} rel="noopener">{s.name}</a></>)}.</>}</p>
+            <p class="crit"><span class="label">On the method:</span> {i.criticism}{i.criticism_sources && <> {i.criticism_sources.length > 1 ? "Sources" : "Source"}: {i.criticism_sources.map((s, k) => <>{k > 0 && "; "}<a href={s.url} rel="noopener">{s.name}</a></>)}.</>}</p>
             <p class="src">{i.edition}, data year {i.year}. <a href={i.source_url} rel="noopener">{i.source_name}</a></p>
           </article>
         );
