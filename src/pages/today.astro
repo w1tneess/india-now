@@ -24,6 +24,7 @@ const clientData = {
     ))}
   </div>
 
+  <div class="board">
   <div class="atlas">
     <figure class="card map">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="map-label">
@@ -63,6 +64,7 @@ const clientData = {
       <li>Ranks can exaggerate small gaps: many states sit within a point or two of each other.</li>
     </ul>
   </section>
+  </div>
 
   <script type="application/json" id="atlas-data" set:html={JSON.stringify(clientData)} />
 </Base>
@@ -234,6 +236,26 @@ const clientData = {
   @media (max-width: 520px) { .rank :global(.group button) { grid-template-columns: 1fr; gap: 0; } }
 
   .fair { margin-top: var(--space-4); }
+  .fair ul { max-width: 75ch; }
+
+  /* Map only as tall as the screen allows, so the legend stays in view. */
+  @media (min-width: 900px) {
+    .map svg { max-height: calc(100svh - var(--header-h) - 14rem); min-height: 420px; }
+  }
+  /* Wide screens: map pinned left, the ranked list in the middle, the state's details pinned right,
+     so a row picked far down the list still shows its details. Grid placement only; reading order is unchanged. */
+  @media (min-width: 1360px) {
+    .board { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 340px; column-gap: var(--space-3); align-items: start; }
+    .atlas { display: contents; }
+    .map, .panel { position: sticky; top: calc(var(--header-h) + var(--space-2)); grid-row: 1 / span 3; }
+    .map { grid-column: 1; }
+    .panel { grid-column: 3; max-height: calc(100svh - var(--header-h) - 2 * var(--space-2)); overflow-y: auto; }
+    .map svg { max-height: calc(100svh - var(--header-h) - 9rem); }
+    .info, .ranked, .fair { grid-column: 2; }
+    .info { margin-top: 0; }
+    .fair { margin-top: var(--space-3); }
+    .rank :global(button) { grid-template-columns: 1.75rem minmax(0, 9.5rem) minmax(0, 1fr) auto; }
+  }
   .fair h2 { font-size: 1.25rem; }
   .fair ul { margin: 0; padding-left: 1.2rem; }
   .fair li { margin-bottom: 0.5rem; }

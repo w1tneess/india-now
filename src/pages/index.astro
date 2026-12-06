@@ -7,7 +7,7 @@ import history from "../../data/history.json";
 
 // Every figure here is read from /data at build time, so it stays in step with the section pages.
 const lit = MEASURES.find((m) => m.id === "literacy")!;
-const atlas = buildAtlas(480, 544, 0); // whole-pixel paths keep the page light
+const atlas = buildAtlas(720, 816, 0); // whole-pixel paths keep the page light; built large enough to stay crisp on wide screens
 const litValue = atlas.india.literacy;
 const fill = (v: number | null) => (v === null ? "var(--nodata)" : lit.ramp![band(v, lit.breaks!)]);
 // States fill in on load from lowest to highest literacy: the order is the data.
@@ -88,7 +88,7 @@ const span = `${first.replace(/–.*/, "")}${first.endsWith("BCE") ? " BCE" : ""
 
   .map { margin: 0; }
   .map svg { display: block; width: 100%; max-width: 520px; max-height: calc(100svh - var(--header-h) - 8rem); height: auto; margin: 0 auto; }
-  .map path { stroke: var(--paper); stroke-width: 0.6; animation: fill-in 360ms ease-out backwards; animation-delay: calc(var(--i) * 28ms + 150ms); }
+  .map path { stroke: var(--paper); stroke-width: 0.9; animation: fill-in 360ms ease-out backwards; animation-delay: calc(var(--i) * 28ms + 150ms); }
   @keyframes fill-in { from { opacity: 0; } } /* resting state is visible, so reduced motion shows the whole map */
   .key { display: flex; align-items: center; justify-content: center; gap: 2px; margin: var(--space-2) 0 0; font-size: 0.8125rem; color: var(--muted); }
   .key span:first-child { margin-right: var(--space-1); }
@@ -103,5 +103,10 @@ const span = `${first.replace(/–.*/, "")}${first.endsWith("BCE") ? " BCE" : ""
     .contents li > a { grid-template-columns: 5rem minmax(0, 1fr); }
     .n { font-size: 1.875rem; }
     .src { margin-left: calc(5rem + var(--space-2)); }
+  }
+  /* Wide screens: the contents keep a reading width and the map takes the rest of the row. */
+  @media (min-width: 1280px) {
+    .front { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); column-gap: var(--space-5); min-height: calc(100svh - var(--header-h) - 2 * var(--space-4)); }
+    .map svg { max-width: none; max-height: calc(100svh - var(--header-h) - 7rem); }
   }
 </style>

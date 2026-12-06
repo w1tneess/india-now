@@ -48,7 +48,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
                   loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined}
                   src={e.photo.sizes.at(-1)!.src} width={e.photo.sizes.at(-1)!.w} height={e.photo.sizes.at(-1)!.h}
                   srcset={e.photo.sizes.map((s) => `${s.src} ${s.w}w`).join(", ")}
-                  sizes="(min-width: 760px) 320px, calc(100vw - 5rem)"
+                  sizes="(min-width: 1280px) 420px, (min-width: 760px) 320px, calc(100vw - 5rem)"
                   style={e.photo.position ? `object-position: ${e.photo.position}` : undefined} />
               )}
               <p class="summary">{e.summary}</p>
@@ -172,6 +172,11 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
     .lead { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: var(--space-3); }
     .photo { order: 2; aspect-ratio: 4 / 3; }
   }
+  @media (min-width: 1280px) {
+    .layout { grid-template-columns: 260px minmax(0, 1fr); }
+    .lead { grid-template-columns: minmax(0, 1fr) 420px; gap: var(--space-4); }
+  }
+  .events li > span:last-child { max-width: 75ch; }
   .credits { margin-top: var(--space-2); font-size: 0.8125rem; }
   .body h3 { font-family: var(--sans); font-size: 0.875rem; font-weight: 500; color: var(--muted); margin: var(--space-3) 0 var(--space-1); }
   .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
