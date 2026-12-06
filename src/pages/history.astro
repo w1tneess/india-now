@@ -103,7 +103,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
     background: var(--paper); padding: var(--space-1) 0; border-bottom: 1px solid var(--rule); margin-bottom: var(--space-2);
     font-size: 0.875rem; color: var(--muted);
   }
-  .jump select { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.45rem 0.6rem; min-height: 44px; }
+  .jump select { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.75rem; min-height: 44px; }
 
   .layout { display: block; }
   .map { display: none; }
@@ -114,7 +114,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
   }
   .map ol { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--rule); }
   .map li { position: relative; }
-  .map a { display: grid; padding: 0.35rem 0; text-decoration: none; color: var(--muted); transition: color var(--fade); }
+  .map a { display: grid; padding: 0.25rem 0; text-decoration: none; color: var(--muted); transition: color var(--fade); }
   .map a::before {
     content: ""; position: absolute; left: calc(-1rem - 6px); top: 0.75rem; width: 10px; height: 10px; border-radius: 50%;
     background: var(--paper); border: 2px solid var(--rule); transition: background var(--fade), border-color var(--fade);
@@ -127,7 +127,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
   .toggles { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: var(--space-2); }
   .toggles button {
     font: inherit; font-size: 0.875rem; color: var(--ink); cursor: pointer; background: var(--card);
-    border: 1px solid var(--rule); border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 44px; transition: border-color var(--fade);
+    border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1rem; min-height: 44px; transition: border-color var(--fade);
   }
   .toggles button:hover { border-color: var(--muted); }
 
@@ -151,12 +151,12 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
   .body { padding: 0 var(--space-3) var(--space-3); animation: fade-in var(--fade); }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   .summary { max-width: 68ch; font-family: var(--serif); font-size: 1.0625rem; }
-  .body h3 { font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: var(--space-3) 0 var(--space-1); }
+  .body h3 { font-family: var(--sans); font-size: 0.875rem; font-weight: 500; color: var(--muted); margin: var(--space-3) 0 var(--space-1); }
   .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .events li { display: grid; grid-template-columns: 1fr; gap: 0.1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .events li { display: grid; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
   @media (min-width: 560px) { .events li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-2); } }
-  .yr { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .yr { font-weight: 500; font-variant-numeric: tabular-nums; }
   .sources { margin: 0; padding-left: 1.1rem; font-size: 0.875rem; }
-  .sources li + li { margin-top: 0.3rem; }
+  .sources li + li { margin-top: 0.25rem; }
   .foot { margin-top: var(--space-4); font-size: 0.875rem; max-width: 70ch; }
 </style>

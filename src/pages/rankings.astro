@@ -67,7 +67,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
                 <svg viewBox={`0 0 ${s.w} ${s.h}`} width={s.w} height={s.h} role="img"
                   aria-label={`India's rank by ${i.trend_note?.startsWith("Ranks by year") ? "year" : "edition"}: ${i.trend.map((p) => `${p.edition}, ${p.rank}`).join("; ")}`}>
                   <polyline points={s.line} />
-                  {s.pts.map(([x, y], k) => <circle cx={x} cy={y} r="3"><title>{`${i.trend[k].edition}: #${i.trend[k].rank}`}</title></circle>)}
+                  {s.pts.map(([x, y], k) => <circle cx={x} cy={y} r="3" class={k === s.pts.length - 1 ? "now" : undefined}><title>{`${i.trend[k].edition}: #${i.trend[k].rank}`}</title></circle>)}
                 </svg>
                 <figcaption>
                   <span class="vals">{i.trend.map((p) => p.rank).join(" · ")}</span>
@@ -123,13 +123,13 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .chip {
     font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); cursor: pointer;
-    background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 44px;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1rem; min-height: 44px;
     transition: border-color var(--fade);
   }
   .chip:hover { border-color: var(--muted); }
   .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .sort { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
-  .sort select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.45rem 0.6rem; min-height: 44px; }
+  .sort select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.75rem; min-height: 44px; }
 
   .cards { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
   @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -138,27 +138,28 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
   .group:first-child { margin-top: 0; }
   [hidden] { display: none !important; }
 
-  .idx { display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; }
+  .idx { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; }
   .idx h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0; }
-  .pub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.8125rem; }
-  .tag { display: inline-block; margin-left: 0.5rem; padding: 0 0.45rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.75rem; }
+  .pub { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.8125rem; }
+  .tag { display: inline-block; margin-left: 0.5rem; padding: 0 0.5rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.75rem; }
   .rank { margin: 0; }
-  .big { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .big { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
   .of { color: var(--muted); }
-  .pos { display: grid; gap: 0.2rem; }
+  .pos { display: grid; gap: 0.25rem; }
   .track { position: relative; height: 6px; border-radius: 3px; background: var(--rule); }
   .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
   .ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
   .score, .note, .measures, .crit, .src { margin: 0; }
-  .measures { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--muted); }
+  .measures { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
   .score strong { font-variant-numeric: tabular-nums; }
   .note { font-size: 0.8125rem; }
   .trend { margin: 0; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
   .trend polyline { fill: none; stroke: var(--muted); stroke-width: 1.5; }
-  .trend circle { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+  .trend circle { fill: var(--muted); stroke: var(--card); stroke-width: 1.5; }
+  .trend circle.now { fill: var(--accent); } /* only the newest edition carries saffron */
   .trend figcaption { font-size: 0.8125rem; }
   .vals { font-variant-numeric: tabular-nums; }
-  .crit { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: auto; }
+  .crit { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.75rem; margin-top: auto; }
   .crit .label { color: var(--ink); font-weight: 500; }
   .src { font-size: 0.8125rem; }
   .foot { margin-top: var(--space-4); font-size: 0.875rem; max-width: 70ch; }

@@ -48,14 +48,14 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0 0 var(--space-2); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; margin: 0 0 var(--space-2); }
 h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.015em; }
 h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 p { margin: 0 0 var(--space-2); }
 
-/* Saffron alone is under 4.5:1 on paper, so link text stays ink and saffron marks the underline. */
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: text-decoration-color var(--fade); }
-a:hover { text-decoration-thickness: 2.5px; }
+/* Link text stays ink with a grey underline; saffron is kept for "you are here" and shows on hover. */
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: text-decoration-color var(--fade); }
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2.5px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-2); }
