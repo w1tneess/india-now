@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { MEASURES } from "../lib/atlas";
+import rankings from "../../data/rankings.json";
+import history from "../../data/history.json";
+---
+<Base title="Page not found" description="This page does not exist on India Now.">
+  <div class="nf">
+    <h1>Page not found</h1>
+    <p class="muted">There is no page at this address. It may have been mistyped, or the link may be out of date.</p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/today">India today</a>: {MEASURES.length} measures for every state and union territory</li>
+      <li><a href="/rankings">India in the world</a>: where India ranks in {rankings.indices.length} global indices</li>
+      <li><a href="/history">How India got here</a>: {history.eras.length} eras of Indian history</li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .nf { max-width: 60ch; padding: var(--space-4) 0; }
+  ul { margin: 0; padding-left: 1.1rem; }
+  li + li { margin-top: var(--space-1); }
+</style>
