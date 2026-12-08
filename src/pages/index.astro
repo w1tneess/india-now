@@ -35,7 +35,7 @@ const noAssembly = atlas.states.filter((s) => s.government === "No elected assem
 const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.government === p).length })).filter((g) => g.n);
 ---
 <Base title="India Now">
-  <div class="front dye">
+  <div class="front">
     <div class="intro">
       <h1>India Now</h1>
       <p class="lede">Where India stands today, how it ranks in the world, and how it got here, with a year and a source for every figure.</p>
@@ -76,7 +76,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
       </ul>
     </div>
 
-    <figure class="map plate" id="home-map"><div class="plate-core">
+    <figure class="map plate" id="home-map">
       <div class="map-tabs chips" role="group" aria-label="Measure shown on the map">
         {homeMeasures.map((m, i) => <button type="button" class="chip" data-measure={m.id} aria-pressed={i === 0 ? "true" : "false"}>{m.label}</button>)}
       </div>
@@ -92,7 +92,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
         <ul class="legend key" set:html={legendHtml(lit, atlas.states, PARTY_COLOURS)} />
         <p class="src map-src"><span id="home-map-india">India: {litValue}%.</span> <span id="home-map-src">{lit.year}. <a href={lit.source_url} rel="noopener">{lit.source_name}</a></span></p>
       </figcaption>
-    </div></figure>
+    </figure>
   </div>
 
   <section class="section strip-sec" aria-labelledby="strip-h">
@@ -194,57 +194,54 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
 </script>
 
 <style>
-  /* The first screen: an indigo band holding the contents on the left and the map, printed on a cotton plate, on the right. */
-  .front {
-    display: grid; gap: var(--space-4); align-items: center;
-    margin-top: calc(-1 * (var(--head-flow) + var(--space-4)));
-    padding: calc(var(--head-flow) + var(--space-4)) 0 var(--space-5);
-    margin-bottom: 20px;
-  }
+  /* The first screen: contents on the left, the map in a quiet frame on the right. */
+  .front { display: grid; gap: var(--space-4); align-items: center; padding: var(--space-4) 0 var(--space-2); }
   @media (min-width: 900px) { .front { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
-  h1 { font-size: clamp(3.2rem, 9vw, 6.5rem); line-height: 0.92; letter-spacing: -0.04em; font-weight: 300; margin-bottom: var(--space-3); color: var(--on-indigo); }
-  .lede { font-family: var(--serif); font-weight: 300; font-size: var(--t-lg); line-height: 1.5; max-width: 34ch; color: var(--on-indigo); margin-bottom: var(--space-4); }
+  h1 { font-size: clamp(2.8rem, 8vw, 5.75rem); line-height: 0.95; letter-spacing: -0.04em; font-weight: 300; margin-bottom: var(--space-3); }
+  .lede { font-family: var(--serif); font-weight: 350; font-size: var(--t-lg); line-height: 1.5; max-width: 34ch; color: var(--ink-2); margin-bottom: var(--space-4); }
 
-  .contents { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(243 236 223 / 0.28); }
-  .contents li { border-bottom: 1px solid rgb(243 236 223 / 0.14); padding: var(--space-1) 0 var(--space-2); }
+  .contents { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .contents li { border-bottom: 1px solid var(--rule); padding: var(--space-1) 0 var(--space-2); }
   .contents li > a {
     display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-2); align-items: baseline;
-    text-decoration: none; margin: 0 calc(-1 * var(--space-2)); padding: var(--space-1) var(--space-2); border-radius: var(--radius);
+    text-decoration: none; margin: 0 calc(-1 * var(--space-1)); padding: var(--space-1); border-radius: var(--radius);
     transition: background-color var(--fade), transform 160ms var(--ease);
   }
-  .contents li > a:hover { background: var(--indigo-2); color: var(--on-indigo); }
+  .contents li > a:hover { background: var(--paper-2); color: var(--ink); }
   .contents li > a:active { transform: scale(0.99); }
-  .n { grid-row: span 2; font-size: 2.4rem; font-weight: 400; color: var(--turmeric); }
-  .t { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; justify-self: start;
-       background: linear-gradient(var(--turmeric), var(--turmeric)) 0 100% / 0 2px no-repeat; transition: background-size var(--fade); }
-  .contents li > a:hover .t, .contents li > a:focus-visible .t { background-size: 100% 2px; } /* the underline draws on hover */
-  .d { grid-column: 2; color: var(--on-indigo-muted); font-size: var(--t-sm); margin-top: 0.25rem; }
+  .n { grid-row: span 2; font-size: 2.4rem; font-weight: 350; color: var(--accent-ink); }
+  .t { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; justify-self: start;
+       background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat; transition: background-size var(--fade); }
+  .contents li > a:hover .t, .contents li > a:focus-visible .t { background-size: 100% 1px; } /* the underline draws on hover */
+  .d { grid-column: 2; color: var(--muted); font-size: var(--t-sm); margin-top: 0.25rem; }
   .contents .src { margin: 0.25rem 0 0 calc(6.5rem + var(--space-2)); }
 
   .map { margin: 0; }
-  .map-tabs { display: flex; justify-content: center; width: fit-content; margin: 0 auto var(--space-2); }
-  .map-tabs .chip { padding-inline: 0.85rem; }
+  .map-tabs { display: flex; justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto var(--space-2); }
+  .map-tabs .chip { padding-inline: 0.8rem; }
   .map-frame { position: relative; }
   .map path, .map .pin { cursor: pointer; transition: fill 450ms var(--ease); }
   .map .pin { stroke: var(--card); stroke-width: 1.5; }
   .map .hl { stroke: var(--ink); stroke-width: 1.6; }
   .map-src { text-align: center; margin: 0.4rem 0 0; }
-  .map svg { display: block; width: 100%; max-width: 520px; max-height: calc(100svh - var(--head-flow) - 14rem); height: auto; margin: 0 auto; }
+  .map svg { display: block; width: 100%; max-width: 520px; max-height: calc(100svh - var(--header-h) - 14rem); height: auto; margin: 0 auto; }
   .map path { stroke: var(--card); stroke-width: 0.9; animation: fill-in 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 28ms + 150ms); }
   @keyframes fill-in { from { opacity: 0; } } /* resting state is visible, so reduced motion shows the whole map */
   .key { justify-content: center; margin-top: var(--space-1); }
 
-  @media (max-width: 899px) { .map svg { max-width: 360px; } }
+  @media (max-width: 899px) { .map svg { max-width: 420px; max-height: none; } }
   @media (max-width: 519px) {
-    .front { gap: var(--space-3); }
-    .contents li > a { grid-template-columns: 5rem minmax(0, 1fr); }
-    .n { font-size: 1.875rem; }
-    .contents .src { margin-left: calc(5rem + var(--space-2)); }
-    .plate > .plate-core { padding: var(--space-2); }
+    .front { gap: var(--space-4); padding-top: var(--space-3); }
+    .contents li > a { grid-template-columns: 4.75rem minmax(0, 1fr); column-gap: 0.75rem; }
+    .n { font-size: 1.75rem; }
+    .t { font-size: 1.2rem; }
+    .contents .src { margin-left: calc(4.75rem + 0.75rem); }
+    .map-tabs { display: flex; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; width: auto; } /* centred overflow would clip the first option */
+    .map-tabs .chip { flex: none; }
   }
   @media (min-width: 1280px) {
-    .front { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); column-gap: var(--space-5); min-height: calc(100svh - var(--space-4)); }
-    .map svg { max-width: none; max-height: calc(100svh - var(--head-flow) - 13rem); }
+    .front { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); column-gap: var(--space-5); min-height: calc(100svh - var(--header-h) - var(--space-4)); }
+    .map svg { max-width: none; max-height: calc(100svh - var(--header-h) - 13rem); }
   }
 
   .section { border-top: 1px solid var(--rule-strong); padding-top: var(--space-3); }

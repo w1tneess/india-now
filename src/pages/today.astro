@@ -13,7 +13,7 @@ const clientData = {
 };
 ---
 <Base title="India today" description="State-by-state maps of India on 8 measures: literacy, poverty, jobs, income, HDI, SDG score and who governs.">
-  <header class="dye page-head compact">
+  <header class="page-head compact">
     <h1>India today</h1>
     <p class="dek">Eight measures, state by state, each with its survey year and source.</p>
     <p class="facts">Pick a measure, then tap a state or a row to see all eight values and where it ranks. Band breaks are fixed, so the same colour means the same range for every state.</p>
@@ -252,7 +252,7 @@ const clientData = {
     position: fixed; z-index: 15; left: 0; right: 0; top: auto; bottom: 0;
     max-height: 44vh; overflow-y: auto; overscroll-behavior: contain;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0;
-    padding-bottom: calc(var(--space-3) + 80px + env(safe-area-inset-bottom)); /* clears the floating tab bar */
+    padding-bottom: calc(var(--space-3) + var(--tabbar-h) + env(safe-area-inset-bottom)); /* clears the tab bar */
     box-shadow: 0 -8px 24px rgb(0 0 0 / 0.12);
     animation: sheet-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }

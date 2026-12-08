@@ -21,8 +21,8 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#1F2A5C" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1C2552" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181F" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <script is:inline>
@@ -38,7 +38,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     <header class="site-header">
       <div class="wrap"><div class="bar">
         <a class="brand" href="/">India <span>Now</span></a>
-        <nav aria-label="Main">
+        <nav class="main-nav" aria-label="Main">
           <ul>
             {nav.map((item) => (
               <li><a href={item.href} aria-current={item.href === path ? "page" : undefined}><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={item.icon} /><span>{item.label}</span></a></li>
@@ -55,14 +55,30 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap foot">
-        <a class="brand" href="/">India <span>Now</span></a>
-        <ul class="foot-nav">
-          {nav.slice(1).map((item) => <li><a href={item.href}>{item.blurb}</a></li>)}
-        </ul>
-        <div class="foot-notes">
-          <p>Every figure on this site carries its year and a link to its source. Where a source has no figure, the site says “No data” rather than showing a zero.</p>
-          <p class="muted">Map boundaries follow the Survey of India. Independent and non-partisan; no tracking.</p>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="/">India <span>Now</span></a>
+            <p>Where India stands today, how it ranks in the world, and how it got here.</p>
+          </div>
+          <nav class="foot-col" aria-label="Footer">
+            <h2 class="fh">Explore</h2>
+            <ul class="foot-nav">
+              {nav.slice(1).map((item) => {
+                const [head, ...rest] = item.blurb.split(": ");
+                return <li><a href={item.href}><span class="fl">{head}</span><span class="fb">{rest.join(": ")}</span></a></li>;
+              })}
+            </ul>
+          </nav>
+          <div class="foot-col">
+            <h2 class="fh">About the figures</h2>
+            <p>Every figure on this site carries its year and a link to its source. Where a source has no figure, the site says “No data” rather than showing a zero.</p>
+            <p>Map boundaries follow the Survey of India.</p>
+          </div>
+        </div>
+        <div class="foot-base">
+          <p>Independent and non-partisan. No tracking.</p>
+          <a class="top" href="#">Back to top<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></a>
         </div>
       </div>
     </footer>
@@ -92,78 +108,81 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
 </html>
 
 <style>
-  /* The header is a floating cotton pill over the indigo band. Phones: brand and theme up top, sections in a floating indigo tab pill at the bottom. */
-  .site-header { position: relative; z-index: 30; height: var(--head-flow); display: flex; align-items: center; pointer-events: none; }
-  .site-header > .wrap { width: 100%; }
-  .bar {
-    pointer-events: auto; display: flex; align-items: center; gap: var(--space-2); height: 52px; padding: 0 6px 0 20px;
-    background: var(--card); border-radius: 999px;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent), 0 14px 34px -18px rgb(10 14 40 / 0.55);
-  }
-  .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); display: inline-flex; align-items: center; gap: 0.45rem; }
-  .brand::before { content: ""; width: 0.7rem; height: 0.7rem; background: var(--accent); transform: rotate(45deg); border-radius: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--turmeric) 55%, transparent); }
-  .brand span { font-weight: 300; color: var(--accent-ink); }
+  /* Wide screens: a sticky header in a soft raised bar. Phones: brand and theme up top, sections in a tab bar docked at the bottom. */
+  .site-header { position: relative; z-index: 30; }
+  .bar { display: flex; align-items: center; gap: var(--space-2); height: 60px; }
+  .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); display: inline-flex; align-items: center; gap: 0.5rem; }
+  .brand::before { content: ""; width: 0.55rem; height: 0.55rem; background: var(--accent); transform: rotate(45deg); border-radius: 1.5px; }
+  .brand span { font-weight: 300; color: var(--muted); }
   .brand:hover { color: var(--ink); }
-  nav { margin-left: auto; }
-  nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .main-nav { margin-left: auto; }
+  .main-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
   .theme {
-    flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-    background: var(--paper-2); border: 0; color: var(--ink-2); cursor: pointer; border-radius: 50%; transition: color var(--fade), background-color var(--fade), transform 160ms var(--ease);
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    background: none; border: 1px solid var(--rule); color: var(--ink-2); cursor: pointer; border-radius: 50%;
+    transition: color var(--fade), background-color var(--fade), border-color var(--fade), transform 160ms var(--ease);
   }
-  .theme:hover { color: var(--on-indigo); background: var(--indigo); }
+  .theme:hover { color: var(--ink); background: var(--paper-2); border-color: var(--rule-strong); }
   .theme svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .theme .moon { display: none; }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .theme .sun { display: none; } :global(:root:not([data-theme="light"])) .theme .moon { display: block; } }
   :global(:root[data-theme="dark"]) .theme .sun { display: none; }
   :global(:root[data-theme="dark"]) .theme .moon { display: block; }
-  nav a { display: flex; align-items: center; text-decoration: none; color: var(--ink-2); font-weight: 500; border-radius: 999px; transition: color var(--fade), background-color var(--fade); -webkit-tap-highlight-color: transparent; }
-  .ico { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .main-nav a { display: flex; align-items: center; text-decoration: none; color: var(--muted); font-weight: 500; transition: color var(--fade), background-color var(--fade); -webkit-tap-highlight-color: transparent; }
+  .main-nav a:hover { color: var(--ink); }
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 639px) {
-    .theme { margin-left: auto; }
-    nav {
-      position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 30;
-      background: var(--indigo); border-radius: 999px; padding: 5px;
-      box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06) inset, 0 18px 40px -16px rgb(10 14 40 / 0.7);
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .theme { margin-left: auto; width: 40px; height: 40px; }
+    .main-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--rule); padding: 4px 4px env(safe-area-inset-bottom);
     }
-    nav ul { justify-content: space-around; }
-    nav li { flex: 1; }
-    nav a { flex-direction: column; justify-content: center; gap: 1px; min-height: 52px; font-size: 0.6875rem; color: var(--on-indigo-muted); }
-    nav a[aria-current="page"] { color: #1A1F3D; background: var(--turmeric); }
-    nav a[aria-current="page"] .ico { stroke-width: 2; }
-    nav a:focus-visible { outline-color: var(--turmeric); } /* madder fails 3:1 on indigo */
-    nav a:active { transform: scale(0.94); transition: transform 100ms var(--ease); }
-    body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .main-nav ul { justify-content: space-around; }
+    .main-nav li { flex: 1; }
+    .main-nav a { flex-direction: column; justify-content: center; gap: 3px; height: calc(var(--tabbar-h) - 4px); font-size: 0.6875rem; letter-spacing: 0.01em; }
+    .main-nav .ico { width: 48px; height: 28px; padding: 3px 13px; border-radius: 999px; transition: background-color var(--fade); }
+    .main-nav a[aria-current="page"] { color: var(--accent-ink); }
+    .main-nav a[aria-current="page"] .ico { background: var(--tint); stroke-width: 1.9; }
+    .main-nav a:active .ico { transform: scale(0.92); transition: transform 100ms var(--ease); }
+    body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
   }
   @media (min-width: 640px) {
-    .site-header { position: sticky; top: 0; }
+    .site-header { position: sticky; top: 0; padding-top: 12px; height: var(--header-h); }
+    .bar {
+      height: 54px; padding: 0 6px 0 18px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: 16px; box-shadow: var(--shadow);
+    }
     .ico { display: none; }
-    nav ul { gap: 2px; }
-    nav li:first-child { display: none; } /* the brand already links home */
-    nav a { height: 40px; padding: 0 1rem; font-size: var(--t-sm); }
-    nav a:hover { color: var(--ink); background: var(--paper-2); }
-    nav a[aria-current="page"] { color: var(--on-indigo); background: var(--indigo); }
+    .main-nav ul { gap: 2px; }
+    .main-nav li:first-child { display: none; } /* the brand already links home */
+    .main-nav a { height: 40px; padding: 0 0.95rem; font-size: var(--t-sm); border-radius: 10px; }
+    .main-nav a:hover { background: var(--paper-2); }
+    .main-nav a[aria-current="page"] { color: var(--accent-ink); background: var(--tint); }
+    .theme { margin-left: var(--space-1); width: 40px; height: 40px; }
   }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) nav a[aria-current="page"] { background: var(--accent); color: #1A1F3D; } }
-  :global(:root[data-theme="dark"]) nav a[aria-current="page"] { background: var(--accent); color: #1A1F3D; }
-  @media (max-width: 639px) {
-    @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) nav a[aria-current="page"] { background: var(--turmeric); } }
-    :global(:root[data-theme="dark"]) nav a[aria-current="page"] { background: var(--turmeric); }
-  }
-  /* The footer sits at the bottom of the window even on short pages: an indigo band capped with the print border. */
+
+  /* The footer sits at the bottom of the window even on short pages. */
   body { display: flex; flex-direction: column; min-height: 100svh; }
-  main { flex: 1 0 auto; width: 100%; padding-top: var(--space-4); padding-bottom: var(--space-6); }
-  .site-footer { position: relative; background: var(--indigo); color: var(--on-indigo); padding: calc(var(--space-5) + 20px) 0 var(--space-5); font-size: var(--t-xs); }
-  .site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 20px; background: var(--print) repeat-x center / 40px 20px; }
-  .site-footer .brand { color: var(--on-indigo); font-size: 1.6rem; }
-  .site-footer .brand span { color: var(--turmeric); }
-  .site-footer a { text-decoration-color: color-mix(in srgb, var(--turmeric) 60%, transparent); }
-  .site-footer a:hover { color: #fff; text-decoration-color: var(--turmeric); }
-  .site-footer :focus-visible { outline-color: var(--turmeric); }
-  .foot { display: grid; gap: var(--space-3); }
-  .foot-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: var(--t-sm); }
-  .foot-notes { color: var(--on-indigo-muted); }
-  .foot-notes p { margin: 0 0 0.5rem; max-width: 60ch; }
-  .foot-notes .muted { color: var(--on-indigo-muted); }
-  @media (min-width: 900px) { .foot { grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; } }
+  main { flex: 1 0 auto; width: 100%; padding-top: var(--space-2); padding-bottom: var(--space-6); }
+  .site-footer { background: var(--paper-2); border-top: 1px solid var(--rule); padding: var(--space-5) 0 var(--space-3); font-size: var(--t-sm); color: var(--ink-2); }
+  .foot-grid { display: grid; gap: var(--space-4); }
+  .foot-brand .brand { font-size: 1.5rem; }
+  .foot-brand p { color: var(--muted); max-width: 30ch; margin: var(--space-2) 0 0; font-family: var(--serif); font-size: var(--t-md); line-height: 1.5; }
+  .fh { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; color: var(--ink); letter-spacing: 0.01em; margin: 0 0 var(--space-2); }
+  .foot-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .foot-nav a { display: grid; gap: 1px; padding: 0.45rem 0.6rem; margin: 0 -0.6rem; border-radius: var(--radius); text-decoration: none; transition: background-color var(--fade); }
+  .foot-nav a:hover { background: var(--paper); color: var(--ink); }
+  .fl { font-weight: 500; color: var(--ink); }
+  .fb { font-size: var(--t-xs); color: var(--muted); }
+  .fb::first-letter { text-transform: uppercase; }
+  .foot-col p { margin: 0 0 0.75rem; max-width: 46ch; color: var(--muted); font-size: var(--t-sm); }
+  .foot-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--rule); font-size: var(--t-xs); color: var(--muted); }
+  .foot-base p { margin: 0; }
+  .top { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; text-decoration: none; color: var(--ink-2); }
+  .top svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--fade); }
+  .top:hover svg { transform: translateY(-2px); }
+  @media (min-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foot-brand { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .foot-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); } .foot-brand { grid-column: auto; } }
 </style>

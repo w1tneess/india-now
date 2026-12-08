@@ -22,7 +22,7 @@ function spark(t: { edition: string; rank: number }[]) {
 const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
 <Base title="India in the world" description="Where India ranks in 13 global indices, with the edition year, score and a link to each publisher.">
-  <header class="dye page-head">
+  <header class="page-head">
     <h1>India in the world</h1>
     <p class="dek">Where India stands in {indices.length} global indices, from the newest edition of each.</p>
     <p class="facts">Every row links to its publisher and notes known criticism of the method. Figures checked on {checked}.</p>
