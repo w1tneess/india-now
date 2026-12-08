@@ -1,5 +1,16 @@
 # Later
 
+## /politics (data/politics.json, checked 2026-12-08)
+- **Out of scope for now:** Rajya Sabha, state elections, vote share, manifestos.
+- **INC seats where Wikipedia tables differ:** the INC electoral-history table gives 153 (1977), 351 (1980) and 415 (1984). The site keeps 154 (1977 election page infobox), 353 (Lokniti-CSDS) and 414 (404 + 10, 1984 election page).
+- **Janata Party 1977:** the 1977 election page's infobox shows 298 seats and its results table shows 295. The site uses 295.
+- **Turnout:** the ECI Atlas is used throughout. Wikipedia's List of Indian general elections gives 45.44 (1957), 61.95 (1989) and 56.73 (1991); Lokniti gives 57.01 for 1980 against the Atlas's 56.9. The 2024 Wikipedia figure was not read.
+- **1980 house size:** Lokniti says 12 Assam seats and 1 Meghalaya seat were not polled (529 + 13 = 542), while the ECI Atlas gives 543 seats. The site keeps 543; the majority line is 272 either way.
+- **1991–92 note widened:** the 1991 election page says 2 Bihar seats and 1 Uttar Pradesh seat were also not polled, besides the 6 Jammu & Kashmir seats. That accounts for 534 filled, and the note says so.
+- **1980 BJP note:** the sources checked say the BJP dates from 1980 but none gave the month, so the note says "later in 1980" instead of "April 1980".
+- **Party labels where sources differ:** Wikipedia lists P. V. Narasimha Rao as INC(I); the brief and the site say INC. The PMO page lists Chandra Shekhar as Janata Dal (S); Wikipedia and the site say Samajwadi Janata Party (R).
+- **Deve Gowda's exit note** ("Resigned") comes from the brief; the marker on Wikipedia's row was not read.
+
 ## /today
 - No data in the provided CSVs, shown as "No data" on the map:
   - Income per person: Dadra and Nagar Haveli and Daman and Diu, Ladakh, Lakshadweep.
