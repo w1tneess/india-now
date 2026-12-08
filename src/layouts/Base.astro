@@ -13,6 +13,8 @@ const nav = [
   { href: "/history", label: "History", blurb: "How India got here: twelve eras", icon: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' },
   { href: "/politics", label: "Politics", blurb: "How India has voted: Lok Sabha and Prime Ministers", icon: '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>' },
 ];
+// Logo mark: three points growing from past to present, the last and largest one is now.
+const mark = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="mk-tile"/><circle cx="8.5" cy="19" r="2" class="mk-dot" opacity=".45"/><circle cx="14.5" cy="17" r="2.75" class="mk-dot" opacity=".7"/><circle cx="22" cy="14" r="4.25" class="mk-dot"/></svg>';
 const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
 ---
 <!doctype html>
@@ -37,7 +39,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap"><div class="bar">
-        <a class="brand" href="/">India <span>Now</span></a>
+        <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm">India <span>Now</span></span></a>
         <nav class="main-nav" aria-label="Main">
           <ul>
             {nav.map((item) => (
@@ -58,7 +60,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       <div class="wrap">
         <div class="foot-grid">
           <div class="foot-brand">
-            <a class="brand" href="/">India <span>Now</span></a>
+            <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm">India <span>Now</span></span></a>
             <p>Where India stands today, how it ranks in the world, and how it got here.</p>
           </div>
           <nav class="foot-col" aria-label="Footer">
@@ -112,8 +114,11 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .site-header { position: relative; z-index: 30; }
   .bar { display: flex; align-items: center; gap: var(--space-2); height: 60px; }
   .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); display: inline-flex; align-items: center; gap: 0.5rem; }
-  .brand::before { content: ""; width: 0.55rem; height: 0.55rem; background: var(--accent); transform: rotate(45deg); border-radius: 1.5px; }
-  .brand span { font-weight: 300; color: var(--muted); }
+  .brand :global(.mark) { width: 1.45em; height: 1.45em; flex: none; transition: transform 300ms var(--ease); }
+  .brand :global(.mk-tile) { fill: var(--accent); }
+  .brand :global(.mk-dot) { fill: var(--card); }
+  .brand:hover :global(.mark) { transform: rotate(-6deg); }
+  .wm span { font-weight: 300; color: var(--muted); }
   .brand:hover { color: var(--ink); }
   .main-nav { margin-left: auto; }
   .main-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
