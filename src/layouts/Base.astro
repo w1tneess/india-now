@@ -97,7 +97,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .site-header > .wrap { width: 100%; }
   .bar {
     pointer-events: auto; display: flex; align-items: center; gap: var(--space-2); height: 52px; padding: 0 6px 0 20px;
-    background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 999px;
+    background: var(--card); border-radius: 999px;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent), 0 14px 34px -18px rgb(10 14 40 / 0.55);
   }
   .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); display: inline-flex; align-items: center; gap: 0.45rem; }
@@ -131,13 +131,12 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     nav a { flex-direction: column; justify-content: center; gap: 1px; min-height: 52px; font-size: 0.6875rem; color: var(--on-indigo-muted); }
     nav a[aria-current="page"] { color: #1A1F3D; background: var(--turmeric); }
     nav a[aria-current="page"] .ico { stroke-width: 2; }
+    nav a:focus-visible { outline-color: var(--turmeric); } /* madder fails 3:1 on indigo */
     nav a:active { transform: scale(0.94); transition: transform 100ms var(--ease); }
     body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   }
   @media (min-width: 640px) {
     .site-header { position: sticky; top: 0; }
-    /* Blur only here: on phones it would become the containing block of the fixed tab bar. */
-    .bar { -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
     .ico { display: none; }
     nav ul { gap: 2px; }
     nav li:first-child { display: none; } /* the brand already links home */

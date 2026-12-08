@@ -251,8 +251,8 @@ const clientData = {
   .panel.sheet {
     position: fixed; z-index: 15; left: 0; right: 0; top: auto; bottom: 0;
     max-height: 44vh; overflow-y: auto; overscroll-behavior: contain;
-    border-radius: 8px 8px 0 0; border-bottom: 0;
-    padding-bottom: calc(var(--space-3) + 56px + env(safe-area-inset-bottom));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0;
+    padding-bottom: calc(var(--space-3) + 80px + env(safe-area-inset-bottom)); /* clears the floating tab bar */
     box-shadow: 0 -8px 24px rgb(0 0 0 / 0.12);
     animation: sheet-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
