@@ -5,19 +5,21 @@ export default defineConfig({
   output: "static",
   fonts: [
     {
-      name: "Inter",
-      cssVariable: "--font-inter",
+      // Text face. latin-ext carries the rupee sign; only latin is preloaded (see Base.astro).
+      name: "Instrument Sans",
+      cssVariable: "--font-sans",
       provider: fontProviders.fontsource(),
-      weights: [400, 500, 600],
+      weights: ["400 700"],
       styles: ["normal"],
-      subsets: ["latin"],
+      subsets: ["latin", "latin-ext"],
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
-      name: "Source Serif 4",
+      // Display and figures: a warm, slightly inked serif in the spirit of block-print lettering.
+      name: "Fraunces",
       cssVariable: "--font-serif",
       provider: fontProviders.fontsource(),
-      weights: [400, 600],
+      weights: ["300 700"],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["Georgia", "serif"],
