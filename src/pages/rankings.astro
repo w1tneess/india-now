@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import RankStrip from "../components/RankStrip.astro";
 import data from "../../data/rankings.json";
 
 type Index = (typeof data.indices)[number] & { score_display?: string; rank_note?: string; trend_note?: string; private?: boolean; criticism_sources?: { name: string; url: string }[] };
@@ -21,17 +22,24 @@ function spark(t: { edition: string; rank: number }[]) {
 const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
 <Base title="India in the world" description="Where India ranks in 13 global indices, with the edition year, score and a link to each publisher.">
-  <header class="intro">
+  <header class="page-head">
     <h1>India in the world</h1>
-    <p class="muted">Where India stands in {indices.length} global indices, from the newest edition of each. Every card links to the publisher. Figures checked on {checked}.</p>
+    <p class="dek">Where India stands in {indices.length} global indices, from the newest edition of each.</p>
+    <p class="facts">Every row links to its publisher and notes known criticism of the method. Figures checked on {checked}.</p>
   </header>
+
+  <section class="overview" aria-labelledby="ov-h">
+    <h2 id="ov-h">At a glance</h2>
+    <p class="lede-note">India between first and last place in each index, best position first. Select an index to read its method and source below.</p>
+    <RankStrip link />
+  </section>
 
   <div class="controls">
     <div class="chips scroller" role="group" aria-label="Filter by category">
       <button type="button" class="chip" data-cat="all" aria-pressed="true">All</button>
       {cats.map((c) => <button type="button" class="chip" data-cat={slug(c)} aria-pressed="false">{c}</button>)}
     </div>
-    <label class="sort">
+    <label class="select">
       <span>Sort</span>
       <select id="sort">
         <option value="category">By category</option>
@@ -49,41 +57,49 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
         const s = i.trend.length >= 3 ? spark(i.trend) : null;
         const score = scoreText(i);
         return (
-          <article class="card idx" data-cat={slug(c)} data-order={ci * 100 + k + 1} data-pct={pct(i)} aria-labelledby={`t-${i.id}`}>
-            <header>
+          <article class="idx" id={`idx-${i.id}`} data-cat={slug(c)} data-order={ci * 100 + k + 1} data-pct={pct(i)} aria-labelledby={`t-${i.id}`}>
+            <header class="hd">
               <h3 id={`t-${i.id}`}>{i.name}</h3>
               <p class="pub">{i.publisher}{i.private && <span class="tag">Private ranking</span>}</p>
               <p class="measures">{i.measures}</p>
             </header>
-            <p class="rank"><span class="big">#{i.rank}</span> <span class="of">of {i.n} {i.n_label}</span></p>
-            <div class="pos" role="img" aria-label={`Position ${i.rank} of ${i.n}; rank 1 is on the left`}>
-              <span class="track"><span class="dot" style={`left:${((i.rank - 1) / (i.n - 1)) * 100}%`}></span></span>
-              <span class="ends" aria-hidden="true"><span>1st</span><span>{ord(i.n)}</span></span>
+            <div class="rk-cell">
+              <p class="rank"><span class="big figure-n">#{i.rank}</span> <span class="of">of {i.n} {i.n_label}</span></p>
+              {score && <p class="score"><strong class="num">{score}</strong> <span class="muted">{i.score_label}</span></p>}
             </div>
-            {score && <p class="score"><strong>{score}</strong> <span class="muted">{i.score_label}</span></p>}
-            {i.rank_note && <p class="note muted">{i.rank_note}</p>}
-            {s && (
-              <figure class="trend">
-                <svg viewBox={`0 0 ${s.w} ${s.h}`} width={s.w} height={s.h} role="img"
-                  aria-label={`India's rank by ${i.trend_note?.startsWith("Ranks by year") ? "year" : "edition"}: ${i.trend.map((p) => `${p.edition}, ${p.rank}`).join("; ")}`}>
-                  <polyline points={s.line} />
-                  {s.pts.map(([x, y], k) => <circle cx={x} cy={y} r="3" class={k === s.pts.length - 1 ? "now" : undefined}><title>{`${i.trend[k].edition}: #${i.trend[k].rank}`}</title></circle>)}
-                </svg>
-                <figcaption>
-                  <span class="vals">{i.trend.map((p) => p.rank).join(" · ")}</span>
-                  <span class="muted"> ({i.trend[0].edition}–{i.trend[i.trend.length - 1].edition}){i.trend_note && <>. {i.trend_note}</>}</span>
-                </figcaption>
-              </figure>
-            )}
-            <p class="crit"><span class="label">On the method:</span> {i.criticism}{i.criticism_sources && <> {i.criticism_sources.length > 1 ? "Sources" : "Source"}: {i.criticism_sources.map((s, k) => <>{k > 0 && "; "}<a href={s.url} rel="noopener">{s.name}</a></>)}.</>}</p>
-            <p class="src">{i.edition}, data year {i.year}. <a href={i.source_url} rel="noopener">{i.source_name}</a></p>
+            <div class="pos-cell">
+              <div class="pos" role="img" aria-label={`Position ${i.rank} of ${i.n}; rank 1 is on the left`}>
+                <span class="track"><span class="dot" style={`left:${((i.rank - 1) / (i.n - 1)) * 100}%`}></span></span>
+                <span class="ends" aria-hidden="true"><span>1st</span><span>{ord(i.n)}</span></span>
+              </div>
+              {i.rank_note && <p class="note muted">{i.rank_note}</p>}
+            </div>
+            <div class:list={["tr-cell", { none: !s }]}>
+              {s && (
+                <figure class="trend">
+                  <svg viewBox={`0 0 ${s.w} ${s.h}`} width={s.w} height={s.h} role="img"
+                    aria-label={`India's rank by ${i.trend_note?.startsWith("Ranks by year") ? "year" : "edition"}: ${i.trend.map((p) => `${p.edition}, ${p.rank}`).join("; ")}`}>
+                    <polyline points={s.line} />
+                    {s.pts.map(([x, y], k) => <circle cx={x} cy={y} r="3" class={k === s.pts.length - 1 ? "now" : undefined}><title>{`${i.trend[k].edition}: #${i.trend[k].rank}`}</title></circle>)}
+                  </svg>
+                  <figcaption>
+                    <span class="vals">{i.trend.map((p) => p.rank).join(", ")}</span>
+                    <span class="muted"> ({i.trend[0].edition}–{i.trend[i.trend.length - 1].edition}){i.trend_note && <>. {i.trend_note}</>}</span>
+                  </figcaption>
+                </figure>
+              )}
+            </div>
+            <div class="meta">
+              <p class="crit"><span class="label">On the method:</span> {i.criticism}{i.criticism_sources && <> {i.criticism_sources.length > 1 ? "Sources" : "Source"}: {i.criticism_sources.map((s, k) => <>{k > 0 && "; "}<a href={s.url} rel="noopener">{s.name}</a></>)}.</>}</p>
+              <p class="src">{i.edition}, data year {i.year}. <a href={i.source_url} rel="noopener">{i.source_name}</a></p>
+            </div>
           </article>
         );
       }),
     ])}
   </div>
 
-  <p class="foot muted">Rank 1 is best in every index shown. Position is rank divided by the number ranked; it is a rough guide because each index ranks a different set of countries. The EIU Democracy Index is not shown because India's rank could not be checked against a public EIU page.</p>
+  <p class="foot-note">Rank 1 is best in every index shown. Position is rank divided by the number ranked; it is a rough guide because each index ranks a different set of countries. The EIU Democracy Index is not shown because India's rank could not be checked against a public EIU page.</p>
 </Base>
 
 <script>
@@ -116,54 +132,67 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
     apply();
   }));
   sort.addEventListener("change", apply);
+
+  // Overview rows jump to their ledger row: show every category first so the row is visible, then flash it.
+  document.querySelectorAll<HTMLAnchorElement>("[data-jump]").forEach((a) => a.addEventListener("click", (ev) => {
+    const row = document.getElementById(a.dataset.jump!);
+    if (!row) return;
+    ev.preventDefault();
+    if (row.hidden) chips[0].click();
+    history.replaceState(null, "", a.hash);
+    row.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
+    row.querySelector<HTMLElement>("h3")!.setAttribute("tabindex", "-1");
+    row.querySelector<HTMLElement>("h3")!.focus({ preventScroll: true });
+  }));
 </script>
 
 <style>
-  .intro { margin-bottom: var(--space-3); max-width: 70ch; }
-  .controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chip {
-    font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); cursor: pointer;
-    background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1rem; min-height: 44px;
-    transition: border-color var(--fade);
-  }
-  .chip:hover { border-color: var(--muted); }
-  .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .sort { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
-  .sort select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.75rem; min-height: 44px; }
+  .overview { margin-bottom: var(--space-5); }
+  .overview h2 { font-size: var(--t-2xl); margin-bottom: var(--space-1); }
+  .idx { scroll-margin-top: calc(var(--header-h) + var(--space-2)); }
+  .idx h3:focus { outline: none; }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: end; justify-content: space-between; margin-bottom: var(--space-2); }
+  .controls .chips { flex: 1 1 32rem; }
 
-  .cards { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
-  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  /* Sorted views have no group headings, so wide screens can take a fourth column without leaving gaps. */
-  @media (min-width: 1400px) { .cards[data-mode="best"], .cards[data-mode="worst"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .group { grid-column: 1 / -1; font-size: 1.35rem; margin: var(--space-3) 0 0; }
-  .group:first-child { margin-top: 0; }
-  [hidden] { display: none !important; }
+  /* A ledger: one ruled row per index, grouped under category headings. */
+  .group { font-size: var(--t-xl); margin: var(--space-5) 0 0; padding-bottom: var(--space-1); border-bottom: 1px solid var(--rule-strong); }
+  .cards > .group:first-child, .cards[data-mode="best"] > :first-child, .cards[data-mode="worst"] > :first-child { margin-top: var(--space-3); }
 
-  .idx { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; }
-  .idx h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0; }
-  .pub { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.8125rem; }
-  .tag { display: inline-block; margin-left: 0.5rem; padding: 0 0.5rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.75rem; }
-  .rank { margin: 0; }
-  .big { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
-  .of { color: var(--muted); }
-  .pos { display: grid; gap: 0.25rem; }
-  .track { position: relative; height: 6px; border-radius: 3px; background: var(--rule); }
-  .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
+  .idx { display: grid; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); font-size: var(--t-sm); }
+  .idx p { margin: 0; }
+  .hd h3 { font-size: var(--t-xl); margin: 0; }
+  .pub { margin-top: 0.25rem !important; color: var(--ink-2); font-size: var(--t-xs); }
+  .tag { display: inline-block; margin-left: 0.5rem; padding: 0 0.4rem; border: 1px solid var(--rule-strong); border-radius: 2px; font-size: 0.75rem; color: var(--muted); }
+  .measures { margin-top: 0.4rem !important; font-size: var(--t-xs); color: var(--muted); max-width: 52ch; }
+  .rk-cell { display: grid; gap: 0.4rem; align-content: start; }
+  .big { font-size: 2.5rem; }
+  .of { color: var(--muted); display: block; margin-top: 0.3rem; }
+  .pos-cell { display: grid; gap: 0.5rem; align-content: start; padding-top: 0.9rem; }
+  .pos { display: grid; gap: 0.35rem; }
+  .track { position: relative; height: 2px; background: var(--rule-strong); }
+  .track::before, .track::after { content: ""; position: absolute; top: -4px; width: 1px; height: 10px; background: var(--rule-strong); }
+  .track::before { left: 0; } .track::after { right: 0; }
+  .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--paper); }
   .ends { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
-  .score, .note, .measures, .crit, .src { margin: 0; }
-  .measures { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
-  .score strong { font-variant-numeric: tabular-nums; }
-  .note { font-size: 0.8125rem; }
-  .trend { margin: 0; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .note { font-size: var(--t-xs); }
+  .trend { margin: 0; display: grid; gap: 0.25rem; }
   .trend polyline { fill: none; stroke: var(--muted); stroke-width: 1.5; }
-  .trend circle { fill: var(--muted); stroke: var(--card); stroke-width: 1.5; }
+  .trend circle { fill: var(--muted); stroke: var(--paper); stroke-width: 1.5; }
   .trend circle.now { fill: var(--accent); } /* only the newest edition carries saffron */
-  .trend figcaption { font-size: 0.8125rem; }
+  .trend figcaption { font-size: var(--t-xs); }
   .vals { font-variant-numeric: tabular-nums; }
-  .crit { font-size: 0.8125rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 0.75rem; margin-top: auto; }
-  .crit .label { color: var(--ink); font-weight: 500; }
-  .src { font-size: 0.8125rem; }
-  .foot { margin-top: var(--space-4); font-size: 0.875rem; max-width: 70ch; }
+  .meta { display: grid; gap: 0.5rem var(--space-4); font-size: var(--t-xs); color: var(--muted); }
+  .crit .label { color: var(--ink); font-weight: 600; }
+  .tr-cell.none { display: none; }
+
+  @media (min-width: 900px) {
+    .idx {
+      grid-template-columns: minmax(0, 1.5fr) 11rem minmax(0, 1fr) 10.5rem;
+      grid-template-areas: "hd rk pos tr" "meta meta meta meta"; column-gap: var(--space-4);
+    }
+    .hd { grid-area: hd; } .rk-cell { grid-area: rk; } .pos-cell { grid-area: pos; } .tr-cell { grid-area: tr; }
+    .tr-cell.none { display: block; }
+    .meta { grid-area: meta; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  }
 </style>

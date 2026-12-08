@@ -74,7 +74,12 @@ export type StateRow = {
   raw: Record<string, string>;
   government: string;
   governmentDetail: string;
+  /** Centre of a union territory too small to tap on the map; drawn as a pin. */
+  pin?: [number, number];
 };
+
+// Union territories whose shapes are a few pixels across at any map size.
+const PINNED = new Set(["Chandigarh", "Delhi", "Dadra and Nagar Haveli and Daman and Diu", "Puducherry", "Lakshadweep"]);
 
 const num = (s: string | undefined) => (s === undefined || s.trim() === "" ? null : Number(s));
 const byState = (csv: string) => new Map(csvParse(csv).map((r) => [r.state as string, r]));
@@ -104,7 +109,8 @@ export function buildAtlas(width = 600, height = 680, digits = 3) {
     }
     const g = gov.get(name);
     if (!g) throw new Error(`No government row for ${name}`);
-    return { name, path: path(f) ?? "", values, raw, government: g.government, governmentDetail: g.government_detail };
+    const pin = PINNED.has(name) ? path.centroid(f).map((v) => +v.toFixed(1)) as [number, number] : undefined;
+    return { name, path: path(f) ?? "", values, raw, government: g.government, governmentDetail: g.government_detail, ...(pin && { pin }) };
   }).sort((a, b) => a.name.localeCompare(b.name));
 
   const india: Record<string, string> = {};

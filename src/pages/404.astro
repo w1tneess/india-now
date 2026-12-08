@@ -3,22 +3,25 @@ import Base from "../layouts/Base.astro";
 import { MEASURES } from "../lib/atlas";
 import rankings from "../../data/rankings.json";
 import history from "../../data/history.json";
+import politics from "../../data/politics.json";
 ---
 <Base title="Page not found" description="This page does not exist on India Now.">
   <div class="nf">
     <h1>Page not found</h1>
-    <p class="muted">There is no page at this address. It may have been mistyped, or the link may be out of date.</p>
+    <p class="dek">There is no page at this address. It may have been mistyped, or the link may be out of date.</p>
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/today">India today</a>: {MEASURES.length} measures for every state and union territory</li>
       <li><a href="/rankings">India in the world</a>: where India ranks in {rankings.indices.length} global indices</li>
       <li><a href="/history">How India got here</a>: {history.eras.length} eras of Indian history</li>
+      <li><a href="/politics">How India has voted</a>: all {politics.elections.length} Lok Sabha elections and every Prime Minister since 1947</li>
     </ul>
   </div>
 </Base>
 
 <style>
   .nf { max-width: 60ch; padding: var(--space-4) 0; }
-  ul { margin: 0; padding-left: 1.1rem; }
-  li + li { margin-top: var(--space-1); }
+  .dek { font-family: var(--serif); font-size: var(--t-lg); color: var(--ink-2); margin-bottom: var(--space-3); }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  li { padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
 </style>

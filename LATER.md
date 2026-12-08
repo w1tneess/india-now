@@ -35,3 +35,9 @@
 - Ten eras carry one Wikimedia Commons photograph each; file, author, licence and source live in `data/history.json` (`photo`), and the credits line on /history is built from that.
 - No photograph yet for the independence era (1946–1948) or the liberalisation era: the only Commons frames found were a distant view of Parliament House and an LVM3 rocket picture that may be a model. Add one only with a clean, clearly sourced frame of a subject named in that era's events.
 - Alt text was written for this site. The Rigveda page is checked against the Schøyen Collection record (MS 2162: Dasatayipratisakhya of Saunakacarya, a grammar of the Rigveda, paper, India, 1665).
+
+## Redesign (2026-12-08)
+- **No country comparison.** The data has India's rank in each index but no other country's figures, so comparison stays at state level on /today. Adding peers would need new, sourced rows in `rankings.json`.
+- **Rank history only where publishers show it** (see /rankings above); the home strip shows the newest edition only.
+- **No runtime loading or network states:** every page is built at build time from `/data`. The real empty states are "No data" on /today and the 404 page.
+- **No lint, typecheck or test scripts** in `package.json`; `npm run build` is the only check.

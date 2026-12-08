@@ -8,12 +8,14 @@ const photoEras = eras.filter((e) => e.photo);
 const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
 <Base title="How India got here" description="Twelve eras of Indian history, from the Indus Valley to 2026, each with key events and sources.">
-  <header class="intro">
+  <header class="page-head">
     <h1>How India got here</h1>
-    <p class="muted">Twelve eras, from the Indus Valley to 2026. Open an era for its key events and sources. Dates marked "c." are approximate. Checked on {checked}.</p>
+    <p class="dek">{eras.length} eras, from the Indus Valley to 2026, each with its key events and the sources its dates were checked against.</p>
+    <p class="facts">Open an era to read it. Dates marked “c.” are approximate. Checked on {checked}.</p>
   </header>
 
-  <div class="jump">
+  <div class="jump select">
+    <span class="bar-progress" aria-hidden="true"></span>
     <label for="jump">Jump to era</label>
     <select id="jump">
       <option value="">Choose an era…</option>
@@ -23,6 +25,7 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
 
   <div class="layout">
     <nav class="map" aria-label="Timeline of eras">
+      <span class="rail" aria-hidden="true"></span>
       <ol>
         {eras.map((e) => (
           <li><a href={`#${e.id}`} data-id={e.id}><span class="t">{e.title}</span><span class="r">{e.range}</span></a></li>
@@ -36,10 +39,10 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
         <button type="button" id="close-all">Collapse all</button>
       </div>
       {eras.map((e, i) => (
-        <details class="era" id={e.id} open={i === 0}>
+        <details class="era" id={e.id} open={i === 0} data-reveal>
           <summary>
-            <h2>{e.title}</h2>
             <span class="range">{e.range}</span>
+            <h2>{e.title}</h2>
           </summary>
           <div class="body">
             <div class="lead">
@@ -48,14 +51,14 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
                   loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined}
                   src={e.photo.sizes.at(-1)!.src} width={e.photo.sizes.at(-1)!.w} height={e.photo.sizes.at(-1)!.h}
                   srcset={e.photo.sizes.map((s) => `${s.src} ${s.w}w`).join(", ")}
-                  sizes="(min-width: 1280px) 420px, (min-width: 760px) 320px, calc(100vw - 5rem)"
+                  sizes="(min-width: 1280px) 380px, (min-width: 1100px) 320px, (min-width: 640px) min(560px, calc(100vw - 14rem)), calc(100vw - 2rem)"
                   style={e.photo.position ? `object-position: ${e.photo.position}` : undefined} />
               )}
               <p class="summary">{e.summary}</p>
             </div>
             <h3>Key events</h3>
             <ol class="events">
-              {e.events.map((ev) => <li><span class="yr">{ev.year}</span><span>{ev.text}</span></li>)}
+              {e.events.map((ev, k) => <li style={`--k:${k}`}><span class="yr">{ev.year}</span><span>{ev.text}</span></li>)}
             </ol>
             <h3>Sources</h3>
             <ul class="sources">
@@ -67,8 +70,8 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
     </div>
   </div>
 
-  <p class="foot muted">Summaries are written for this site. Each era lists the sources its dates were checked against; historians date several of these periods differently.</p>
-  <p class="foot credits muted">Photographs from Wikimedia Commons: {photoEras.map((e, i) => (
+  <p class="foot-note">Summaries are written for this site. Each era lists the sources its dates were checked against; historians date several of these periods differently.</p>
+  <p class="foot-note credits">Photographs from Wikimedia Commons: {photoEras.map((e, i) => (
     <>{i > 0 && "; "}{e.title} by <a href={e.photo!.source_url} rel="noopener">{e.photo!.by}</a> ({e.photo!.licence_url ? <a href={e.photo!.licence_url} rel="noopener license">{e.photo!.licence}</a> : e.photo!.licence})</>
   ))}.</p>
 </Base>
@@ -108,82 +111,107 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
     if (document.activeElement !== jump) jump.value = current.id; // don't fight the user's own choice
   }, { rootMargin: "-15% 0px -60% 0px" });
   eras.forEach((d) => io.observe(d));
+
+  // Reading progress through the eras: fills the mini-map rail on desktop and a thin bar on phones.
+  const wrap = document.querySelector<HTMLElement>(".eras")!;
+  let queued = false;
+  const progress = () => {
+    queued = false;
+    const r = wrap.getBoundingClientRect(), view = innerHeight * 0.4;
+    const p = Math.min(1, Math.max(0, (view - r.top) / r.height));
+    document.documentElement.style.setProperty("--read", p.toFixed(4));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(progress); } }, { passive: true });
+  eras.forEach((d) => d.addEventListener("toggle", progress));
+  progress();
 </script>
 
 <style>
-  .intro { margin-bottom: var(--space-3); max-width: 70ch; }
-
   .jump {
-    position: sticky; top: var(--header-h); z-index: 2; display: flex; align-items: center; gap: 0.5rem;
+    position: sticky; top: var(--header-h); z-index: 2; display: flex; width: 100%;
     background: var(--paper); padding: var(--space-1) 0; border-bottom: 1px solid var(--rule); margin-bottom: var(--space-2);
-    font-size: 0.875rem; color: var(--muted);
   }
-  .jump select { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.75rem; min-height: 44px; }
+  .jump select { flex: 1; min-width: 0; }
 
   .layout { display: block; }
   .map { display: none; }
   @media (min-width: 900px) {
     .jump { display: none; }
-    .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+    .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
     .map { display: block; position: sticky; top: calc(var(--header-h) + var(--space-3)); max-height: calc(100vh - var(--header-h) - 2 * var(--space-3)); overflow-y: auto; }
   }
-  .map ol { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--rule); }
+  .map ol { position: relative; list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 1px solid var(--rule-strong); }
+  .rail { position: absolute; left: -0.5px; top: 0; z-index: 1; width: 2px; height: 100%; background: var(--accent); transform-origin: top; transform: scaleY(var(--read, 0)); }
+  .bar-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--read, 0)); }
   .map li { position: relative; }
-  .map a { display: grid; padding: 0.25rem 0; text-decoration: none; color: var(--muted); transition: color var(--fade); }
+  .map a { display: grid; padding: 0.3rem 0; text-decoration: none; color: var(--muted); transition: color var(--fade); }
   .map a::before {
-    content: ""; position: absolute; left: calc(-1rem - 6px); top: 0.75rem; width: 10px; height: 10px; border-radius: 50%;
-    background: var(--paper); border: 2px solid var(--rule); transition: background var(--fade), border-color var(--fade);
+    content: ""; position: absolute; left: calc(-1rem - 4.5px); top: 0.8rem; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--paper); border: 1px solid var(--rule-strong); transition: background var(--fade), border-color var(--fade);
   }
   .map a:hover, .map a[aria-current] { color: var(--ink); }
-  .map a[aria-current]::before { background: var(--accent); border-color: var(--accent); }
-  .map .t { font-size: 0.875rem; font-weight: 500; }
+  .map a[aria-current]::before { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+  .map a::before { transition: background var(--fade), border-color var(--fade), transform var(--fade); }
+  .map a[aria-current] .t { font-weight: 600; }
+  .map .t { font-size: var(--t-xs); font-weight: 500; }
   .map .r { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 
-  .toggles { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: var(--space-2); }
+  .toggles { display: flex; gap: var(--space-3); justify-content: flex-end; margin-bottom: var(--space-1); }
   .toggles button {
-    font: inherit; font-size: 0.875rem; color: var(--ink); cursor: pointer; background: var(--card);
-    border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1rem; min-height: 44px; transition: border-color var(--fade);
+    font: inherit; font-size: var(--t-xs); color: var(--muted); cursor: pointer; background: none; border: 0; padding: 0;
+    min-height: 44px; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px;
   }
-  .toggles button:hover { border-color: var(--muted); }
+  .toggles button:hover { color: var(--ink); text-decoration-color: var(--accent); }
 
-  .eras { display: grid; gap: var(--space-2); }
-  .era { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); scroll-margin-top: 4rem; }
-  @media (min-width: 900px) { .era { scroll-margin-top: var(--space-1); } }
+  /* The eras read as one ruled timeline: range in the margin, title beside it. */
+  .eras { border-top: 1px solid var(--rule-strong); }
+  .era { border-bottom: 1px solid var(--rule); scroll-margin-top: 4rem; }
+  @media (min-width: 900px) { .era { scroll-margin-top: calc(var(--header-h) + var(--space-1)); } }
   .era summary {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; padding: var(--space-2) var(--space-3);
-    cursor: pointer; list-style: none; border-radius: var(--radius);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.15rem var(--space-2);
+    padding: var(--space-2) 0; cursor: pointer; list-style: none; transition: background-color var(--fade);
   }
+  .era summary:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
   .era summary::-webkit-details-marker { display: none; }
   .era summary::after {
-    content: ""; margin-left: auto; align-self: center; width: 8px; height: 8px;
-    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform var(--fade);
+    content: ""; grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 8px; height: 8px; margin-right: 4px;
+    border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform var(--fade);
   }
   .era[open] summary::after { transform: rotate(-135deg); }
-  .era summary h2 { margin: 0; font-size: 1.25rem; }
-  .range { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-  .era[open] summary { box-shadow: inset 3px 0 0 var(--accent); border-bottom-left-radius: 0; }
+  .range { color: var(--accent-ink); font-size: var(--t-xs); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .era summary h2 { margin: 0; font-size: var(--t-2xl); grid-column: 1; }
+  @media (min-width: 640px) {
+    .era summary { grid-template-columns: 10rem minmax(0, 1fr) auto; }
+    .era summary::after { grid-column: 3; grid-row: 1; }
+    .era summary h2 { grid-column: 2; grid-row: 1; }
+    .range { grid-row: 1; }
+    .body { padding-left: calc(10rem + var(--space-2)); }
+  }
 
-  .body { padding: 0 var(--space-3) var(--space-3); animation: fade-in var(--fade); }
-  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-  .summary { max-width: 68ch; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.65; margin: 0; }
+  .body { padding-bottom: var(--space-4); animation: fade-in var(--fade); }
+  .summary { max-width: var(--measure); font-family: var(--serif); font-size: 1.125rem; line-height: 1.65; margin: 0; }
   .lead { display: grid; gap: var(--space-2); margin-bottom: var(--space-2); }
-  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--rule); }
-  @media (min-width: 760px) {
-    .lead { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: var(--space-3); }
-    .photo { order: 2; aspect-ratio: 4 / 3; }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; background: var(--paper-2); max-width: 560px; }
+  @media (min-width: 1100px) {
+    .lead { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: var(--space-4); }
+    .photo { order: 2; aspect-ratio: 4 / 3; max-width: none; }
   }
   @media (min-width: 1280px) {
     .layout { grid-template-columns: 260px minmax(0, 1fr); }
-    .lead { grid-template-columns: minmax(0, 1fr) 420px; gap: var(--space-4); }
+    .lead { grid-template-columns: minmax(0, 1fr) 380px; }
   }
   .events li > span:last-child { max-width: 75ch; }
-  .credits { margin-top: var(--space-2); font-size: 0.8125rem; }
-  .body h3 { font-family: var(--sans); font-size: 0.875rem; font-weight: 500; color: var(--muted); margin: var(--space-3) 0 var(--space-1); }
+  .credits { margin-top: var(--space-2); }
+  .body h3 { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; color: var(--muted); margin: var(--space-3) 0 var(--space-1); }
   .events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .events li { display: grid; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
-  @media (min-width: 560px) { .events li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-2); } }
-  .yr { font-weight: 500; font-variant-numeric: tabular-nums; }
-  .sources { margin: 0; padding-left: 1.1rem; font-size: 0.875rem; }
+  .events li { display: grid; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); font-size: var(--t-sm); }
+  @media (min-width: 560px) { .events li { grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-2); } }
+  .yr { font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* Opening an era: its events arrive one after another, oldest first. */
+  @media (prefers-reduced-motion: no-preference) {
+    .era[open] .events li { animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--k) * 60ms + 80ms); }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .sources { margin: 0; padding-left: 1.1rem; font-size: var(--t-xs); }
   .sources li + li { margin-top: 0.25rem; }
-  .foot { margin-top: var(--space-4); font-size: 0.875rem; max-width: 70ch; }
 </style>
