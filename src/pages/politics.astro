@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import data from "../../data/politics.json";
+
+const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+---
+<Base title="How India has voted" description="Seats won in all 18 Lok Sabha elections and every Prime Minister since 1947, each figure with its source.">
+  <header class="intro">
+    <h1>How India has voted</h1>
+    <p class="muted">Seats won in all {data.elections.length} Lok Sabha elections and every Prime Minister since 1947. Figures checked on {checked}.</p>
+  </header>
+</Base>
+
+<style>
+  .intro { margin-bottom: var(--space-3); max-width: 70ch; }
+</style>

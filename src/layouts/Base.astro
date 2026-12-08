@@ -5,12 +5,13 @@ import "../styles/global.css";
 interface Props { title: string; description?: string }
 const { title, description = "India Now: where India stands today, how it ranks in the world, and how it got here." } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-// Lucide icon paths (house, map, chart-no-axes-column, history), shown only in the phone tab bar.
+// Lucide icon paths (house, map, chart-no-axes-column, history, landmark), shown only in the phone tab bar.
 const nav = [
   { href: "/", label: "Home", icon: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
   { href: "/today", label: "Today", icon: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>' },
   { href: "/rankings", label: "Rankings", icon: '<path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/>' },
   { href: "/history", label: "History", icon: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' },
+  { href: "/politics", label: "Politics", icon: '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>' },
 ];
 const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
 ---
