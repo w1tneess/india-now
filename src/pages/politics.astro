@@ -1,16 +1,218 @@
 ---
 import Base from "../layouts/Base.astro";
 import data from "../../data/politics.json";
+import { PARTY_COLOURS } from "../lib/atlas";
 
+type Election = (typeof data.elections)[number];
+const els = data.elections as Election[];
 const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const INC = PARTY_COLOURS.INC, BJP = PARTY_COLOURS.BJP;
+
+const majority = (e: Election) => Math.floor(e.house_seats / 2) + 1;
+const others = (e: Election) => e.seats_filled - e.inc - (e.bjs_bjp ?? 0);
+const ord = (n: number) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+// Two-digit axis label from the first year: "1951–52" -> '51.
+const short = (y: string) => "’" + y.slice(2, 4);
+const acting = new Set(data.pms.filter((p) => p.acting).map((p) => p.name));
+const pmLabel = (n: string) => (acting.has(n) ? `${n} (acting)` : n);
+
+// Seats chart, built at build time. x: one slot per election; y: seats, 0 at the bottom.
+const W = 640, H = 320, L = 52, R = 12, T = 14, B = 40, YMAX = 550;
+const step = (W - L - R) / els.length;
+const x = (i: number) => L + (i + 0.5) * step;
+const y = (v: number) => T + (1 - v / YMAX) * (H - T - B);
+const f = (n: number) => n.toFixed(1);
+const ticks = [0, 100, 200, 300, 400, 500];
+const incLine = els.map((e, i) => `${f(x(i))},${f(y(e.inc))}`).join(" ");
+// BJS/BJP: one polyline per unbroken run, so 1977 and 1980 (null) leave a gap.
+const bjpRuns: string[] = [];
+let run: string[] = [];
+els.forEach((e, i) => {
+  if (e.bjs_bjp === null) { if (run.length) bjpRuns.push(run.join(" ")); run = []; }
+  else run.push(`${f(x(i))},${f(y(e.bjs_bjp))}`);
+});
+if (run.length) bjpRuns.push(run.join(" "));
+// Majority mark: a short dashed segment across each election's slot.
+const majPath = els.map((e, i) => `M${f(x(i) - step / 2 + 2)},${f(y(majority(e)))}H${f(x(i) + step / 2 - 2)}`).join("");
+
+const minMax = (k: "inc" | "bjs_bjp") => {
+  const v = els.filter((e) => e[k] !== null).sort((a, b) => a[k]! - b[k]!);
+  return `between ${v[0][k]} (${v[0].year}) and ${v[v.length - 1][k]} (${v[v.length - 1].year})`;
+};
+const chartLabel = `Line chart of Lok Sabha seats won by INC and by BJS/BJP in ${els.length} general elections, ${els[0].year} to ${els[els.length - 1].year}. INC won ${minMax("inc")} seats. BJS/BJP won ${minMax("bjs_bjp")} seats; there is no BJS/BJP point for 1977 or 1980. A dashed mark shows the majority for each election, from ${Math.min(...els.map(majority))} to ${Math.max(...els.map(majority))} seats. All values are in the table below the chart.`;
+
+const newestFirst = [...els].reverse();
 ---
 <Base title="How India has voted" description="Seats won in all 18 Lok Sabha elections and every Prime Minister since 1947, each figure with its source.">
   <header class="intro">
     <h1>How India has voted</h1>
-    <p class="muted">Seats won in all {data.elections.length} Lok Sabha elections and every Prime Minister since 1947. Figures checked on {checked}.</p>
+    <p class="muted">Seats won in all {els.length} Lok Sabha elections and every Prime Minister since 1947. Figures checked on {checked}.</p>
   </header>
+
+  <section class="card block" aria-labelledby="seats-h">
+    <h2 id="seats-h">Seats over time</h2>
+    <ul class="legend" aria-hidden="true">
+      <li><span class="sw" style={`background:${INC}`}></span>INC</li>
+      <li><span class="sw" style={`background:${BJP}`}></span>BJS / BJP</li>
+      <li><span class="dash"></span>Majority</li>
+    </ul>
+    <figure class="chart">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={chartLabel}>
+          {ticks.map((t) => (
+            <g class="tick">
+              <line x1={L} x2={W - R} y1={f(y(t))} y2={f(y(t))} />
+              <text x={L - 8} y={f(y(t))} dy="0.32em" text-anchor="end">{t}</text>
+            </g>
+          ))}
+          {els.map((e, i) => <text class="xl" x={f(x(i))} y={H - 8} text-anchor="middle">{short(e.year)}</text>)}
+          <path class="maj" d={majPath} />
+          <polyline class="ln" points={incLine} style={`stroke:${INC}`} />
+          {bjpRuns.map((p) => <polyline class="ln" points={p} style={`stroke:${BJP}`} />)}
+          {els.map((e, i) => (
+            <circle cx={f(x(i))} cy={f(y(e.inc))} r="4" style={`fill:${INC}`}><title>{`${e.year}: INC ${e.inc} seats (majority ${majority(e)} of ${e.house_seats})`}</title></circle>
+          ))}
+          {els.map((e, i) => e.bjs_bjp !== null && (
+            <circle cx={f(x(i))} cy={f(y(e.bjs_bjp))} r="4" style={`fill:${BJP}`}><title>{`${e.year}: ${e.bjs_bjp_label} ${e.bjs_bjp} seats (majority ${majority(e)} of ${e.house_seats})`}</title></circle>
+          ))}
+        </svg>
+      <figcaption class="muted">The BJS/BJP line breaks at 1977 and 1980: the Bharatiya Jana Sangh merged into the Janata Party before the 1977 election, and the BJP was founded later in 1980. INC includes INC(R) in 1971 and INC(I) in 1980 and 1984–85. Hover over a point for its value, or open the table below.</figcaption>
+    </figure>
+    <details class="values">
+      <summary>Show the values</summary>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">Election</th><th scope="col">INC</th><th scope="col">BJS / BJP</th><th scope="col">Others</th><th scope="col">Seats filled</th><th scope="col">Majority</th></tr></thead>
+          <tbody>
+            {els.map((e) => (
+              <tr><th scope="row">{e.year}</th><td>{e.inc}</td><td>{e.bjs_bjp === null ? "—" : `${e.bjs_bjp} (${e.bjs_bjp_label})`}</td><td>{others(e)}</td><td>{e.seats_filled} of {e.house_seats}</td><td>{majority(e)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" aria-labelledby="list-h">
+    <div class="list-head">
+      <h2 id="list-h">Election by election</h2>
+      <div class="chips" role="group" aria-label="Order">
+        <button type="button" class="chip" data-order="new" aria-pressed="true">Newest first</button>
+        <button type="button" class="chip" data-order="old" aria-pressed="false">Oldest first</button>
+      </div>
+    </div>
+    <ul class="elections" id="elections">
+      {newestFirst.map((e) => {
+        const pct = (v: number) => `${(v / e.seats_filled) * 100}%`;
+        return (
+          <li class="card el">
+            <div class="when">
+              <h3>{e.year}</h3>
+              <p class="muted">{ord(e.lok_sabha)} Lok Sabha</p>
+            </div>
+            <div class="what">
+              <div class="bar" aria-hidden="true">
+                <span style={`width:${pct(e.inc)};background:${INC}`}></span>
+                {e.bjs_bjp !== null && <span style={`width:${pct(e.bjs_bjp)};background:${BJP}`}></span>}
+                <span style={`width:${pct(others(e))};background:var(--nodata)`}></span>
+                <i class="tick" style={`left:${pct(majority(e))}`}></i>
+              </div>
+              <p class="nums">
+                <span><span class="sw" style={`background:${INC}`}></span>INC <strong>{e.inc}</strong></span>
+                {e.bjs_bjp !== null && <span><span class="sw" style={`background:${BJP}`}></span>{e.bjs_bjp_label} <strong>{e.bjs_bjp}</strong></span>}
+                <span><span class="sw" style="background:var(--nodata)"></span>Others <strong>{others(e)}</strong></span>
+                <span class="muted">Majority {majority(e)} of {e.house_seats} · {e.seats_filled} seats filled</span>
+              </p>
+              <dl class="meta">
+                <div><dt>Turnout</dt><dd>{e.turnout.toFixed(1)}%</dd></div>
+                <div><dt>Government formed by</dt><dd>{e.government}</dd></div>
+                <div><dt>{e.pms.length > 1 ? "Prime Ministers" : "Prime Minister"}</dt><dd>{e.pms.map(pmLabel).join(", ")}</dd></div>
+              </dl>
+              {e.note && <p class="note">{e.note}</p>}
+              <p class="src muted">{e.sources.length > 1 ? "Sources" : "Source"}: {e.sources.map((s, k) => <>{k > 0 && "; "}<a href={s.url} rel="noopener">{s.name}</a></>)}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="muted keynote">The tick on each bar marks a majority: half the house plus one seat. Bars show seats filled at that election, including delayed polls counted with it.</p>
+  </section>
 </Base>
+
+<script>
+  const list = document.getElementById("elections")!;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip[data-order]")];
+  chips.forEach((c) => c.addEventListener("click", () => {
+    if (c.getAttribute("aria-pressed") === "true") return;
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+    list.append(...[...list.children].reverse()); // reorder the DOM so reading order matches what is shown
+  }));
+</script>
 
 <style>
   .intro { margin-bottom: var(--space-3); max-width: 70ch; }
+  .block { margin-bottom: var(--space-4); }
+  .block h2 { font-size: 1.35rem; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0 0 var(--space-1); padding: 0; font-size: 0.8125rem; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 0.5rem; }
+  .sw { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; flex: none; }
+  .dash { display: inline-block; width: 1.25rem; border-top: 2px dashed var(--muted); }
+
+  .chart { margin: 0; }
+  .chart svg { display: block; width: 100%; max-width: 820px; height: auto; }
+  .chart text { font-family: var(--sans); font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .tick line { stroke: var(--rule); stroke-width: 1; }
+  .maj { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .ln { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .chart circle { stroke: var(--card); stroke-width: 1.5; }
+  /* Phones: the chart shrinks to about half size, so text and marks grow in chart units and every other year is labelled. */
+  @media (max-width: 639px) {
+    .chart text { font-size: 24px; }
+    .chart .xl:nth-of-type(odd) { display: none; }
+    .ln { stroke-width: 4; }
+    .maj { stroke-width: 3; stroke-dasharray: 7 5; }
+    .chart circle { r: 6px; stroke-width: 2; }
+  }
+  .chart figcaption { font-size: 0.8125rem; margin-top: var(--space-1); max-width: 75ch; }
+
+  .values { margin-top: var(--space-2); font-size: 0.875rem; }
+  .values summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 100%; }
+  th, td { text-align: right; padding: 0.375rem 0.75rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th:first-child { text-align: left; padding-left: 0; }
+  thead th { font-weight: 500; color: var(--muted); }
+  tbody th { font-weight: 500; }
+
+  .list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+  .list-head h2 { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); cursor: pointer;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1rem; min-height: 44px;
+    transition: border-color var(--fade);
+  }
+  .chip:hover { border-color: var(--muted); }
+  .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+  .elections { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .el { display: grid; gap: var(--space-2); font-size: 0.9rem; }
+  @media (min-width: 760px) { .el { grid-template-columns: 9rem minmax(0, 1fr); } }
+  .when h3 { font-family: var(--serif); font-size: 1.6rem; margin: 0; font-variant-numeric: tabular-nums; }
+  .when p { margin: 0; font-size: 0.8125rem; }
+  .what { display: grid; gap: 0.75rem; min-width: 0; }
+  .bar { position: relative; display: flex; height: 14px; border-radius: 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; }
+  .bar span + span { border-left: 1px solid var(--card); }
+  .bar .tick { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--ink); }
+  .nums { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; font-variant-numeric: tabular-nums; }
+  .nums > span { display: inline-flex; align-items: center; gap: 0.375rem; }
+  .nums strong { font-weight: 600; }
+  .meta { display: grid; gap: 0.25rem 1.5rem; margin: 0; }
+  @media (min-width: 900px) { .meta { grid-template-columns: auto 1fr 1.4fr; } }
+  .meta dt { font-size: 0.75rem; color: var(--muted); }
+  .meta dd { margin: 0; }
+  .note { margin: 0; font-size: 0.8125rem; border-left: 2px solid var(--rule); padding-left: 0.75rem; }
+  .src { margin: 0; font-size: 0.8125rem; }
+  .keynote { font-size: 0.875rem; max-width: 70ch; margin-top: var(--space-2); }
 </style>
