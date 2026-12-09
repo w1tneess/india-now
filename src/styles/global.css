@@ -21,6 +21,9 @@
   /* Washes: soft fills that separate controls by colour instead of outlines. */
   --wash: #ECE6DE;          /* opaque, so labels never sit on the art behind them */
   --wash-2: #F2DADB;
+  /* Frame: the one surface the header (once scrolled) and the footer share, so the page has matching ends. */
+  --frame: var(--jaali) center / 36px 36px, var(--paper-2);
+  --edge: var(--print) left center / 23px 10px repeat-x;
   --surface-tint: #FCF2F1;  /* panels and the next-section link */
   --surface-tint-hover: #F9E5E9;
   /* Heritage art strength, set per theme so gold reads the same on light and dark paper. */

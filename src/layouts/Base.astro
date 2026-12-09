@@ -78,7 +78,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       <div class="wrap">
         <div class="foot-grid">
           <div class="foot-brand">
-            <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm"><span class="wm-t">India <span>Now</span></span></span></a>
+            <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm"><span class="wm-t">India <span>Now</span></span><span class="wm-s" lang="hi">इंडिया नाउ</span></span></a>
             <p>Where India stands today, how it ranks in the world, and how it got here.</p>
           </div>
           <nav class="foot-col" aria-label="Footer">
@@ -86,7 +86,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
             <ul class="foot-nav">
               {nav.slice(1).map((item) => {
                 const [head, ...rest] = item.blurb.split(": ");
-                return <li><a href={item.href}><span class="fl">{head}</span><span class="fb">{rest.join(": ")}</span></a></li>;
+                return <li><a href={item.href} aria-current={item.href === path ? "page" : undefined}><span class="fl">{head}</span><span class="fb">{rest.join(": ")}</span></a></li>;
               })}
             </ul>
           </nav>
@@ -96,12 +96,12 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
             <p>Map boundaries follow the Survey of India.</p>
           </div>
         </div>
-        <div class="warli" aria-hidden="true"></div>
         <div class="foot-base">
           <p>Independent and non-partisan. No tracking.</p>
           <a class="top" href="#">Back to top<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></a>
         </div>
       </div>
+      <div class="warli" aria-hidden="true"></div>
     </footer>
     <script>
       // Theme switch: the choice is stored per visitor; with no choice the site follows the system.
@@ -176,7 +176,9 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     .theme { margin-left: auto; width: 40px; height: 40px; }
     .main-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: var(--card); border-top: 1px solid var(--rule); padding: 4px 4px env(safe-area-inset-bottom);
+      background: var(--frame); padding: 4px 4px env(safe-area-inset-bottom);
+    }
+    .main-nav::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; background: var(--edge); pointer-events: none;
     }
     .main-nav ul { justify-content: space-around; }
     .main-nav li { flex: 1; }
@@ -195,9 +197,9 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     }
     .site-header::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; opacity: 0; pointer-events: none;
-      background: var(--print) left center / 23px 10px repeat-x; transition: opacity 200ms ease-out;
+      background: var(--edge); transition: opacity 200ms ease-out;
     }
-    .site-header.scrolled { background: color-mix(in srgb, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+    .site-header.scrolled { background: var(--frame); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
     .site-header.scrolled::after { opacity: 1; }
     .site-header.tucked:not(:focus-within) { transform: translateY(-120%); }
     .bar { height: 100%; gap: var(--space-3); }
@@ -254,18 +256,25 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .next a:active { transform: scale(0.99); }
 
   .toran { height: 34px; flex: none; background: var(--toran) left 6px / 56px 26px repeat-x, var(--tricolour) top / 100% 6px no-repeat; }
-  .site-footer .warli { margin-top: var(--space-5); }
-  .site-footer .warli + .foot-base { margin-top: var(--space-3); }
+  .site-footer .warli { margin-top: var(--space-4); border-radius: 0; }
   /* Footer: a block-printed border, then a jaali screen behind the columns. */
-  .site-footer { position: relative; background: var(--jaali) center / 36px 36px, var(--paper-2); padding: calc(var(--space-5) + 14px) 0 var(--space-3); font-size: var(--t-sm); color: var(--ink-2); }
-  .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: var(--print) left center / 32px 14px repeat-x; }
+  .site-footer { position: relative; background: var(--frame); padding: calc(var(--space-5) + 10px) 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+  .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: var(--edge); }
+  .foot-brand .wm { display: grid; line-height: 1.1; }
+  .foot-brand .wm-s { display: block; font-family: var(--sans); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; color: var(--accent-ink); }
   .foot-grid { display: grid; gap: var(--space-5) var(--space-4); }
   .foot-brand .brand { font-size: 1.5rem; }
   .foot-brand p { color: var(--muted); max-width: 30ch; margin: var(--space-2) 0 0; font-family: var(--serif); font-size: var(--t-md); line-height: 1.5; }
   .fh { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; color: var(--ink); letter-spacing: 0.01em; margin: 0 0 var(--space-2); }
   .foot-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .foot-nav a { display: grid; gap: 1px; padding: 0.45rem 0.6rem; margin: 0 -0.6rem; border-radius: var(--radius); text-decoration: none; transition: background-color var(--fade); }
-  @media (hover: hover) { .foot-nav a:hover { background: var(--paper); color: var(--ink); } }
+  /* Same bindi as the header nav: rani for the current section, gold on hover. */
+  .foot-nav a { position: relative; display: grid; gap: 1px; padding: 0.45rem 0 0.45rem 1.1rem; margin-left: -1.1rem; text-decoration: none; }
+  .foot-nav a::before {
+    content: ""; position: absolute; left: 0.15rem; top: 0.95rem; width: 6px; height: 6px; border-radius: 1px; rotate: 45deg; scale: 0;
+    background: var(--accent); transition-property: scale, background-color; transition-duration: 200ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (hover: hover) { .foot-nav a:hover { color: var(--ink); } .foot-nav a:hover::before { scale: 0.8; background: var(--zari); } }
+  .foot-nav a[aria-current="page"]::before { scale: 1; background: var(--accent); }
   .fl { font-weight: 500; color: var(--ink); }
   .fb { font-size: var(--t-xs); color: var(--muted); }
   .fb::first-letter { text-transform: uppercase; }
