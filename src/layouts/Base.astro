@@ -153,10 +153,10 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .main-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
   .theme {
     flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-    background: none; border: 1px solid var(--rule); color: var(--ink-2); cursor: pointer; border-radius: 50%;
+    background: var(--wash); border: 1px solid transparent; color: var(--ink-2); cursor: pointer; border-radius: 50%;
     transition: color var(--fade), background-color var(--fade), border-color var(--fade), transform 160ms var(--ease);
   }
-  @media (hover: hover) { .theme:hover { color: var(--ink); background: var(--paper-2); border-color: var(--rule-strong); } }
+  @media (hover: hover) { .theme:hover { color: var(--accent-ink); background: var(--wash-2); } }
   .theme svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .theme .moon { display: none; }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .theme .sun { display: none; } :global(:root:not([data-theme="light"])) .theme .moon { display: block; } }
@@ -215,8 +215,8 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .next { margin-top: var(--space-6); }
   .next a {
     position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 0.35rem; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-3);
-    background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-lg); box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
-    transition: border-color 150ms ease-out, transform 150ms ease-out;
+    background: color-mix(in srgb, var(--accent) 6%, var(--card)); border: 1px solid transparent; border-radius: var(--radius-lg); box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+    transition-property: background-color, transform; transition-duration: 150ms; transition-timing-function: ease-out;
   }
   .next a::before { content: ""; position: absolute; z-index: -1; right: -4rem; top: 50%; width: 16rem; aspect-ratio: 1; translate: 0 -50%; background: var(--chakra-ink); -webkit-mask: var(--chakra) center / contain no-repeat; mask: var(--chakra) center / contain no-repeat; }
   .nx-k { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }
@@ -225,7 +225,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .nx-d::first-letter { text-transform: uppercase; }
   .nx-a { position: absolute; right: var(--space-3); top: 50%; translate: 0 -50%; fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 150ms ease-out; }
   @media (hover: hover) {
-    .next a:hover { border-color: var(--rule-strong); }
+    .next a:hover { background: color-mix(in srgb, var(--accent) 11%, var(--card)); }
     .next a:hover .nx-a { transform: translateX(4px); }
   }
   .next a:active { transform: scale(0.99); }

@@ -232,8 +232,8 @@ const clientData = {
   .list-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-1) var(--space-2); padding-bottom: var(--space-1); }
   .list-top h2 { margin: 0; }
   .find input {
-    font: inherit; font-size: var(--t-sm); color: var(--ink); background: var(--card); width: 12rem; max-width: 100%;
-    border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 0.45rem 0.7rem; min-height: 44px;
+    font: inherit; font-size: var(--t-sm); color: var(--ink); background: var(--wash); width: 12rem; max-width: 100%;
+    border: 0; border-bottom: 1.5px solid var(--muted); border-radius: var(--radius) var(--radius) 0 0; padding: 0.45rem 0.7rem; min-height: 44px;
   }
   .none { font-size: var(--t-sm); padding: var(--space-2) 0; margin: 0; }
 
@@ -249,7 +249,7 @@ const clientData = {
   .panel { position: sticky; top: calc(var(--header-h) + var(--space-2)); }
   .panel :global(.ph) { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
   .panel :global(h2) { font-size: var(--t-xl); margin-bottom: var(--space-2); }
-  .panel :global(.close) { font: inherit; font-size: 1.4rem; line-height: 1; background: none; border: 1px solid var(--rule-strong); border-radius: var(--radius); color: var(--ink); width: 44px; height: 44px; cursor: pointer; flex: none; }
+  .panel :global(.close) { font: inherit; font-size: 1.4rem; line-height: 1; background: var(--wash); border: 1px solid transparent; border-radius: 50%; color: var(--ink); width: 44px; height: 44px; cursor: pointer; flex: none; }
   .panel.sheet {
     position: fixed; z-index: 15; left: 0; right: 0; top: auto; bottom: 0;
     max-height: 44vh; overflow-y: auto; overscroll-behavior: contain;
