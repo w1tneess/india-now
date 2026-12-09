@@ -243,8 +243,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     background: var(--surface-tint); border: 1px solid transparent; border-radius: var(--radius-lg); box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
     transition-property: background-color, transform; transition-duration: 150ms; transition-timing-function: ease-out;
   }
-  .next a::before { content: ""; position: absolute; z-index: -1; right: -4rem; top: 50%; width: 16rem; aspect-ratio: 1; translate: 0 -50%; background: var(--chakra-ink); -webkit-mask: var(--chakra) center / contain no-repeat; mask: var(--chakra) center / contain no-repeat; }
-  .nx-k { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }
+  .nx-k { font-size: var(--t-sm); font-weight: 500; color: var(--accent-ink); }
   .nx-t { font-family: var(--serif); font-size: var(--t-3xl); line-height: 1.05; letter-spacing: -0.02em; font-weight: 350; padding-right: 3rem; }
   .nx-d { color: var(--muted); max-width: 46ch; }
   .nx-d::first-letter { text-transform: uppercase; }
@@ -265,7 +264,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .foot-grid { display: grid; gap: var(--space-5) var(--space-4); }
   .foot-brand .brand { font-size: 1.5rem; }
   .foot-brand p { color: var(--muted); max-width: 30ch; margin: var(--space-2) 0 0; font-family: var(--serif); font-size: var(--t-md); line-height: 1.5; }
-  .fh { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; color: var(--ink); letter-spacing: 0.01em; margin: 0 0 var(--space-2); }
+  .fh { font-family: var(--sans); font-size: var(--t-xs); font-weight: 500; color: var(--ink); letter-spacing: 0.01em; margin: 0 0 var(--space-2); }
   .foot-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   /* Same bindi as the header nav: rani for the current section, gold on hover. */
   .foot-nav a { position: relative; display: grid; gap: 1px; padding: 0.45rem 0 0.45rem 1.1rem; margin-left: -1.1rem; text-decoration: none; }

@@ -37,7 +37,6 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
 <Base title="India Now">
   <div class="front">
     <div class="intro">
-      <span class="chakra-mark hero-chakra" aria-hidden="true"></span>
       <p class="kicker enter" style="--e:0"><span class="dev" lang="hi">भारत, आज</span><span class="rom" lang="hi-Latn">bhārat, āj</span></p>
       <h1><span class="enter" style="--e:1">India</span> <span class="enter" style="--e:2">Now</span></h1>
       <p class="lede enter" style="--e:3">Where India stands today, how it ranks in the world, and how it got here, with a year and a source for every figure.</p>
@@ -227,14 +226,9 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
     :global(.js) .map.enter { animation-duration: 600ms; }
   }
   @keyframes enter { from { opacity: 0; filter: blur(4px); transform: translateY(12px); } }
-  .hero-chakra { width: clamp(16rem, 42vw, 30rem); left: clamp(-6rem, -8vw, -2rem); top: -3rem; }
 
-  /* The map stands on the page itself, no frame: a pool of light behind it and the land lifted off the paper. */
+  /* The map stands on the page itself, no frame, the land lifted off the paper. */
   .map { margin: 0; position: relative; isolation: isolate; }
-  .map::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--card) 85%, transparent), color-mix(in srgb, var(--zari) 8%, transparent) 62%, transparent);
-  }
   .map-tabs { display: flex; justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto var(--space-4); }
   .map-tabs .chip { padding-inline: 0.8rem; }
   .map-frame { position: relative; }
@@ -270,7 +264,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
   .stack { display: flex; height: 28px; gap: 2px; margin-bottom: var(--space-2); }
   .stack span { min-width: 3px; }
   .gov-legend { font-size: var(--t-sm); color: var(--ink-2); gap: 0.5rem 1.25rem; margin-bottom: var(--space-2); }
-  .gov-legend strong { font-weight: 600; }
+  .gov-legend strong { font-weight: 500; }
 
   .eras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.25rem var(--space-2); }
   .eras a { display: grid; gap: 0.15rem; padding: 0.75rem; margin-left: -0.75rem; border-radius: var(--radius); text-decoration: none; min-height: 44px; transition: background-color var(--fade); }

@@ -222,7 +222,6 @@ const clientData = {
   @media (min-width: 900px) { .atlas { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
 
   .map { margin: 0; position: relative; isolation: isolate; }
-  .map::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--card) 85%, transparent), color-mix(in srgb, var(--zari) 8%, transparent) 62%, transparent); }
   .map svg { display: block; width: 100%; height: auto; max-height: 78vh; }
   .map :global([data-state]) { stroke: var(--paper); stroke-width: 0.6; cursor: pointer; transition: fill 450ms ease, opacity var(--fade); }
   .map :global(.pin) { stroke-width: 1.5; }
