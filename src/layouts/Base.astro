@@ -46,7 +46,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     <div class="toran" aria-hidden="true"></div>
     <header class="site-header">
       <div class="wrap"><div class="bar">
-        <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm">India <span>Now</span></span></a>
+        <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm"><span class="wm-t">India <span>Now</span></span><span class="wm-s" lang="hi">इंडिया नाउ</span></span></a>
         <nav class="main-nav" aria-label="Main">
           <ul>
             {nav.map((item) => (
@@ -125,6 +125,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       let lastY = scrollY;
       addEventListener("scroll", () => {
         const y = scrollY, d = y - lastY;
+        head.classList.toggle("scrolled", y > 8);
         if (Math.abs(d) > 6) { head.classList.toggle("tucked", d > 0 && y > 160); lastY = y; }
       }, { passive: true });
 
@@ -147,7 +148,8 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .brand :global(.mk-n) { fill: var(--paper); }
   .brand :global(.mk-dot) { fill: var(--mark-dot); transform-origin: 26.6px 23.1px; transition: transform 300ms var(--ease); }
   @media (hover: hover) { .brand:hover :global(.mk-dot) { transform: scale(1.25); } }
-  .wm span { font-weight: 300; color: var(--muted); }
+  .wm-t span { font-weight: 300; color: var(--muted); }
+  .wm-s { display: none; }
   .brand:hover { color: var(--ink); }
   .main-nav { margin-left: auto; }
   .main-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
@@ -182,20 +184,37 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
   }
   @media (min-width: 640px) {
-    .site-header { position: sticky; top: 0; padding-top: 12px; height: var(--header-h); transition: transform 300ms cubic-bezier(0.2, 0, 0, 1); }
-    .site-header.tucked:not(:focus-within) { transform: translateY(-110%); }
-    .bar {
-      height: 54px; padding: 0 6px 0 18px; border: 1px solid color-mix(in srgb, var(--rule-strong) 60%, transparent);
-      background: color-mix(in srgb, var(--card) 80%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-      border-radius: 16px; box-shadow: var(--shadow);
+    /* An open bar under the toran, no box. Once the page moves it takes a paper backdrop and a block-printed edge. */
+    .site-header {
+      position: sticky; top: 0; height: var(--header-h);
+      transition-property: transform, background-color; transition-duration: 300ms, 200ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1), ease-out;
     }
+    .site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; opacity: 0; pointer-events: none;
+      background: var(--print) left center / 23px 10px repeat-x; transition: opacity 200ms ease-out;
+    }
+    .site-header.scrolled { background: color-mix(in srgb, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+    .site-header.scrolled::after { opacity: 1; }
+    .site-header.tucked:not(:focus-within) { transform: translateY(-120%); }
+    .bar { height: 100%; gap: var(--space-3); }
+    .brand { font-size: 1.4rem; gap: 0.6rem; }
+    .brand :global(.mark) { width: 1.6em; height: 1.6em; }
+    .wm { display: grid; line-height: 1.1; }
+    .wm-s { display: block; font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; color: var(--accent-ink); }
     .ico { display: none; }
-    .main-nav ul { gap: 2px; }
+    .main-nav ul { gap: var(--space-1); }
     .main-nav li:first-child { display: none; } /* the brand already links home */
-    .main-nav a { height: 40px; padding: 0 0.95rem; font-size: var(--t-sm); border-radius: 10px; }
-    @media (hover: hover) { .main-nav a:hover { background: var(--paper-2); } }
-    .main-nav a[aria-current="page"] { color: var(--accent-ink); background: var(--tint); }
-    .theme { margin-left: var(--space-1); width: 40px; height: 40px; }
+    .main-nav a { position: relative; height: 44px; padding: 0 0.85rem; font-size: var(--t-sm); letter-spacing: 0.01em; }
+    /* A bindi under the current section; a gold one previews it on hover. */
+    .main-nav a::after {
+      content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 1px;
+      background: var(--accent); rotate: 45deg; scale: 0;
+      transition-property: scale, background-color; transition-duration: 200ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+    @media (hover: hover) { .main-nav a:hover::after { scale: 0.8; background: var(--zari); } }
+    .main-nav a[aria-current="page"] { color: var(--ink); }
+    .main-nav a[aria-current="page"]::after { scale: 1; background: var(--accent); }
+    .theme { margin-left: var(--space-1); width: 44px; height: 44px; background: none; }
   }
 
   /* The footer sits at the bottom of the window even on short pages. */
