@@ -23,8 +23,8 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16181F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F8F3EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1217" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
     <script is:inline>
@@ -37,6 +37,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="toran" aria-hidden="true"></div>
     <header class="site-header">
       <div class="wrap"><div class="bar">
         <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm">India <span>Now</span></span></a>
@@ -172,7 +173,11 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   /* The footer sits at the bottom of the window even on short pages. */
   body { display: flex; flex-direction: column; min-height: 100svh; }
   main { flex: 1 0 auto; width: 100%; padding-top: var(--space-2); padding-bottom: var(--space-6); }
-  .site-footer { background: var(--paper-2); border-top: 1px solid var(--rule); padding: var(--space-5) 0 var(--space-3); font-size: var(--t-sm); color: var(--ink-2); }
+  /* Toran: a garland strung along the top of every page. */
+  .toran { height: 22px; flex: none; background: var(--toran) left top / 38px 22px repeat-x; }
+  /* Footer: a block-printed border, then a jaali screen behind the columns. */
+  .site-footer { position: relative; background: var(--jaali) center / 36px 36px, var(--paper-2); padding: calc(var(--space-5) + 14px) 0 var(--space-3); font-size: var(--t-sm); color: var(--ink-2); }
+  .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: var(--print) left center / 32px 14px repeat-x; }
   .foot-grid { display: grid; gap: var(--space-4); }
   .foot-brand .brand { font-size: 1.5rem; }
   .foot-brand p { color: var(--muted); max-width: 30ch; margin: var(--space-2) 0 0; font-family: var(--serif); font-size: var(--t-md); line-height: 1.5; }

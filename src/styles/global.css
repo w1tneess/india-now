@@ -1,22 +1,32 @@
-/* India Now: a quiet, minimal look.
-   Warm off-white ground, soft charcoal text, one muted indigo accent used sparingly.
+/* India Now: "Rani & Kohl".
+   Sandstone paper, kohl-black text and one rani-pink accent, with block-print borders, a toran
+   along the top of the page, a jaali screen in the footer and a jharokha arch round the home map.
+   Rani pink is the one hue no data colour uses: saffron, orange, green, blue and purple all
+   carry meaning on the maps, so the chrome stays out of them.
    Data ramps and party colours are fixed by BRIEF.md and stay as they are. */
 :root {
   color-scheme: light dark;
-  --paper: #F7F6F2;        /* page */
-  --paper-2: #EFEDE7;      /* recessed: trays, tracks, hover rows */
-  --card: #FDFCFA;         /* raised: panels, the map frame, the header */
-  --ink: #23252F;
-  --ink-2: #44475A;
-  --muted: #676977;        /* 5.2:1 on the page */
-  --rule: #E6E3DC;
-  --rule-strong: #D3CFC5;
-  --accent: #6470AE;       /* muted indigo: dots, marks, the active state */
-  --accent-ink: #4A5591;   /* accent for text and focus rings, 6.6:1 on the page */
-  --tint: color-mix(in srgb, var(--accent) 11%, var(--paper));
-  --nodata: #DAD6CD;
-  --mark-dot: #9AA5E0;     /* logo full stop: light indigo on the dark tile */
-  --shadow: 0 1px 2px rgb(35 37 47 / 0.04), 0 10px 30px -18px rgb(35 37 47 / 0.22);
+  --paper: #F8F3EA;        /* sandstone page */
+  --paper-2: #F0E7D8;      /* recessed: trays, tracks, hover rows */
+  --card: #FFFDF8;         /* raised and near-neutral, so the palest data bands still read on it */
+  --ink: #2A1B22;          /* kohl */
+  --ink-2: #4A3640;
+  --muted: #6E5E63;        /* 5.5:1 on the page */
+  --rule: #E8DDCB;
+  --rule-strong: #D5C5AC;
+  --accent: #C8256E;       /* rani pink: dots, marks, the active state */
+  --accent-ink: #A6195A;   /* accent for text and focus rings, 6.5:1 on the page */
+  --zari: #B08A3E;         /* gold thread, for the printed borders only */
+  --tint: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --nodata: #DCD3C4;
+  --mark-dot: #F06BA8;     /* logo bindi: pink on the kohl tile */
+  --shadow: 0 1px 2px rgb(42 27 34 / 0.05), 0 10px 30px -18px rgb(42 27 34 / 0.25);
+  /* Block-print border: a pink lozenge between kohl dots, on two gold threads. */
+  --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cpath d='M0 1.5h32M0 12.5h32' stroke='%23B08A3E' stroke-width='1'/%3E%3Cpath d='M16 3.2 20 7l-4 3.8L12 7z' fill='%23C8256E'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%232A1B22'/%3E%3Ccircle cx='32' cy='7' r='1.6' fill='%232A1B22'/%3E%3Ccircle cx='16' cy='7' r='.9' fill='%23F8F3EA'/%3E%3C/svg%3E");
+  /* Toran: a garland of leaves and beads hung along the top of the page. */
+  --toran: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 1h28' stroke='%23B08A3E' stroke-width='1.2'/%3E%3Cpath d='M14 1.5c3.2 2.6 3.6 6.6 0 10.5-3.6-3.9-3.2-7.9 0-10.5z' fill='%23C8256E'/%3E%3Ccircle cx='14' cy='14.2' r='1.3' fill='%23B08A3E'/%3E%3Ccircle cx='0' cy='4' r='1.5' fill='%232A1B22'/%3E%3Ccircle cx='28' cy='4' r='1.5' fill='%232A1B22'/%3E%3C/svg%3E");
+  /* Jaali: a carved stone lattice of interlocking circles. */
+  --jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%232A1B22' stroke-opacity='.07'%3E%3Ccircle cx='18' cy='18' r='12.7'/%3E%3Ccircle cx='0' cy='0' r='12.7'/%3E%3Ccircle cx='36' cy='0' r='12.7'/%3E%3Ccircle cx='0' cy='36' r='12.7'/%3E%3Ccircle cx='36' cy='36' r='12.7'/%3E%3C/svg%3E");
 
   --green-1: #e6f2ec; --green-2: #b5dcc7; --green-3: #78bd99; --green-4: #3a9470; --green-5: #17634a;
   --orange-1: #fdf1e4; --orange-2: #f8d2a8; --orange-3: #efa368; --orange-4: #d36a32; --orange-5: #9c3b16;
@@ -41,21 +51,28 @@
 @media (min-width: 640px) { :root { --header-h: 76px; } }
 
 /* Dark theme. Follows the system unless the visitor picked a theme (data-theme on <html>). */
+/* Dark: a lamp-lit night in deep aubergine; the motifs switch their kohl for sandstone. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #16181F; --paper-2: #1D2029; --card: #1F222C;
-    --ink: #E9E7E1; --ink-2: #C9C7C0; --muted: #9C9EAB;
-    --rule: #2B2E39; --rule-strong: #3A3E4B;
-    --accent: #9AA5E0; --accent-ink: #AEB7EA; --nodata: #363A47; --mark-dot: #4A5591;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 30px -18px rgb(0 0 0 / 0.6);
+    --paper: #1A1217; --paper-2: #22181F; --card: #261B23;
+    --ink: #F4EBE1; --ink-2: #D8CCC4; --muted: #A8979C;
+    --rule: #35262F; --rule-strong: #4A3641;
+    --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --mark-dot: #C8256E;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 30px -18px rgb(0 0 0 / 0.7);
+    --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cpath d='M0 1.5h32M0 12.5h32' stroke='%23C9A55A' stroke-width='1'/%3E%3Cpath d='M16 3.2 20 7l-4 3.8L12 7z' fill='%23E9659F'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='32' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='16' cy='7' r='.9' fill='%231A1217'/%3E%3C/svg%3E");
+    --toran: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 1h28' stroke='%23C9A55A' stroke-width='1.2'/%3E%3Cpath d='M14 1.5c3.2 2.6 3.6 6.6 0 10.5-3.6-3.9-3.2-7.9 0-10.5z' fill='%23E9659F'/%3E%3Ccircle cx='14' cy='14.2' r='1.3' fill='%23C9A55A'/%3E%3Ccircle cx='0' cy='4' r='1.5' fill='%23F4EBE1'/%3E%3Ccircle cx='28' cy='4' r='1.5' fill='%23F4EBE1'/%3E%3C/svg%3E");
+    --jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23F4EBE1' stroke-opacity='.06'%3E%3Ccircle cx='18' cy='18' r='12.7'/%3E%3Ccircle cx='0' cy='0' r='12.7'/%3E%3Ccircle cx='36' cy='0' r='12.7'/%3E%3Ccircle cx='0' cy='36' r='12.7'/%3E%3Ccircle cx='36' cy='36' r='12.7'/%3E%3C/svg%3E");
   }
 }
 :root[data-theme="dark"] {
-  --paper: #16181F; --paper-2: #1D2029; --card: #1F222C;
-  --ink: #E9E7E1; --ink-2: #C9C7C0; --muted: #9C9EAB;
-  --rule: #2B2E39; --rule-strong: #3A3E4B;
-  --accent: #9AA5E0; --accent-ink: #AEB7EA; --nodata: #363A47; --mark-dot: #4A5591;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 30px -18px rgb(0 0 0 / 0.6);
+  --paper: #1A1217; --paper-2: #22181F; --card: #261B23;
+  --ink: #F4EBE1; --ink-2: #D8CCC4; --muted: #A8979C;
+  --rule: #35262F; --rule-strong: #4A3641;
+  --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --mark-dot: #C8256E;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 30px -18px rgb(0 0 0 / 0.7);
+  --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cpath d='M0 1.5h32M0 12.5h32' stroke='%23C9A55A' stroke-width='1'/%3E%3Cpath d='M16 3.2 20 7l-4 3.8L12 7z' fill='%23E9659F'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='32' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='16' cy='7' r='.9' fill='%231A1217'/%3E%3C/svg%3E");
+  --toran: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 1h28' stroke='%23C9A55A' stroke-width='1.2'/%3E%3Cpath d='M14 1.5c3.2 2.6 3.6 6.6 0 10.5-3.6-3.9-3.2-7.9 0-10.5z' fill='%23E9659F'/%3E%3Ccircle cx='14' cy='14.2' r='1.3' fill='%23C9A55A'/%3E%3Ccircle cx='0' cy='4' r='1.5' fill='%23F4EBE1'/%3E%3Ccircle cx='28' cy='4' r='1.5' fill='%23F4EBE1'/%3E%3C/svg%3E");
+  --jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23F4EBE1' stroke-opacity='.06'%3E%3Ccircle cx='18' cy='18' r='12.7'/%3E%3Ccircle cx='0' cy='0' r='12.7'/%3E%3Ccircle cx='36' cy='0' r='12.7'/%3E%3Ccircle cx='0' cy='36' r='12.7'/%3E%3Ccircle cx='36' cy='36' r='12.7'/%3E%3C/svg%3E");
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -106,11 +123,14 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 
 /* ---- Page head: title, a short dek, and a hairline below. ---- */
 .page-head {
+  position: relative;
   padding: var(--space-4) 0 var(--space-4);
   margin-bottom: var(--space-5);
-  border-bottom: 1px solid var(--rule);
   display: grid; gap: var(--space-2) var(--space-5);
 }
+/* A block-printed border under every page title. */
+.page-head::after, .print-rule { content: ""; display: block; height: 14px; background: var(--print) left center / 32px 14px repeat-x; }
+.page-head::after { position: absolute; left: 0; right: 0; bottom: 0; }
 .page-head h1 { margin: 0; }
 .page-head .dek { font-family: var(--serif); font-size: var(--t-lg); line-height: 1.5; color: var(--ink-2); max-width: 40ch; margin: 0; font-weight: 350; }
 .page-head .facts { margin: 0; font-size: var(--t-xs); color: var(--muted); max-width: var(--measure); }
@@ -142,7 +162,7 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   transition: color var(--fade), background-color var(--fade), box-shadow var(--fade), transform 160ms var(--ease);
 }
 .chip:hover { color: var(--ink); }
-.chip[aria-pressed="true"] { color: var(--ink); background: var(--card); box-shadow: 0 1px 2px rgb(35 37 47 / 0.08), 0 0 0 1px var(--rule); }
+.chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--card); box-shadow: 0 1px 2px rgb(42 27 34 / 0.08), 0 0 0 1px var(--rule), inset 0 -2px 0 var(--accent); }
 .chip:active { transform: scale(0.97); }
 .chip:focus-visible { outline-offset: 1px; }
 

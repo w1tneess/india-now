@@ -37,6 +37,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
 <Base title="India Now">
   <div class="front">
     <div class="intro">
+      <p class="eyebrow" lang="hi">भारत, आज</p>
       <h1>India Now</h1>
       <p class="lede">Where India stands today, how it ranks in the world, and how it got here, with a year and a source for every figure.</p>
 
@@ -216,7 +217,15 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
   .d { grid-column: 2; color: var(--muted); font-size: var(--t-sm); margin-top: 0.25rem; }
   .contents .src { margin: 0.25rem 0 0 calc(6.5rem + var(--space-2)); }
 
+  /* Devanagari has no face in the loaded fonts, so it falls back to the system's (Nirmala, Kohinoor, Noto). */
+  .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 var(--space-2); font-size: var(--t-lg); color: var(--accent-ink); }
+  .eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+
   .map { margin: 0; }
+  /* Wide screens: the map sits in a jharokha, a window with an arched top. */
+  @media (min-width: 900px) {
+    .map.plate { border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 9rem 9rem var(--radius-lg) var(--radius-lg); padding-top: 4.25rem; }
+  }
   .map-tabs { display: flex; justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto var(--space-2); }
   .map-tabs .chip { padding-inline: 0.8rem; }
   .map-frame { position: relative; }
