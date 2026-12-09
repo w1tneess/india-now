@@ -29,7 +29,6 @@
   --art-skyline: color-mix(in srgb, var(--zari) 55%, transparent);
   --on-accent: #FFFFFF;
   --nodata: #DCD3C4;
-  --mark-dot: #F06BA8;     /* logo bindi: pink on the kohl tile */
   --shadow: 0 1px 2px rgb(42 27 34 / 0.05), 0 10px 30px -18px rgb(42 27 34 / 0.25);
   /* Block-print border: a pink lozenge between kohl dots, on two gold threads. */
   --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cpath d='M0 1.5h32M0 12.5h32' stroke='%23B08A3E' stroke-width='1'/%3E%3Cpath d='M16 3.2 20 7l-4 3.8L12 7z' fill='%23C8256E'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%232A1B22'/%3E%3Ccircle cx='32' cy='7' r='1.6' fill='%232A1B22'/%3E%3Ccircle cx='16' cy='7' r='.9' fill='%23F8F3EA'/%3E%3C/svg%3E");
@@ -87,7 +86,7 @@
     --paper: #1A1217; --paper-2: #22181F; --card: #261B23;
     --ink: #F4EBE1; --ink-2: #D8CCC4; --muted: #A8979C;
     --rule: #35262F; --rule-strong: #4A3641;
-    --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --mark-dot: #C8256E; --on-accent: #1A1217; --navy: #9DA8FF; --chakra-ink: color-mix(in srgb, #9DA8FF 8%, transparent); --grain-opacity: 0.35;
+    --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --on-accent: #1A1217; --navy: #9DA8FF; --chakra-ink: color-mix(in srgb, #9DA8FF 8%, transparent); --grain-opacity: 0.35;
     --wash: #271F23; --wash-2: #331C27; --surface-tint: #301F29; --surface-tint-hover: #3B2331;
     --art-mandala: color-mix(in srgb, var(--zari) 16%, transparent); --art-kolam: color-mix(in srgb, var(--zari) 9%, transparent); --art-skyline: color-mix(in srgb, var(--zari) 28%, transparent);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 30px -18px rgb(0 0 0 / 0.7);
@@ -99,7 +98,7 @@
   --paper: #1A1217; --paper-2: #22181F; --card: #261B23;
   --ink: #F4EBE1; --ink-2: #D8CCC4; --muted: #A8979C;
   --rule: #35262F; --rule-strong: #4A3641;
-  --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --mark-dot: #C8256E; --on-accent: #1A1217; --navy: #9DA8FF; --chakra-ink: color-mix(in srgb, #9DA8FF 8%, transparent); --grain-opacity: 0.35;
+  --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --on-accent: #1A1217; --navy: #9DA8FF; --chakra-ink: color-mix(in srgb, #9DA8FF 8%, transparent); --grain-opacity: 0.35;
     --wash: #271F23; --wash-2: #331C27; --surface-tint: #301F29; --surface-tint-hover: #3B2331;
     --art-mandala: color-mix(in srgb, var(--zari) 16%, transparent); --art-kolam: color-mix(in srgb, var(--zari) 9%, transparent); --art-skyline: color-mix(in srgb, var(--zari) 28%, transparent);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 30px -18px rgb(0 0 0 / 0.7);

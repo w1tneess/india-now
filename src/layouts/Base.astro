@@ -14,7 +14,7 @@ const nav = [
   { href: "/politics", label: "Politics", blurb: "How India has voted: Lok Sabha and Prime Ministers", icon: '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>' },
 ];
 // Logo mark: a serif N with a full stop, drawn as outlines so it needs no font. The stop is the one touch of colour.
-const mark = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mk-tile" width="32" height="32" rx="9"/><g class="mk-n"><rect x="7.5" y="8.6" width="1.6" height="15.4"/><path d="M7.2 8h4.4l10.8 16.2H18z"/><rect x="20.8" y="8.6" width="1.6" height="15.6"/><rect x="5" y="8" width="6.6" height="1.3"/><rect x="5" y="22.9" width="6.6" height="1.3"/><rect x="18.4" y="8" width="6.4" height="1.3"/></g><circle class="mk-dot" cx="26.6" cy="23.1" r="2.2"/></svg>';
+const mark = '<svg class="mark" viewBox="5.3 5.3 21.4 21.4" aria-hidden="true"><path class="mk-loop" d="M14.37 14.37A4.2 4.2 0 1 1 17.63 14.37A4.2 4.2 0 1 1 17.63 17.63A4.2 4.2 0 1 1 14.37 17.63A4.2 4.2 0 1 1 14.37 14.37Z" fill="none" stroke-width="2" stroke-linejoin="round"/><g class="mk-dots"><circle cx="16" cy="10.5" r="1.25"/><circle cx="21.5" cy="16" r="1.25"/><circle cx="16" cy="21.5" r="1.25"/><circle cx="10.5" cy="16" r="1.25"/></g><circle class="mk-bindi" cx="16" cy="16" r="2.1"/></svg>';
 // The four sections in reading order; each section page ends by pointing to the next.
 const sections = nav.slice(1).map((n) => { const [head, ...rest] = n.blurb.split(": "); return { ...n, head, desc: rest.join(": ") }; });
 const at = sections.findIndex((s) => s.href === path);
@@ -78,7 +78,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       <div class="wrap">
         <div class="foot-grid">
           <div class="foot-brand">
-            <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm">India <span>Now</span></span></a>
+            <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm"><span class="wm-t">India <span>Now</span></span></span></a>
             <p>Where India stands today, how it ranks in the world, and how it got here.</p>
           </div>
           <nav class="foot-col" aria-label="Footer">
@@ -144,10 +144,14 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .bar { display: flex; align-items: center; gap: var(--space-2); height: 60px; }
   .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); display: inline-flex; align-items: center; gap: 0.45rem; }
   .brand :global(.mark) { width: 1.4em; height: 1.4em; flex: none; }
-  .brand :global(.mk-tile) { fill: var(--ink); }
-  .brand :global(.mk-n) { fill: var(--paper); }
-  .brand :global(.mk-dot) { fill: var(--mark-dot); transform-origin: 26.6px 23.1px; transition: transform 300ms var(--ease); }
-  @media (hover: hover) { .brand:hover :global(.mk-dot) { transform: scale(1.25); } }
+  .brand :global(.mk-loop) { stroke: var(--ink); }
+  .brand :global(.mk-dots) { fill: var(--zari); }
+  .brand :global(.mk-bindi) { fill: var(--accent); }
+  /* The kolam turns a quarter on hover; the bindi stays put. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .brand :global(.mk-loop), .brand :global(.mk-dots) { transform-origin: 16px 16px; transition: rotate 500ms cubic-bezier(0.2, 0, 0, 1); }
+    .brand:hover :global(.mk-loop), .brand:hover :global(.mk-dots) { rotate: 90deg; }
+  }
   .wm-t span { font-weight: 300; color: var(--muted); }
   .wm-s { display: none; }
   .brand:hover { color: var(--ink); }
