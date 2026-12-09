@@ -15,6 +15,7 @@
   --accent-ink: #4A5591;   /* accent for text and focus rings, 6.6:1 on the page */
   --tint: color-mix(in srgb, var(--accent) 11%, var(--paper));
   --nodata: #DAD6CD;
+  --mark-dot: #9AA5E0;     /* logo full stop: light indigo on the dark tile */
   --shadow: 0 1px 2px rgb(35 37 47 / 0.04), 0 10px 30px -18px rgb(35 37 47 / 0.22);
 
   --green-1: #e6f2ec; --green-2: #b5dcc7; --green-3: #78bd99; --green-4: #3a9470; --green-5: #17634a;
@@ -45,7 +46,7 @@
     --paper: #16181F; --paper-2: #1D2029; --card: #1F222C;
     --ink: #E9E7E1; --ink-2: #C9C7C0; --muted: #9C9EAB;
     --rule: #2B2E39; --rule-strong: #3A3E4B;
-    --accent: #9AA5E0; --accent-ink: #AEB7EA; --nodata: #363A47;
+    --accent: #9AA5E0; --accent-ink: #AEB7EA; --nodata: #363A47; --mark-dot: #4A5591;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 30px -18px rgb(0 0 0 / 0.6);
   }
 }
@@ -53,7 +54,7 @@
   --paper: #16181F; --paper-2: #1D2029; --card: #1F222C;
   --ink: #E9E7E1; --ink-2: #C9C7C0; --muted: #9C9EAB;
   --rule: #2B2E39; --rule-strong: #3A3E4B;
-  --accent: #9AA5E0; --accent-ink: #AEB7EA; --nodata: #363A47;
+  --accent: #9AA5E0; --accent-ink: #AEB7EA; --nodata: #363A47; --mark-dot: #4A5591;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 12px 30px -18px rgb(0 0 0 / 0.6);
 }
 :root[data-theme="light"] { color-scheme: light; }

@@ -13,8 +13,8 @@ const nav = [
   { href: "/history", label: "History", blurb: "How India got here: twelve eras", icon: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' },
   { href: "/politics", label: "Politics", blurb: "How India has voted: Lok Sabha and Prime Ministers", icon: '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>' },
 ];
-// Logo mark: an open ring with one dot set into its break. The ring is the whole story; the dot is India, now.
-const mark = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="mk-ring" d="M26.86 14.28A11 11 0 1 1 17.72 5.14"/><circle class="mk-dot" cx="23.78" cy="8.22" r="3.6"/></svg>';
+// Logo mark: a serif N with a full stop, drawn as outlines so it needs no font. The stop is the one touch of colour.
+const mark = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mk-tile" width="32" height="32" rx="9"/><g class="mk-n"><rect x="7.5" y="8.6" width="1.6" height="15.4"/><path d="M7.2 8h4.4l10.8 16.2H18z"/><rect x="20.8" y="8.6" width="1.6" height="15.6"/><rect x="5" y="8" width="6.6" height="1.3"/><rect x="5" y="22.9" width="6.6" height="1.3"/><rect x="18.4" y="8" width="6.4" height="1.3"/></g><circle class="mk-dot" cx="26.6" cy="23.1" r="2.2"/></svg>';
 const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
 ---
 <!doctype html>
@@ -114,10 +114,11 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   .site-header { position: relative; z-index: 30; }
   .bar { display: flex; align-items: center; gap: var(--space-2); height: 60px; }
   .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); display: inline-flex; align-items: center; gap: 0.45rem; }
-  .brand :global(.mark) { width: 1.3em; height: 1.3em; flex: none; overflow: visible; }
-  .brand :global(.mk-ring) { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-  .brand :global(.mk-dot) { fill: var(--accent); transform-origin: 23.78px 8.22px; transition: transform 300ms var(--ease); }
-  .brand:hover :global(.mk-dot) { transform: scale(1.18); }
+  .brand :global(.mark) { width: 1.4em; height: 1.4em; flex: none; }
+  .brand :global(.mk-tile) { fill: var(--ink); }
+  .brand :global(.mk-n) { fill: var(--paper); }
+  .brand :global(.mk-dot) { fill: var(--mark-dot); transform-origin: 26.6px 23.1px; transition: transform 300ms var(--ease); }
+  .brand:hover :global(.mk-dot) { transform: scale(1.25); }
   .wm span { font-weight: 300; color: var(--muted); }
   .brand:hover { color: var(--ink); }
   .main-nav { margin-left: auto; }
