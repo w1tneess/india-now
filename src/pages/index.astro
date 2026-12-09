@@ -78,12 +78,12 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
       </ul>
     </div>
 
-    <figure class="map plate enter" style="--e:2" id="home-map">
+    <figure class="map enter" style="--e:2" id="home-map">
       <div class="map-tabs chips" role="group" aria-label="Measure shown on the map">
         {homeMeasures.map((m, i) => <button type="button" class="chip" data-measure={m.id} aria-pressed={i === 0 ? "true" : "false"}>{m.label}</button>)}
       </div>
       <div class="map-frame">
-        <svg viewBox={`0 0 ${atlas.width} ${atlas.height}`} role="img" aria-labelledby="home-map-label">
+        <svg class="land" viewBox={`0 0 ${atlas.width} ${atlas.height}`} role="img" aria-labelledby="home-map-label">
           <title id="home-map-label">{`Map of literacy by state, ${lit.year}. India ${litValue}%. Select a state to open it on the India today page.`}</title>
           {atlas.states.map((s) => <path d={s.path} data-state={s.name} fill={fill(s.values.literacy)} style={`--i:${step.get(s)}`} />)}
           {atlas.states.filter((s) => s.pin).map((s) => <circle class="pin" cx={s.pin![0]} cy={s.pin![1]} r="7" data-state={s.name} fill={fill(s.values.literacy)} />)}
@@ -202,8 +202,8 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
   h1 { font-size: clamp(2.8rem, 8vw, 5.75rem); line-height: 0.95; letter-spacing: -0.04em; font-weight: 300; margin-bottom: var(--space-3); }
   .lede { font-family: var(--serif); font-weight: 350; font-size: var(--t-lg); line-height: 1.5; max-width: 34ch; color: var(--ink-2); margin-bottom: var(--space-4); }
 
-  .contents { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
-  .contents li { border-bottom: 1px solid var(--rule); padding: var(--space-1) 0 var(--space-2); }
+  .contents { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .contents li { padding: 0; }
   .contents li > a {
     display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-2); align-items: baseline;
     text-decoration: none; margin: 0 calc(-1 * var(--space-1)); padding: var(--space-1); border-radius: var(--radius);
@@ -231,20 +231,21 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
   .hero-chakra { width: clamp(16rem, 42vw, 30rem); left: clamp(-6rem, -8vw, -2rem); top: -3rem; }
   .eyebrow::before { content: ""; width: 1.75rem; height: 0.75rem; border-radius: 2px; background: var(--tricolour); box-shadow: 0 0 0 1px var(--rule-strong); }
 
-  .map { margin: 0; }
-  /* Wide screens: the map sits in a jharokha, a window with an arched top. */
-  @media (min-width: 900px) {
-    .map.plate { border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 9rem 9rem var(--radius-lg) var(--radius-lg); padding-top: 4.25rem; }
+  /* The map stands on the page itself, no frame: a pool of light behind it and the land lifted off the paper. */
+  .map { margin: 0; position: relative; isolation: isolate; }
+  .map::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--card) 85%, transparent), color-mix(in srgb, var(--saffron) 6%, transparent) 62%, transparent);
   }
   .map-tabs { display: flex; justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto var(--space-2); }
   .map-tabs .chip { padding-inline: 0.8rem; }
   .map-frame { position: relative; }
   .map path, .map .pin { cursor: pointer; transition: fill 450ms var(--ease); }
-  .map .pin { stroke: var(--card); stroke-width: 1.5; }
+  .map .pin { stroke: var(--paper); stroke-width: 1.5; }
   .map .hl { stroke: var(--ink); stroke-width: 1.6; }
   .map-src { text-align: center; margin: 0.4rem 0 0; }
   .map svg { display: block; width: 100%; max-width: 520px; max-height: calc(100svh - var(--header-h) - 14rem); height: auto; margin: 0 auto; }
-  .map path { stroke: var(--card); stroke-width: 0.9; animation: fill-in 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 28ms + 150ms); }
+  .map path { stroke: var(--paper); stroke-width: 0.9; animation: fill-in 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 28ms + 150ms); }
   @keyframes fill-in { from { opacity: 0; } } /* resting state is visible, so reduced motion shows the whole map */
   .key { justify-content: center; margin-top: var(--space-1); }
 
@@ -263,7 +264,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
     .map svg { max-width: none; max-height: calc(100svh - var(--header-h) - 13rem); }
   }
 
-  .section { border-top: 1px solid var(--rule-strong); padding-top: var(--space-3); }
+  .section { padding-top: var(--space-2); }
   .more { font-size: var(--t-sm); white-space: nowrap; }
 
   .pair { display: grid; gap: 0 var(--space-5); }
@@ -273,8 +274,8 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
   .gov-legend { font-size: var(--t-sm); color: var(--ink-2); gap: 0.5rem 1.25rem; margin-bottom: var(--space-2); }
   .gov-legend strong { font-weight: 600; }
 
-  .eras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); border-top: 1px solid var(--rule); }
-  .eras a { display: grid; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; min-height: 44px; transition: background-color var(--fade); }
+  .eras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 2px; }
+  .eras a { display: grid; padding: 0.6rem 0.75rem; margin-left: -0.75rem; border-radius: var(--radius); text-decoration: none; min-height: 44px; transition: background-color var(--fade); }
   @media (hover: hover) { .eras a:hover { background: var(--paper-2); } }
   .et { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; }
   .er { font-size: var(--t-xs); color: var(--muted); }

@@ -28,7 +28,7 @@ const clientData = {
   <div class="board">
   <div class="atlas">
     <figure class="map">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="map-label">
+      <svg class="land" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="map-label">
         <title id="map-label">{`Map of India's states and union territories, shaded by ${first.short}. Values are listed below the map.`}</title>
         {states.map((s) => (
           <path d={s.path} data-state={s.name} fill={fillFor(first, s, PARTY_COLOURS)} />
@@ -220,14 +220,15 @@ const clientData = {
   .atlas { display: grid; gap: var(--space-2); }
   @media (min-width: 900px) { .atlas { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
 
-  .map { margin: 0; position: relative; }
+  .map { margin: 0; position: relative; isolation: isolate; }
+  .map::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--card) 85%, transparent), color-mix(in srgb, var(--saffron) 6%, transparent) 62%, transparent); }
   .map svg { display: block; width: 100%; height: auto; max-height: 78vh; }
   .map :global([data-state]) { stroke: var(--paper); stroke-width: 0.6; cursor: pointer; transition: fill 450ms ease, opacity var(--fade); }
   .map :global(.pin) { stroke-width: 1.5; }
   .map :global([data-state].hl) { stroke: var(--ink); stroke-width: 1.4; }
   .map :global([data-state].on) { stroke: var(--ink); stroke-width: 2.2; }
   .map :global([data-state].dim) { opacity: 0.25; }
-  .list-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-1) var(--space-2); padding-bottom: var(--space-1); border-bottom: 1px solid var(--rule-strong); }
+  .list-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-1) var(--space-2); padding-bottom: var(--space-1); }
   .list-top h2 { margin: 0; }
   .find input {
     font: inherit; font-size: var(--t-sm); color: var(--ink); background: var(--card); width: 12rem; max-width: 100%;
