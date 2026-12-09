@@ -191,7 +191,9 @@ const checked = new Date(data.checked).toLocaleDateString("en-GB", { day: "numer
   .body { padding-bottom: var(--space-4); animation: fade-in var(--fade); }
   .summary { max-width: var(--measure); font-family: var(--serif); font-size: 1.125rem; line-height: 1.65; margin: 0; }
   .lead { display: grid; gap: var(--space-2); margin-bottom: var(--space-2); }
-  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; background: var(--paper-2); max-width: 560px; }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; background: var(--paper-2); max-width: 560px; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .photo { outline-color: oklch(1 0 0 / 0.1); } }
+  :global(:root[data-theme="dark"]) .photo { outline-color: oklch(1 0 0 / 0.1); }
   @media (min-width: 1100px) {
     .lead { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: var(--space-4); }
     .photo { order: 2; aspect-ratio: 4 / 3; max-width: none; }

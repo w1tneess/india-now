@@ -37,14 +37,14 @@ const strip = [...rankings.indices].sort((a, b) => pos(a) - pos(b));
     padding: 0.55rem 0.25rem; border-bottom: 1px solid var(--rule); font-size: var(--t-sm); text-decoration: none; color: inherit;
     transition: background-color var(--fade);
   }
-  .row:hover { background: var(--paper-2); }
+  @media (hover: hover) { .row:hover { background: var(--paper-2); } }
   a.row:hover .nm { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .track { position: relative; height: 2px; background: var(--rule-strong); }
   .track::before, .track::after { content: ""; position: absolute; top: -4px; width: 1px; height: 10px; background: var(--rule-strong); }
   .track::before { left: 0; } .track::after { right: 0; }
   .q { position: absolute; top: -2px; width: 1px; height: 6px; background: var(--rule-strong); }
   .dot { position: absolute; top: 50%; left: var(--x); width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--paper); transition: transform var(--fade); }
-  .row:hover .dot { transform: scale(1.35); }
+  @media (hover: hover) { .row:hover .dot { transform: scale(1.35); } }
   /* The dots travel out from first place to India's position the first time the strip is seen. */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .rank-strip .dot { left: 0; transition: left 1100ms cubic-bezier(0.2, 0.7, 0.2, 1), transform var(--fade); transition-delay: calc(var(--d) * 70ms + 200ms), 0ms; }

@@ -38,11 +38,11 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
   <div class="front">
     <div class="intro">
       <span class="chakra-mark hero-chakra" aria-hidden="true"></span>
-      <p class="eyebrow" lang="hi">भारत, आज</p>
-      <h1>India Now</h1>
-      <p class="lede">Where India stands today, how it ranks in the world, and how it got here, with a year and a source for every figure.</p>
+      <p class="eyebrow enter" style="--e:0" lang="hi">भारत, आज</p>
+      <h1><span class="enter" style="--e:1">India</span> <span class="enter" style="--e:2">Now</span></h1>
+      <p class="lede enter" style="--e:3">Where India stands today, how it ranks in the world, and how it got here, with a year and a source for every figure.</p>
 
-      <ul class="contents">
+      <ul class="contents enter" style="--e:4">
         <li>
           <a href="/today">
             <span class="n figure-n" data-count>{litValue}%</span>
@@ -78,7 +78,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
       </ul>
     </div>
 
-    <figure class="map plate" id="home-map">
+    <figure class="map plate enter" style="--e:2" id="home-map">
       <div class="map-tabs chips" role="group" aria-label="Measure shown on the map">
         {homeMeasures.map((m, i) => <button type="button" class="chip" data-measure={m.id} aria-pressed={i === 0 ? "true" : "false"}>{m.label}</button>)}
       </div>
@@ -209,7 +209,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
     text-decoration: none; margin: 0 calc(-1 * var(--space-1)); padding: var(--space-1); border-radius: var(--radius);
     transition: background-color var(--fade), transform 160ms var(--ease);
   }
-  .contents li > a:hover { background: var(--paper-2); color: var(--ink); }
+  @media (hover: hover) { .contents li > a:hover { background: var(--paper-2); color: var(--ink); } }
   .contents li > a:active { transform: scale(0.99); }
   .n { grid-row: span 2; font-size: 2.4rem; font-weight: 350; color: var(--accent-ink); }
   .t { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; justify-self: start;
@@ -221,6 +221,13 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
   /* Devanagari has no face in the loaded fonts, so it falls back to the system's (Nirmala, Kohinoor, Noto). */
   .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 var(--space-2); font-size: var(--t-lg); color: var(--accent-ink); }
   .intro { position: relative; isolation: isolate; }
+  /* First load only: eyebrow, title words, lede and contents rise in 100ms apart; the map joins with the title. */
+  h1 .enter { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .enter { animation: enter 300ms cubic-bezier(0.2, 0, 0, 1) both; animation-delay: calc(var(--e) * 100ms); }
+    :global(.js) .map.enter { animation-duration: 600ms; }
+  }
+  @keyframes enter { from { opacity: 0; filter: blur(4px); transform: translateY(12px); } }
   .hero-chakra { width: clamp(16rem, 42vw, 30rem); left: clamp(-6rem, -8vw, -2rem); top: -3rem; }
   .eyebrow::before { content: ""; width: 1.75rem; height: 0.75rem; border-radius: 2px; background: var(--tricolour); box-shadow: 0 0 0 1px var(--rule-strong); }
 
@@ -268,7 +275,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
 
   .eras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); border-top: 1px solid var(--rule); }
   .eras a { display: grid; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; min-height: 44px; transition: background-color var(--fade); }
-  .eras a:hover { background: var(--paper-2); }
+  @media (hover: hover) { .eras a:hover { background: var(--paper-2); } }
   .et { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; }
   .er { font-size: var(--t-xs); color: var(--muted); }
 </style>

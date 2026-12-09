@@ -137,7 +137,7 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 img, svg { max-width: 100%; }
 
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color var(--fade), color var(--fade); }
-a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+@media (hover: hover) { a:hover { color: var(--accent-ink); text-decoration-color: currentColor; } }
 :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
@@ -205,9 +205,9 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   background: none; border: 0; border-radius: 11px; padding: 0.5rem 0.95rem; min-height: 44px;
   transition: color var(--fade), background-color var(--fade), box-shadow var(--fade), transform 160ms var(--ease);
 }
-.chip:hover { color: var(--ink); }
+@media (hover: hover) { .chip:hover { color: var(--ink); } }
 .chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--card); box-shadow: 0 1px 2px rgb(42 27 34 / 0.08), 0 0 0 1px var(--rule), inset 0 -2px 0 var(--accent); }
-.chip:active { transform: scale(0.97); }
+.chip:not(:disabled):active { transform: scale(0.96); }
 .chip:focus-visible { outline-offset: 1px; }
 
 .select { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-sm); color: var(--muted); }
@@ -267,7 +267,7 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 
 /* Press feedback starts on pointer-down, not on release. */
 button, select, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-button:active { transform: scale(0.97); }
+button:not(:disabled):active { transform: scale(0.96); }
 
 /* Phones: a toggle row becomes one swipeable line instead of wrapping into three. */
 @media (max-width: 639px) {
