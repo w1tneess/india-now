@@ -37,6 +37,7 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
 <Base title="India Now">
   <div class="front">
     <div class="intro">
+      <span class="chakra-mark hero-chakra" aria-hidden="true"></span>
       <p class="eyebrow" lang="hi">भारत, आज</p>
       <h1>India Now</h1>
       <p class="lede">Where India stands today, how it ranks in the world, and how it got here, with a year and a source for every figure.</p>
@@ -219,7 +220,9 @@ const groups = PARTY_ORDER.map((p) => ({ p, n: atlas.states.filter((s) => s.gove
 
   /* Devanagari has no face in the loaded fonts, so it falls back to the system's (Nirmala, Kohinoor, Noto). */
   .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 var(--space-2); font-size: var(--t-lg); color: var(--accent-ink); }
-  .eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+  .intro { position: relative; isolation: isolate; }
+  .hero-chakra { width: clamp(16rem, 42vw, 30rem); left: clamp(-6rem, -8vw, -2rem); top: -3rem; }
+  .eyebrow::before { content: ""; width: 1.75rem; height: 0.75rem; border-radius: 2px; background: var(--tricolour); box-shadow: 0 0 0 1px var(--rule-strong); }
 
   .map { margin: 0; }
   /* Wide screens: the map sits in a jharokha, a window with an arched top. */
