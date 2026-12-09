@@ -155,7 +155,7 @@ body::after { background: var(--grain); opacity: var(--grain-opacity); mix-blend
 
 /* Heritage skyline above the footer: Qutub Minar, India Gate, the Red Fort, the Taj Mahal, a temple,
    the Lotus Temple and Charminar, in gold thread. */
-.skyline { flex: none; height: clamp(56px, 9vw, 112px); margin-top: var(--space-4); background: color-mix(in srgb, var(--zari) 55%, transparent);
+.skyline { flex: none; height: clamp(56px, 9vw, 112px); margin-top: var(--space-6); background: color-mix(in srgb, var(--zari) 55%, transparent);
   -webkit-mask: var(--skyline) center bottom / contain no-repeat; mask: var(--skyline) center bottom / contain no-repeat; }
 
 /* Bilingual kicker above a title: Devanagari, a romanised reading for visitors, and a small tricolour. */
@@ -197,7 +197,7 @@ a { color: inherit; text-decoration: underline; text-decoration-color: var(--rul
 /* ---- Page head: title, a short dek, and a hairline below. ---- */
 .page-head {
   position: relative;
-  padding: var(--space-4) 0 var(--space-4);
+  padding: var(--space-4) 0 calc(var(--space-4) + 14px); /* room for the printed border along the foot */
   margin-bottom: var(--space-5);
   display: grid; gap: var(--space-2) var(--space-5);
 }
@@ -234,10 +234,10 @@ a { color: inherit; text-decoration: underline; text-decoration-color: var(--rul
 /* ---- Section head inside a page. ---- */
 .section { margin-top: var(--space-6); }
 @media (max-width: 639px) { .section { margin-top: var(--space-5); } }
-.section > h2, .section-head h2 { margin-bottom: var(--space-1); }
-.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem var(--space-2); margin-bottom: var(--space-2); }
+.section > h2, .section-head h2 { margin-bottom: 0.75rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem var(--space-3); margin-bottom: var(--space-3); }
 .section-head h2 { margin: 0; }
-.lede-note { color: var(--muted); font-size: var(--t-sm); max-width: var(--measure); margin: 0 0 var(--space-3); }
+.lede-note { color: var(--muted); font-size: var(--t-sm); line-height: 1.65; max-width: var(--measure); margin: 0 0 var(--space-4); }
 
 /* ---- Toggle row: a segmented control; the pressed option is a raised white tab. ---- */
 .chips {
@@ -262,7 +262,7 @@ a { color: inherit; text-decoration: underline; text-decoration-color: var(--rul
 }
 
 /* ---- Legend swatches and source lines, shared by every chart. ---- */
-.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; font-size: var(--t-xs); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; margin: 0; padding: 0; font-size: var(--t-xs); color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 0.5rem; }
 .sw { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); }
 .src { font-size: var(--t-xs); color: var(--muted); }

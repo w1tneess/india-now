@@ -216,9 +216,9 @@ const clientData = {
 </script>
 
 <style>
-  .chips { margin-bottom: var(--space-3); }
+  .chips { margin-bottom: var(--space-4); }
 
-  .atlas { display: grid; gap: var(--space-2); }
+  .atlas { display: grid; gap: var(--space-4); }
   @media (min-width: 900px) { .atlas { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
 
   .map { margin: 0; position: relative; isolation: isolate; }
@@ -229,7 +229,7 @@ const clientData = {
   .map :global([data-state].hl) { stroke: var(--ink); stroke-width: 1.4; }
   .map :global([data-state].on) { stroke: var(--ink); stroke-width: 2.2; }
   .map :global([data-state].dim) { opacity: 0.25; }
-  .list-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-1) var(--space-2); padding-bottom: var(--space-1); }
+  .list-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-2) var(--space-3); padding-bottom: var(--space-2); }
   .list-top h2 { margin: 0; }
   .find input {
     font: inherit; font-size: var(--t-sm); color: var(--ink); background: var(--wash); width: 12rem; max-width: 100%;
@@ -266,7 +266,7 @@ const clientData = {
   .panel :global(td .sw) { margin-right: 0.5rem; vertical-align: -1px; }
   .panel :global(td:last-child) { text-align: right; white-space: nowrap; font-size: 0.8125rem; }
 
-  .info { margin: var(--space-3) 0; max-width: 70ch; padding-left: var(--space-2); border-left: 2px solid var(--accent); }
+  .info { margin: var(--space-4) 0; max-width: 70ch; padding-left: var(--space-2); border-left: 2px solid var(--accent); }
   .info :global(p:first-child) { font-family: var(--serif); font-size: var(--t-md); line-height: 1.55; }
   .info :global(.src) { font-size: var(--t-xs); color: var(--muted); margin: 0; }
 
@@ -302,7 +302,7 @@ const clientData = {
   /* Wide screens: map pinned left, the ranked list in the middle, the state's details pinned right,
      so a row picked far down the list still shows its details. Grid placement only; reading order is unchanged. */
   @media (min-width: 1360px) {
-    .board { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 340px; column-gap: var(--space-3); align-items: start; }
+    .board { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 340px; column-gap: var(--space-4); align-items: start; }
     .atlas { display: contents; }
     .map, .panel { position: sticky; top: calc(var(--header-h) + var(--space-2)); grid-row: 1 / span 3; }
     .map { grid-column: 1; }

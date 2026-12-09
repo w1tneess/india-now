@@ -236,7 +236,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   /* Footer: a block-printed border, then a jaali screen behind the columns. */
   .site-footer { position: relative; background: var(--jaali) center / 36px 36px, var(--paper-2); padding: calc(var(--space-5) + 14px) 0 var(--space-3); font-size: var(--t-sm); color: var(--ink-2); }
   .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: var(--print) left center / 32px 14px repeat-x; }
-  .foot-grid { display: grid; gap: var(--space-4); }
+  .foot-grid { display: grid; gap: var(--space-5) var(--space-4); }
   .foot-brand .brand { font-size: 1.5rem; }
   .foot-brand p { color: var(--muted); max-width: 30ch; margin: var(--space-2) 0 0; font-family: var(--serif); font-size: var(--t-md); line-height: 1.5; }
   .fh { font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; color: var(--ink); letter-spacing: 0.01em; margin: 0 0 var(--space-2); }
