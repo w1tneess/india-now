@@ -121,13 +121,28 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       });
 
       // Wide screens: the header slides away while reading down and returns on the way back up.
+      // Movement is summed per direction, so small jitters and trackpad drift don't flicker it.
       const head = document.querySelector<HTMLElement>(".site-header")!;
-      let lastY = scrollY;
-      addEventListener("scroll", () => {
-        const y = scrollY, d = y - lastY;
+      const HIDE_AFTER = 48, SHOW_AFTER = 24, TOP_ZONE = 160;
+      let lastY = scrollY, run = 0, queued = false;
+      const setTucked = (on: boolean) => head.classList.toggle("tucked", on);
+      const update = () => {
+        queued = false;
+        const y = Math.max(0, scrollY), d = y - lastY;
+        lastY = y;
         head.classList.toggle("scrolled", y > 8);
-        if (Math.abs(d) > 6) { head.classList.toggle("tucked", d > 0 && y > 160); lastY = y; }
-      }, { passive: true });
+        if (y < TOP_ZONE) { run = 0; return setTucked(false); }
+        // Back at the foot of the page the header returns, so the next place to go is in reach.
+        if (innerHeight + y >= document.documentElement.scrollHeight - 4) { run = 0; return setTucked(false); }
+        if (d === 0) return;
+        run = Math.sign(d) === Math.sign(run) ? run + d : d;
+        if (run > HIDE_AFTER) setTucked(true);
+        else if (run < -SHOW_AFTER) setTucked(false);
+      };
+      addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      update(); // a reload can restore the page mid-scroll
+      // A mouse brought to the top edge calls the header back without scrolling.
+      addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.clientY < 56) setTucked(false); }, { passive: true });
 
       // Reveal on first view: [data-reveal] blocks fade up; [data-grow] bars inside them grow from zero.
       const io = new IntersectionObserver((entries) => {
@@ -195,6 +210,8 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       position: sticky; top: 0; height: var(--header-h);
       transition-property: transform, background-color; transition-duration: 300ms, 200ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1), ease-out;
     }
+    /* Reduced motion: it still steps out of the way, without the slide. */
+    @media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
     .site-header::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; opacity: 0; pointer-events: none;
       background: var(--edge); transition: opacity 200ms ease-out;
