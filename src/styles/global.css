@@ -11,7 +11,7 @@
   --card: #FFFDF8;         /* raised and near-neutral, so the palest data bands still read on it */
   --ink: #2A1B22;          /* kohl */
   --ink-2: #4A3640;
-  --muted: #6E5E63;        /* 5.5:1 on the page */
+  --muted: #6A5B60;        /* 5.8:1 on the page, 4.6:1 over the mandala strokes */
   --rule: #E8DDCB;
   --rule-strong: #D5C5AC;
   --accent: #C8256E;       /* rani pink: dots, marks, the active state */
@@ -19,8 +19,14 @@
   --zari: #B08A3E;         /* gold thread, for the printed borders only */
   --tint: color-mix(in srgb, var(--accent) 10%, var(--paper));
   /* Washes: soft fills that separate controls by colour instead of outlines. */
-  --wash: color-mix(in srgb, var(--ink) 6%, transparent);
-  --wash-2: color-mix(in srgb, var(--accent) 12%, transparent);
+  --wash: #ECE6DE;          /* opaque, so labels never sit on the art behind them */
+  --wash-2: #F2DADB;
+  --surface-tint: #FCF2F1;  /* panels and the next-section link */
+  --surface-tint-hover: #F9E5E9;
+  /* Heritage art strength, set per theme so gold reads the same on light and dark paper. */
+  --art-mandala: color-mix(in srgb, var(--zari) 24%, transparent);
+  --art-kolam: color-mix(in srgb, var(--zari) 16%, transparent);
+  --art-skyline: color-mix(in srgb, var(--zari) 55%, transparent);
   --on-accent: #FFFFFF;
   --nodata: #DCD3C4;
   --mark-dot: #F06BA8;     /* logo bindi: pink on the kohl tile */
@@ -82,6 +88,8 @@
     --ink: #F4EBE1; --ink-2: #D8CCC4; --muted: #A8979C;
     --rule: #35262F; --rule-strong: #4A3641;
     --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --mark-dot: #C8256E; --on-accent: #1A1217; --navy: #9DA8FF; --chakra-ink: color-mix(in srgb, #9DA8FF 8%, transparent); --grain-opacity: 0.35;
+    --wash: #271F23; --wash-2: #331C27; --surface-tint: #301F29; --surface-tint-hover: #3B2331;
+    --art-mandala: color-mix(in srgb, var(--zari) 16%, transparent); --art-kolam: color-mix(in srgb, var(--zari) 9%, transparent); --art-skyline: color-mix(in srgb, var(--zari) 28%, transparent);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 30px -18px rgb(0 0 0 / 0.7);
     --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cpath d='M0 1.5h32M0 12.5h32' stroke='%23C9A55A' stroke-width='1'/%3E%3Cpath d='M16 3.2 20 7l-4 3.8L12 7z' fill='%23E9659F'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='32' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='16' cy='7' r='.9' fill='%231A1217'/%3E%3C/svg%3E");
     --jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23F4EBE1' stroke-opacity='.06'%3E%3Ccircle cx='18' cy='18' r='12.7'/%3E%3Ccircle cx='0' cy='0' r='12.7'/%3E%3Ccircle cx='36' cy='0' r='12.7'/%3E%3Ccircle cx='0' cy='36' r='12.7'/%3E%3Ccircle cx='36' cy='36' r='12.7'/%3E%3C/svg%3E");
@@ -92,6 +100,8 @@
   --ink: #F4EBE1; --ink-2: #D8CCC4; --muted: #A8979C;
   --rule: #35262F; --rule-strong: #4A3641;
   --accent: #E9659F; --accent-ink: #F48DBB; --zari: #C9A55A; --nodata: #3F3039; --mark-dot: #C8256E; --on-accent: #1A1217; --navy: #9DA8FF; --chakra-ink: color-mix(in srgb, #9DA8FF 8%, transparent); --grain-opacity: 0.35;
+    --wash: #271F23; --wash-2: #331C27; --surface-tint: #301F29; --surface-tint-hover: #3B2331;
+    --art-mandala: color-mix(in srgb, var(--zari) 16%, transparent); --art-kolam: color-mix(in srgb, var(--zari) 9%, transparent); --art-skyline: color-mix(in srgb, var(--zari) 28%, transparent);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 30px -18px rgb(0 0 0 / 0.7);
   --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cpath d='M0 1.5h32M0 12.5h32' stroke='%23C9A55A' stroke-width='1'/%3E%3Cpath d='M16 3.2 20 7l-4 3.8L12 7z' fill='%23E9659F'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='32' cy='7' r='1.6' fill='%23F4EBE1'/%3E%3Ccircle cx='16' cy='7' r='.9' fill='%231A1217'/%3E%3C/svg%3E");
   --jaali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none' stroke='%23F4EBE1' stroke-opacity='.06'%3E%3Ccircle cx='18' cy='18' r='12.7'/%3E%3Ccircle cx='0' cy='0' r='12.7'/%3E%3Ccircle cx='36' cy='0' r='12.7'/%3E%3Ccircle cx='0' cy='36' r='12.7'/%3E%3Ccircle cx='36' cy='36' r='12.7'/%3E%3C/svg%3E");
@@ -141,9 +151,9 @@ body::after { background: var(--grain); opacity: var(--grain-opacity); mix-blend
    top corner and a smaller one in the foot corner. Purely decorative, and never over the content. */
 .heritage { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .heritage i { position: absolute; display: block; }
-.heritage .kolam { inset: 0; background: color-mix(in srgb, var(--zari) 16%, transparent); }
+.heritage .kolam { inset: 0; background: var(--art-kolam); }
 .heritage .mandala { aspect-ratio: 1; -webkit-mask: var(--mandala) center / contain no-repeat; mask: var(--mandala) center / contain no-repeat; }
-.heritage .m1 { width: clamp(22rem, 46vw, 46rem); right: clamp(-16rem, -14vw, -8rem); top: clamp(-14rem, -12vw, -6rem); background: color-mix(in srgb, var(--zari) 30%, transparent); }
+.heritage .m1 { width: clamp(22rem, 46vw, 46rem); right: clamp(-16rem, -14vw, -8rem); top: clamp(-14rem, -12vw, -6rem); background: var(--art-mandala); }
 .heritage .m2 { width: clamp(14rem, 26vw, 26rem); left: clamp(-10rem, -8vw, -5rem); bottom: clamp(-10rem, -8vw, -5rem); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
   .heritage .m1 { animation: turn 360s linear infinite; }
@@ -155,7 +165,7 @@ body::after { background: var(--grain); opacity: var(--grain-opacity); mix-blend
 
 /* Heritage skyline above the footer: Qutub Minar, India Gate, the Red Fort, the Taj Mahal, a temple,
    the Lotus Temple and Charminar, in gold thread. */
-.skyline { flex: none; height: clamp(56px, 9vw, 112px); margin-top: var(--space-6); background: color-mix(in srgb, var(--zari) 55%, transparent);
+.skyline { flex: none; height: clamp(56px, 9vw, 112px); margin-top: var(--space-6); background: var(--art-skyline);
   -webkit-mask: var(--skyline) center bottom / contain no-repeat; mask: var(--skyline) center bottom / contain no-repeat; }
 
 /* Bilingual kicker above a title: Devanagari, a romanised reading for visitors, and a small tricolour. */
@@ -186,7 +196,7 @@ a { color: inherit; text-decoration: underline; text-decoration-color: var(--rul
 [hidden] { display: none !important; }
 
 /* A raised surface, for the few things that float or need a frame (the state panel). */
-.card { background: color-mix(in srgb, var(--accent) 5%, var(--card)); border: 1px solid transparent; border-radius: var(--radius-lg); padding: var(--space-3); box-shadow: var(--shadow); }
+.card { background: var(--surface-tint); border: 1px solid transparent; border-radius: var(--radius-lg); padding: var(--space-3); box-shadow: var(--shadow); }
 
 /* Maps: the land lifts off the paper, and hovering a state brings it forward while the rest steps back. */
 .land { overflow: visible; filter: drop-shadow(0 22px 26px rgb(42 27 34 / 0.13)) drop-shadow(0 2px 3px rgb(42 27 34 / 0.12)); }
