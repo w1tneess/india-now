@@ -1,162 +1,72 @@
-# India Now — build brief for Claude Code
+# India Now · Project brief
 
-Paste this file into the project folder as `BRIEF.md`, open Claude Code there, and say:
-"Read BRIEF.md and CLAUDE.md. Build step 1. Stop after each step's done-check and show me."
+[Overview and setup](README.md) · [Source notes and backlog](LATER.md) · [Review checklist](#review-checklist)
 
----
+India Now helps readers compare places, interpret rankings and trace change over time. A reader should be able to find a figure, understand its limits and follow it back to its source on a phone or a desktop.
 
-## What we're building
+## Editorial principles
 
-A one-page-per-section, public, static website about India. It answers three questions:
+1. **Cite the figure.** Check the publisher’s table or report, record its URL and year, and distinguish the edition from the period measured. Prefer the newest verifiable edition. Record unresolved conflicts in [LATER.md](LATER.md).
+2. **Preserve uncertainty.** Keep missing values distinct from zero. Give dates a range when the evidence supports only a range. Explain breaks in a series.
+3. **Keep political coverage descriptive.** Identify the office, party, election and date. Avoid judgements about parties or attributing state outcomes to the party in office.
+4. **Keep the site static.** Build from versioned data with Astro. Keep accounts, tracking and runtime data services out of the reading experience.
 
-1. **What condition is India in today?** State-by-state maps on 8 measures.
-2. **Where does India rank in the world?** Global indices with India's rank, score and year.
-3. **How did India get here?** An interactive history timeline from the Indus Valley to 2026.
+## Page responsibilities
 
-It is personal, but anyone can view it. It must look professional: calm, editorial, data-first, not a school project.
+| Page | Reader interaction | Source of truth |
+| --- | --- | --- |
+| [Home](src/pages/index.astro) | Switch among four map measures and open a state in Today. Follow the headline figures to the full sections. | The same datasets as the section pages |
+| [Today](src/pages/today.astro) | Choose a measure, find a state, compare its values and share a selection using `measure` and `state` query parameters. | [Atlas](src/lib/atlas.ts) and [source register](data/sources.json) |
+| [Rankings](src/pages/rankings.astro) | Filter categories, sort relative positions and open an index via `#idx-<id>`. | [rankings.json](data/rankings.json) |
+| [History](src/pages/history.astro) | Open an era by its fragment ID, use the desktop timeline or jump menu, and expand or collapse the eras. | [history.json](data/history.json) |
+| [Politics](src/pages/politics.astro) | Select a year on the seats chart, inspect turnout and follow prime ministerial terms. | [politics.json](data/politics.json) |
 
-**Scope is fixed at these 3 sections plus a home page.** Anything else goes into `LATER.md`, not into the code.
+## Updating the atlas
 
-## Hard rules
+Match state names exactly across the CSV files and [boundary file](data/india-states.json). Preserve the supplied Survey of India boundaries and ring winding for D3. Check the corresponding file, column, year, publisher and URL in [sources.json](data/sources.json) whenever a CSV changes.
 
-- **No number from memory.** Every figure on the site lives in a JSON or CSV file in `/data` with `value`, `year`, `source_name` and `source_url`. If a figure can't be verified from a live source page, leave it out and log it in `LATER.md`.
-- **Use the newest edition of each index** and show its year next to the number.
-- **History text is written fresh**, not copied. Wikipedia text may be quoted only briefly, with credit. Each era lists 2–3 sources at the bottom.
-- **Politically neutral.** The party map only shows who is in office. Do not add any text that rates a party. Include the existing "How to read this fairly" notes.
-- **Map boundaries follow the Survey of India.** Use the provided `data/india-states.json` as is. Its rings are already wound for d3, so don't rewind them.
-- **Static output only.** No backend, no login, no tracking scripts.
+The five colour bands use four fixed cut points per numeric measure. Keep the legend and thresholds together in [atlas.ts](src/lib/atlas.ts). The [view helpers](src/lib/atlas-view.ts) format the map, list and details panel.
 
-## Stack
+| Measure | Input | Cut points | Scale |
+| --- | --- | --- | --- |
+| Literacy | [literacy.csv](data/literacy.csv) | 75, 80, 85, 90% | Green |
+| Multidimensional poverty | [poverty.csv](data/poverty.csv) | 2, 5, 10, 20% | Orange |
+| Unemployment | [labour.csv](data/labour.csv) | 2, 3, 4, 6% | Orange |
+| Employment | [labour.csv](data/labour.csv) | 50, 55, 60, 65% | Green |
+| Income per person | [income.csv](data/income.csv) | ₹1.25, 1.75, 2.5, 3.5 lakh | Green |
+| Human Development Index | [hdi.csv](data/hdi.csv) | 0.65, 0.70, 0.75, 0.80 | Green |
+| SDG score | [sdg.csv](data/sdg.csv) | 65, 70, 74, 77 | Green |
+| Who governs | [government.csv](data/government.csv) | Party or assembly status | Categorical |
 
-- **Astro** (static output) for pages and layout, with **d3** for the map and charts. Check the current docs for both (Context7 or the official docs) before writing config.
-- Plain CSS with custom properties. No UI framework needed.
-- Fonts: **Source Serif 4** (headings, big numbers) and **Inter** (body), self-hosted.
-- Deploy: **Cloudflare Pages** at `india.advaitachandra.in`. The homelab tunnel is the fallback.
+Use the shared `PARTY_COLOURS` mapping for BJP, NDA ally, INC, INC ally, neither alliance and no elected assembly. Preserve the distinction between a territory without an elected assembly and a missing observation.
 
-## Design system
+## Updating the other sections
 
-- **Light theme.** Paper `#FAF8F4`, ink `#1C1C1E`, muted `#6B6B70`, rule lines `#E4E0D8`.
-- **Dark theme**, following the system setting: paper `#121214`, ink `#EDEBE7`, muted `#9A9AA0`, rule lines `#2A2A2E`.
-- **One accent:** saffron `#D9822B`, used sparingly for links, the active tab and highlights.
-- **Data colours:**
-  - Green ramp where higher is better: `#e6f2ec #b5dcc7 #78bd99 #3a9470 #17634a`.
-  - Orange ramp where higher is worse: `#fdf1e4 #f8d2a8 #efa368 #d36a32 #9c3b16`.
-  - Fixed band breaks, the same for every state. No rainbow scales and no red-to-green scales.
-- **Layout:**
-  - Max width 1120px.
-  - Generous white space.
-  - Cards with 1px rule borders and 10px corner radius.
-  - Mobile first: it must read well at 360px wide.
-- **Motion:** subtle 200ms fades only, and none at all if the user has reduced motion turned on.
-- **Every chart:** has a tooltip, an `aria-label`, and its values printed somewhere readable without hovering.
+### Rankings
 
-## Pages
+Keep IDs stable so shared links continue to work. Check the rank, denominator, available score, edition, data year and methodology against the publisher. The sort uses rank divided by the number ranked. A smaller fraction places the entry closer to the top. Ties and changes in coverage limit comparisons. Show historical ranks only when the editions are comparable.
 
-### `/` — Home
+### History
 
-- One-line intro.
-- 3 large cards linking to the 3 sections, each with one live headline figure from the data, e.g. "Literacy 80.9% (PLFS 2023–24)".
+Write original summaries and check each event date against the era’s linked sources. Keep two or three references per era. Explain disputed boundaries in the notes. For a photograph, add the WebP files to [public/history/](public/history/) and record the dimensions, paths, alt text, author, licence and original source in the era’s `photo` field. The page generates credits from these fields.
 
-### `/today` — India today (port of the existing atlas)
+### Politics
 
-- Data is already verified and provided in `/data`: `literacy.csv`, `poverty.csv`, `labour.csv`, `income.csv`, `hdi.csv`, `sdg.csv`, `government.csv`, `india-states.json`.
-- Measure switcher with 8 chips: Literacy, Poverty, Unemployment, Employment, Income per person, HDI, SDG score, Who governs.
-- Choropleth map with a legend. Tap a state to open a side panel with all 8 values and its rank.
-- Ranked bar list below the map. Show a definition and source line for each measure.
-- Fixed band breaks:
-  - Literacy: 75 / 80 / 85 / 90.
-  - Poverty: 2 / 5 / 10 / 20 (orange ramp).
-  - Unemployment: 2 / 3 / 4 / 6 (orange ramp).
-  - Employment: 50 / 55 / 60 / 65.
-  - Income per person: ₹1.25L / 1.75L / 2.5L / 3.5L.
-  - HDI: 0.65 / 0.70 / 0.75 / 0.80.
-  - SDG score: 65 / 70 / 74 / 77.
-- Who-governs colours:
-  - BJP `#f08a24`.
-  - NDA ally `#f7c896`.
-  - INC `#1f78c8`.
-  - INC ally `#9cc8ee`.
-  - Neither alliance `#8c7bb8`.
-  - No elected assembly `#d4d4d4`.
-- Sources for each file:
+Check the election year, house size, filled seats, party totals and turnout separately. The majority line uses half the full house size rounded down, plus one. The residual seat count uses filled seats. Keep the 1977 and 1980 gaps in the BJS/BJP series. Check adjacent prime ministerial term dates for continuity. The duration of an ongoing term reflects the build date.
 
-  | File | Source |
-  |---|---|
-  | `literacy.csv` | PLFS 2023–24 |
-  | `poverty.csv` | NITI Aayog MPI 2022–23 |
-  | `labour.csv` | PLFS Jan–Dec 2025 |
-  | `income.csv` | RBI Handbook Table 9, 2023–24 |
-  | `hdi.csv` | Global Data Lab SHDI v10.2, 2023 |
-  | `sdg.csv` | NITI SDG India Index 2023–24 |
-  | `government.csv` | Wikipedia list of current chief ministers, as of 6 Dec 2026 |
+## Visual and interaction design
 
-### `/rankings` — India in the world
+- The [brand component](src/components/Brand.astro) pairs the [sunrise mark](public/favicon.svg) with the English and Hindi wordmark in both header and footer.
+- [Base.astro](src/layouts/Base.astro) owns navigation, reading progress and theme preference. Below 640px the five navigation links sit at the bottom. On wider screens the header retreats on downward scroll and returns on upward scroll. At intermediate widths the brand provides the home link.
+- [Global CSS](src/styles/global.css) defines sandstone paper, kohl text and rani-pink controls, with an aubergine dark theme. Fraunces sets headings and large figures. Instrument Sans sets controls and body copy. [Astro](astro.config.mjs) builds the font assets.
+- Preserve visible keyboard focus, reduced-motion support and readable values outside chart tooltips. The theme follows the system until a reader chooses an override.
 
-- Research each index below from its **official publisher's page**: India's rank, the number of countries, the score if there is one, the edition year and the URL. Save to `data/rankings.json`.
-- **Economy:**
-  - GDP (nominal) rank — IMF World Economic Outlook.
-  - GDP per capita rank — IMF.
-  - Global Innovation Index — WIPO.
-- **People:**
-  - Human Development Index — UNDP.
-  - Global Hunger Index.
-  - World Happiness Report.
-  - Global Gender Gap Index — WEF.
-- **Governance:**
-  - Corruption Perceptions Index — Transparency International.
-  - World Press Freedom Index — RSF.
-  - Democracy Index — EIU.
-- **Environment & safety:**
-  - Environmental Performance Index — Yale.
-  - Global Peace Index — IEP.
-- **Power:**
-  - Military strength — Global Firepower, labelled as a private ranking.
-  - Passport rank — Henley.
-- **Display:**
-  - Cards grouped by category.
-  - Each card shows rank as "#X of N", the score, the year and a source link.
-  - Where earlier editions are easy to verify, add a small trend line of rank over the last 5 editions.
-  - Add a filter by category and a sort by rank percentile.
-- **Neutral framing:** show the ranking and what it measures. Add a one-line note on known criticism of the method where one exists. Do not editorialise.
+## Review checklist
 
-### `/history` — How India got here
-
-- An interactive vertical timeline with about 12 eras:
-  1. Indus Valley.
-  2. Vedic period.
-  3. Mahajanapadas & Mauryas.
-  4. Classical age (Guptas).
-  5. Early medieval kingdoms.
-  6. Delhi Sultanate.
-  7. Mughal Empire.
-  8. Company rule.
-  9. British Raj and the freedom movement.
-  10. Independence & Partition (1947).
-  11. Republic era (1950–1991).
-  12. Liberalisation to today (1991–2026).
-- Each era has a year range, a 3–4 line summary, 4–6 key events (year + one line), and 2–3 sources.
-- Eras collapse and expand. A sticky mini-map of the timeline sits on desktop. On mobile, an era jump menu replaces it.
-- Data lives in `data/history.json`, so the text can be edited without touching code.
-
-## Steps (time-boxed, one day)
-
-| # | Step | Time | Done when |
-|---|---|---|---|
-| 1 | Scaffold Astro, fonts, theme tokens, nav, footer, light/dark | 45 min | Dev server runs; empty pages for all 4 routes; theme follows the system setting |
-| 2 | `/today` — port the atlas | 75 min | Map plus all 8 measures work; tap a state to see all values; checks out at 360px |
-| 3 | Research and write `data/rankings.json` | 75 min | Every index has rank, N, year and URL, each URL opened and checked; anything unverifiable is in `LATER.md` |
-| 4 | `/rankings` UI | 60 min | Cards, filter and sort work; every card links to its source |
-| 5 | Write `data/history.json` and build `/history` | 90 min | 12 eras with events and sources; expand/collapse and the jump menu work |
-| 6 | Home, polish and deploy | 45 min | Lighthouse 90+ for performance and accessibility on mobile; live at `india.advaitachandra.in` |
-
-**Plan B:**
-
-- If step 3 runs long, ship the 8 most important indices first.
-- If step 5 runs long, ship 6 eras and log the rest in `LATER.md`.
-- The site goes live today either way.
-
-## Before calling it done
-
-- Open every `source_url` once. Any dead link gets replaced or the figure is removed.
-- Check every page at 360px, in dark mode, and with keyboard-only navigation.
-- Make sure no page has a figure that is missing its year and source.
+- [ ] Check changed values, dates, captions and source URLs against the cited publications. Update the source notes for discrepancies.
+- [ ] Run `npm run build` and then `npm run preview`. Inspect all five pages and a missing URL.
+- [ ] Check 360px, tablet and wide layouts in both themes. Test keyboard navigation, reduced motion, the mobile tab bar and theme persistence.
+- [ ] Open a state from Home, switch measures, find a small territory in the list, and reload a shared state URL.
+- [ ] Filter and sort rankings, follow a direct index link, expand a history era, and select an election from the chart.
+- [ ] After visible changes, refresh the [light](docs/home-light.png) and [dark](docs/home-dark.png) README previews from the production build. The current images use a 1360 × 1080 viewport.
+- [ ] For a release, check mobile performance and accessibility against the project’s Lighthouse target of 90 or higher in each category. See the [deployment command](README.md#run-locally).
