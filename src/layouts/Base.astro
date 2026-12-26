@@ -1,11 +1,12 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
+import Brand from "../components/Brand.astro";
 
 interface Props { title: string; description?: string }
 const { title, description = "India Now: where India stands today, how it ranks in the world, and how it got here." } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-// Lucide icon paths (house, map, chart-no-axes-column, history, landmark), shown only in the phone tab bar.
+// Lucide icon paths (house, map, chart-no-axes-column, history, landmark).
 const nav = [
   { href: "/", label: "Home", blurb: "Home", icon: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
   { href: "/today", label: "Today", blurb: "India today: eight measures, state by state", icon: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>' },
@@ -13,8 +14,6 @@ const nav = [
   { href: "/history", label: "History", blurb: "How India got here: twelve eras", icon: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' },
   { href: "/politics", label: "Politics", blurb: "How India has voted: Lok Sabha and Prime Ministers", icon: '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>' },
 ];
-// Logo mark: a serif N with a full stop, drawn as outlines so it needs no font. The stop is the one touch of colour.
-const mark = '<svg class="mark" viewBox="5.3 5.3 21.4 21.4" aria-hidden="true"><path class="mk-loop" d="M14.37 14.37A4.2 4.2 0 1 1 17.63 14.37A4.2 4.2 0 1 1 17.63 17.63A4.2 4.2 0 1 1 14.37 17.63A4.2 4.2 0 1 1 14.37 14.37Z" fill="none" stroke-width="2" stroke-linejoin="round"/><g class="mk-dots"><circle cx="16" cy="10.5" r="1.25"/><circle cx="21.5" cy="16" r="1.25"/><circle cx="16" cy="21.5" r="1.25"/><circle cx="10.5" cy="16" r="1.25"/></g><circle class="mk-bindi" cx="16" cy="16" r="2.1"/></svg>';
 // The four sections in reading order; each section page ends by pointing to the next.
 const sections = nav.slice(1).map((n) => { const [head, ...rest] = n.blurb.split(": "); return { ...n, head, desc: rest.join(": ") }; });
 const at = sections.findIndex((s) => s.href === path);
@@ -43,10 +42,9 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     <a class="skip" href="#main">Skip to content</a>
     <div class="heritage" aria-hidden="true"><i class="kolam"></i><i class="mandala m1"></i><i class="mandala m2"></i></div>
     <div class="progress" aria-hidden="true"></div>
-    <div class="toran" aria-hidden="true"></div>
     <header class="site-header">
-      <div class="wrap"><div class="bar">
-        <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm"><span class="wm-t">India <span>Now</span></span><span class="wm-s" lang="hi">इंडिया नाउ</span></span></a>
+      <div class="wrap bar">
+        <Brand />
         <nav class="main-nav" aria-label="Main">
           <ul>
             {nav.map((item) => (
@@ -54,11 +52,11 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
             ))}
           </ul>
         </nav>
-        <button type="button" class="theme" id="theme" aria-label="Switch to dark theme">
+        <button type="button" class="theme" hidden id="theme" aria-label="Switch to dark theme">
           <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
-      </div></div>
+      </div>
     </header>
     <main id="main" class="wrap">
       <slot />
@@ -78,7 +76,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       <div class="wrap">
         <div class="foot-grid">
           <div class="foot-brand">
-            <a class="brand" href="/" aria-label="India Now, home"><Fragment set:html={mark} /><span class="wm"><span class="wm-t">India <span>Now</span></span><span class="wm-s" lang="hi">इंडिया नाउ</span></span></a>
+            <Brand />
             <p>Where India stands today, how it ranks in the world, and how it got here.</p>
           </div>
           <nav class="foot-col" aria-label="Footer">
@@ -109,6 +107,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       const btn = document.getElementById("theme")!;
       const dark = () => (root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
       const sync = () => btn.setAttribute("aria-label", dark() ? "Switch to light theme" : "Switch to dark theme");
+      btn.hidden = false;
       sync();
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
       btn.addEventListener("click", () => {
@@ -123,6 +122,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
       // Wide screens: the header slides away while reading down and returns on the way back up.
       // Movement is summed per direction, so small jitters and trackpad drift don't flicker it.
       const head = document.querySelector<HTMLElement>(".site-header")!;
+      const progress = document.querySelector<HTMLElement>(".progress")!;
       const HIDE_AFTER = 48, SHOW_AFTER = 24, TOP_ZONE = 160;
       let lastY = scrollY, run = 0, queued = false;
       const setTucked = (on: boolean) => head.classList.toggle("tucked", on);
@@ -130,6 +130,8 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
         queued = false;
         const y = Math.max(0, scrollY), d = y - lastY;
         lastY = y;
+        const distance = root.scrollHeight - innerHeight;
+        progress.style.transform = "scaleX(" + (distance > 0 ? Math.min(1, y / distance) : 0) + ")";
         head.classList.toggle("scrolled", y > 8);
         if (y < TOP_ZONE) { run = 0; return setTucked(false); }
         // Back at the foot of the page the header returns, so the next place to go is in reach.
@@ -140,6 +142,7 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
         else if (run < -SHOW_AFTER) setTucked(false);
       };
       addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      new ResizeObserver(update).observe(document.body);
       update(); // a reload can restore the page mid-scroll
       // A mouse brought to the top edge calls the header back without scrolling.
       addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && e.clientY < 56) setTucked(false); }, { passive: true });
@@ -154,46 +157,30 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
 </html>
 
 <style>
-  /* Wide screens: a sticky header in a soft raised bar. Phones: brand and theme up top, sections in a tab bar docked at the bottom. */
-  .site-header { position: relative; z-index: 30; }
-  .bar { display: flex; align-items: center; gap: var(--space-2); height: 60px; }
-  .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); display: inline-flex; align-items: center; gap: 0.45rem; }
-  .brand :global(.mark) { width: 1.4em; height: 1.4em; flex: none; }
-  .brand :global(.mk-loop) { stroke: var(--ink); }
-  .brand :global(.mk-dots) { fill: var(--zari); }
-  .brand :global(.mk-bindi) { fill: var(--accent); }
-  /* The kolam turns a quarter on hover; the bindi stays put. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .brand :global(.mk-loop), .brand :global(.mk-dots) { transform-origin: 16px 16px; transition: rotate 500ms cubic-bezier(0.2, 0, 0, 1); }
-    .brand:hover :global(.mk-loop), .brand:hover :global(.mk-dots) { rotate: 90deg; }
-  }
-  .wm-t span { font-weight: 300; color: var(--muted); }
-  .wm-s { display: none; }
-  .brand:hover { color: var(--ink); }
-  .main-nav { margin-left: auto; }
+  .site-header { position: relative; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--rule-strong); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
   .main-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
-  .theme {
+  .theme:not([hidden]) {
     flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-    background: var(--wash); border: 1px solid transparent; color: var(--ink-2); cursor: pointer; border-radius: 50%;
+    background: transparent; border: 0; color: var(--ink-2); cursor: pointer; border-radius: 50%;
     transition: color var(--fade), background-color var(--fade), border-color var(--fade), transform 160ms var(--ease);
   }
   @media (hover: hover) { .theme:hover { color: var(--accent-ink); background: var(--wash-2); } }
   .theme svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .theme .moon { display: none; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .theme .sun { display: none; } :global(:root:not([data-theme="light"])) .theme .moon { display: block; } }
-  :global(:root[data-theme="dark"]) .theme .sun { display: none; }
-  :global(:root[data-theme="dark"]) .theme .moon { display: block; }
+  .theme .sun { display: none; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .theme .moon { display: none; } :global(:root:not([data-theme="light"])) .theme .sun { display: block; } }
+  :global(:root[data-theme="dark"]) .theme .moon { display: none; }
+  :global(:root[data-theme="dark"]) .theme .sun { display: block; }
   .main-nav a { display: flex; align-items: center; text-decoration: none; color: var(--muted); font-weight: 500; transition: color var(--fade), background-color var(--fade); -webkit-tap-highlight-color: transparent; }
   @media (hover: hover) { .main-nav a:hover { color: var(--ink); } }
   .ico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 639px) {
-    .theme { margin-left: auto; width: 40px; height: 40px; }
+
     .main-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: var(--frame); padding: 4px 4px env(safe-area-inset-bottom);
-    }
-    .main-nav::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; background: var(--edge); pointer-events: none;
+      background: var(--card); padding: 4px 4px env(safe-area-inset-bottom);
+      box-shadow: 0 -1px var(--rule), 0 -6px 24px rgb(42 27 34 / .05);
     }
     .main-nav ul { justify-content: space-around; }
     .main-nav li { flex: 1; }
@@ -205,53 +192,37 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
     body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
   }
   @media (min-width: 640px) {
-    /* An open bar under the toran, no box. Once the page moves it takes a paper backdrop and a block-printed edge. */
-    .site-header {
-      position: sticky; top: 0; height: var(--header-h);
-      transition-property: transform, background-color; transition-duration: 300ms, 200ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1), ease-out;
-    }
-    /* Reduced motion: it still steps out of the way, without the slide. */
-    @media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
-    .site-header::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; opacity: 0; pointer-events: none;
-      background: var(--edge); transition: opacity 200ms ease-out;
-    }
-    .site-header.scrolled { background: var(--frame); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
-    .site-header.scrolled::after { opacity: 1; }
-    .site-header.tucked:not(:focus-within) { transform: translateY(-120%); }
-    .bar { height: 100%; gap: var(--space-3); }
-    .brand { font-size: 1.4rem; gap: 0.6rem; }
-    .brand :global(.mark) { width: 1.6em; height: 1.6em; }
-    .wm { display: grid; line-height: 1.1; }
-    .wm-s { display: block; font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; color: var(--accent-ink); }
-    .ico { display: none; }
-    .main-nav ul { gap: var(--space-1); }
-    .main-nav li:first-child { display: none; } /* the brand already links home */
-    .main-nav a { position: relative; height: 44px; padding: 0 0.85rem; font-size: var(--t-sm); letter-spacing: 0.01em; }
-    /* A bindi under the current section; a gold one previews it on hover. */
+    .site-header { position: sticky; top: 0; height: var(--header-h); transition: transform 280ms var(--ease), box-shadow var(--fade); }
+    .site-header.scrolled { box-shadow: var(--shadow); }
+    .site-header.tucked:not(:focus-within) { transform: translateY(-110%); }
+    .bar { height: 100%; }
+    .main-nav li:first-child, .ico { display: none; }
+    .main-nav ul { gap: clamp(12px, 2.3vw, 44px); }
+    .main-nav a { position: relative; height: var(--header-h); font-size: var(--t-sm); color: var(--ink-2); gap: 8px; }
     .main-nav a::after {
-      content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 1px;
-      background: var(--accent); rotate: 45deg; scale: 0;
-      transition-property: scale, background-color; transition-duration: 200ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+      content: ""; position: absolute; inset: auto 0 0; height: 3px; border-radius: 3px 3px 0 0;
+      background: var(--accent); transform: scaleX(0); transition: transform var(--fade);
     }
-    @media (hover: hover) { .main-nav a:hover::after { scale: 0.8; background: var(--zari); } }
-    .main-nav a[aria-current="page"] { color: var(--ink); }
-    .main-nav a[aria-current="page"]::after { scale: 1; background: var(--accent); }
-    .theme { margin-left: var(--space-1); width: 44px; height: 44px; background: none; }
+    .main-nav a:is([aria-current],:hover,:focus-visible) { color: var(--accent-ink); }
+    .main-nav a:is([aria-current],:hover,:focus-visible)::after { transform: scaleX(1); }
+    .main-nav a:focus-visible { outline-offset: -2px; }
+  }
+  @media (min-width: 860px) {
+    .ico { display: block; width: 18px; height: 18px; }
+    .main-nav a { font-size: 1rem; }
+  }
+  @media (min-width: 1100px) {
+    .bar { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .theme { justify-self: end; }
+    .main-nav li:first-child { display: block; }
   }
 
   /* The footer sits at the bottom of the window even on short pages. */
   body { display: flex; flex-direction: column; min-height: 100svh; }
   main { flex: 1 0 auto; width: 100%; padding-top: var(--space-2); padding-bottom: var(--space-6); }
-  /* Toran: a garland strung along the top of every page. */
-  /* Reading progress: a tricolour thread across the top of the window, driven by the scroll itself. */
-  .progress { display: none; }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .progress { display: block; position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 50; background: var(--tricolour); transform-origin: 0 50%; animation: progress linear both; animation-timeline: scroll(root); }
-    }
+  @media (prefers-reduced-motion: no-preference) {
+    .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 50; background: var(--accent); transform-origin: left; transform: scaleX(0); pointer-events: none; }
   }
-  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   /* Next section: one large link at the end of each section page, so reading flows on. */
   .next { margin-top: var(--space-6); }
@@ -271,19 +242,15 @@ const pageTitle = path === "/" ? "India Now" : `${title} · India Now`;
   }
   .next a:active { transform: scale(0.99); }
 
-  .toran { height: 34px; flex: none; background: var(--toran) left 6px / 56px 26px repeat-x, var(--tricolour) top / 100% 6px no-repeat; }
   .site-footer .warli { margin-top: var(--space-4); border-radius: 0; }
   /* Footer: a block-printed border, then a jaali screen behind the columns. */
   .site-footer { position: relative; background: var(--frame); padding: calc(var(--space-5) + 10px) 0 0; font-size: var(--t-sm); color: var(--ink-2); }
   .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: var(--edge); }
-  .foot-brand .wm { display: grid; line-height: 1.1; }
-  .foot-brand .wm-s { display: block; font-family: var(--sans); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; color: var(--accent-ink); }
   .foot-grid { display: grid; gap: var(--space-5) var(--space-4); }
-  .foot-brand .brand { font-size: 1.5rem; }
   .foot-brand p { color: var(--muted); max-width: 30ch; margin: var(--space-2) 0 0; font-family: var(--serif); font-size: var(--t-md); line-height: 1.5; }
   .fh { font-family: var(--sans); font-size: var(--t-xs); font-weight: 500; color: var(--ink); letter-spacing: 0.01em; margin: 0 0 var(--space-2); }
   .foot-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  /* Same bindi as the header nav: rani for the current section, gold on hover. */
+  /* Footer markers: rani for the current section, gold on hover. */
   .foot-nav a { position: relative; display: grid; gap: 1px; padding: 0.45rem 0 0.45rem 1.1rem; margin-left: -1.1rem; text-decoration: none; }
   .foot-nav a::before {
     content: ""; position: absolute; left: 0.15rem; top: 0.95rem; width: 6px; height: 6px; border-radius: 1px; rotate: 45deg; scale: 0;

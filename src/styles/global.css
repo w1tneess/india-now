@@ -1,6 +1,5 @@
 /* India Now: "Rani & Kohl".
-   Sandstone paper, kohl-black text and one rani-pink accent, with block-print borders, a toran
-   along the top of the page, a jaali screen in the footer and a jharokha arch round the home map.
+   Sandstone paper, kohl-black text and one rani-pink accent, with block-print borders, a jaali screen in the footer and a jharokha arch round the home map.
    Rani pink is the one hue no data colour uses: saffron, orange, green, blue and purple all
    carry meaning on the maps, so the chrome stays out of them.
    Data ramps and party colours are fixed by BRIEF.md and stay as they are. */
@@ -35,15 +34,13 @@
   --shadow: 0 1px 2px rgb(42 27 34 / 0.05), 0 10px 30px -18px rgb(42 27 34 / 0.25);
   /* Block-print border: a pink lozenge between kohl dots, on two gold threads. */
   --print: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14'%3E%3Cpath d='M0 1.5h32M0 12.5h32' stroke='%23B08A3E' stroke-width='1'/%3E%3Cpath d='M16 3.2 20 7l-4 3.8L12 7z' fill='%23C8256E'/%3E%3Ccircle cx='0' cy='7' r='1.6' fill='%232A1B22'/%3E%3Ccircle cx='32' cy='7' r='1.6' fill='%232A1B22'/%3E%3Ccircle cx='16' cy='7' r='.9' fill='%23F8F3EA'/%3E%3C/svg%3E");
-  /* The tricolour, kept to decoration (the stripe, the toran, the chakra), never on data or controls:
+  /* The tricolour, kept to decoration (the stripe, the chakra), never on data or controls:
      the maps already use saffron, green and blue to mean something. */
   --saffron: #FF9933;
   --flag-white: #FFFFFF;
   --flag-green: #138808;
   --navy: #000080;         /* chakra blue */
   --tricolour: linear-gradient(var(--saffron) 0 33.4%, var(--flag-white) 0 66.6%, var(--flag-green) 0);
-  /* Toran: green mango leaves and saffron marigold strands with a jasmine bud, on a gold thread. */
-  --toran: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='26'%3E%3Cpath d='M0 1.5h112' stroke='%23B08A3E' stroke-width='1.4'/%3E%3Cpath d='M14 2c4.2 3.4 4.6 9.4 0 15-4.6-5.6-4.2-11.6 0-15z' fill='%23138808'/%3E%3Cpath d='M14 3.5v11' stroke='%230B5E06' stroke-width='.8'/%3E%3Cg fill='%23FF9933'%3E%3Ccircle cx='42' cy='5.5' r='3'/%3E%3Ccircle cx='42' cy='11' r='3'/%3E%3Ccircle cx='42' cy='16.5' r='3'/%3E%3C/g%3E%3Cg fill='%23E2761B'%3E%3Ccircle cx='42' cy='5.5' r='1.1'/%3E%3Ccircle cx='42' cy='11' r='1.1'/%3E%3Ccircle cx='42' cy='16.5' r='1.1'/%3E%3C/g%3E%3Ccircle cx='42' cy='21.6' r='1.9' fill='%23FFFFFF' stroke='%23D9CBB4' stroke-width='.6'/%3E%3Cpath d='M70 2c4.2 3.4 4.6 9.4 0 15-4.6-5.6-4.2-11.6 0-15z' fill='%232E9A2A'/%3E%3Cpath d='M70 3.5v11' stroke='%23177A13' stroke-width='.8'/%3E%3Cg fill='%23F4B400'%3E%3Ccircle cx='98' cy='5.5' r='3'/%3E%3Ccircle cx='98' cy='11' r='3'/%3E%3Ccircle cx='98' cy='16.5' r='3'/%3E%3C/g%3E%3Cg fill='%23D98E00'%3E%3Ccircle cx='98' cy='5.5' r='1.1'/%3E%3Ccircle cx='98' cy='11' r='1.1'/%3E%3Ccircle cx='98' cy='16.5' r='1.1'/%3E%3C/g%3E%3Ccircle cx='98' cy='21.6' r='1.9' fill='%23FFFFFF' stroke='%23D9CBB4' stroke-width='.6'/%3E%3Ccircle cx='56' cy='2.6' r='1.3' fill='%23000080'/%3E%3Ccircle cx='0' cy='2.6' r='1.3' fill='%23000080'/%3E%3Ccircle cx='112' cy='2.6' r='1.3' fill='%23000080'/%3E%3C/svg%3E");
   /* Chakra: 24 spokes, used as a mask so it takes the theme's colour. */
   /* Warli: a ring of tarpa dancers, white on terracotta, the way the Warli paint on mud walls. */
   --warli: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='44' fill='%23F6EBDD' stroke='%23F6EBDD' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='26' cy='9' r='3.2'/%3E%3Cpath d='M20 14h12l-6 8zM26 22l-6 8h12z'/%3E%3Cpath d=' M31.5 15 L44 21 M22.5 30l-1.5 8M29.5 30l1.5 8' fill='none'/%3E%3Ccircle cx='62' cy='9' r='3.2'/%3E%3Cpath d='M56 14h12l-6 8zM62 22l-6 8h12z'/%3E%3Cpath d='M56.5 15 L44 21 M67.5 15 L80 21 M58.5 30l-1.5 8M65.5 30l1.5 8' fill='none'/%3E%3Ccircle cx='98' cy='9' r='3.2'/%3E%3Cpath d='M92 14h12l-6 8zM98 22l-6 8h12z'/%3E%3Cpath d='M92.5 15 L80 21 M103.5 15 L116 21 M94.5 30l-1.5 8M101.5 30l1.5 8' fill='none'/%3E%3Ccircle cx='134' cy='9' r='3.2'/%3E%3Cpath d='M128 14h12l-6 8zM134 22l-6 8h12z'/%3E%3Cpath d='M128.5 15 L116 21 M130.5 30l-1.5 8M137.5 30l1.5 8' fill='none'/%3E%3Cpath d='M176 40V12M176 34l-9-7M176 34l9-7M176 27l-8-7M176 27l8-7M176 20l-6-6M176 20l6-6' fill='none'/%3E%3Ccircle cx='214' cy='14' r='5' stroke='none'/%3E%3Cpath d='M214 4v-2M214 26v-2M204 14h-2M226 14h-2M207 7l-1.5-1.5M221 21l1.5 1.5M221 7l1.5-1.5M207 21l-1.5 1.5' fill='none'/%3E%3Cpath d='M0 41.5h240' stroke-width='1' stroke-opacity='.5'/%3E%3C/svg%3E");
@@ -75,7 +72,7 @@
   --header-h: 0px;     /* sticky offset; 0 on phones, where the header scrolls away */
   --tabbar-h: 64px;    /* phone tab bar, without the safe area */
 }
-@media (min-width: 640px) { :root { --header-h: 76px; } }
+@media (min-width: 640px) { :root { --header-h: 84px; } }
 
 /* Dark theme. Follows the system unless the visitor picked a theme (data-theme on <html>). */
 /* Dark: a lamp-lit night in deep aubergine; the motifs switch their kohl for sandstone. */
